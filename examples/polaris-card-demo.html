@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Polaris Card Component Demo - North Star Design System">
+    
+    <title>Polaris Card Demo | North Star Design System</title>
+    
+    <link rel="stylesheet" href="../css/components/polaris-card.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: #0a0a0a;
+            color: #ffffff;
+            line-height: 1.6;
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+        
+        .demo-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .demo-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .demo-header h1 {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            letter-spacing: -0.02em;
+        }
+        
+        .demo-header .gold {
+            color: #D4AF37;
+        }
+        
+        .demo-header p {
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.7);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .demo-section {
+            margin-bottom: 80px;
+        }
+        
+        .demo-section h2 {
+            font-size: 32px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #D4AF37;
+        }
+        
+        .demo-section p {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 32px;
+        }
+        
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 420px));
+            gap: 32px;
+            justify-content: center;
+        }
+        
+        @media (max-width: 768px) {
+            .demo-header h1 {
+                font-size: 36px;
+            }
+            
+            .demo-header p {
+                font-size: 16px;
+            }
+            
+            .demo-section h2 {
+                font-size: 28px;
+            }
+            
+            .card-grid {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+        }
+        
+        .code-block {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 40px;
+            overflow-x: auto;
+        }
+        
+        .code-block pre {
+            color: rgba(255, 255, 255, 0.8);
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        
+        .demo-footer {
+            text-align: center;
+            margin-top: 80px;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.5);
+        }
+    </style>
+</head>
+<body>
+    
+    <div class="demo-container">
+        
+        <header class="demo-header">
+            <h1><span class="gold">Polaris Card</span> Component</h1>
+            <p>
+                The flagship navigation component for the North Star Design System.
+                Premium, cinematic, and designed to invite curiosity.
+            </p>
+        </header>
+        
+        <section class="demo-section">
+            <h2>Default Cards</h2>
+            <p>Full-featured cards with category, description, metadata, and CTA.</p>
+            
+            <div class="card-grid">
+                
+                <article class="ns-polaris-card" role="article">
+                    <a href="#" class="ns-polaris-card__link" aria-label="Explore Community Intelligence">
+                        <div class="ns-polaris-card__image" 
+                             style="background-image: url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800&q=80');"
+                             role="img" 
+                             aria-label="Community Intelligence visualization">
+                            <div class="ns-polaris-card__overlay"></div>
+                        </div>
+                        <div class="ns-polaris-card__content">
+                            <h3 class="ns-polaris-card__category">Community Intelligence</h3>
+                            <p class="ns-polaris-card__description">
+                                Discover insights that drive meaningful change in your community.
+                            </p>
+                            <div class="ns-polaris-card__meta">
+                                <span class="ns-polaris-card__meta-item">
+                                    <span class="ns-polaris-card__meta-count">12</span>
+                                    <span class="ns-polaris-card__meta-label">Articles</span>
+                                </span>
+                                <span class="ns-polaris-card__meta-item">
+                                    <span class="ns-polaris-card__meta-count">5</span>
+                                    <span class="ns-polaris-card__meta-label">Frameworks</span>
+                                </span>
+                                <span class="ns-polaris-card__meta-item">
+                                    <span class="ns-polaris-card__meta-count">8</span>
+                                    <span class="ns-polaris-card__meta-label">Experiments</span>
+                                </span>
+                            </div>
+                            <span class="ns-polaris-card__cta">
+                                Explore <span class="ns-polaris-card__arrow">→</span>
+                            </span>
+                        </div>
+                    </a>
+                </article>
+                
+                <article class="ns-polaris-card" role="article">
+                    <a href="#" class="ns-polaris-card__link" aria-label="Explore Financial Modeler">
+                        <div class="ns-polaris-card__image" 
+                             style="background-image: url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=80');"
+                             role="img" 
+                             aria-label="Financial modeling dashboard">
+                            <div class="ns-polaris-card__overlay"></div>
+                        </div>
+                        <div class="ns-polaris-card__content">
+                            <h3 class="ns-polaris-card__category">Financial Modeler</h3>
+                            <p class="ns-polaris-card__description">
+                                Build sustainable financial strategies with intelligent modeling tools.
+                            </p>
+                            <div class="ns-polaris-card__meta">
+                                <span class="ns-polaris-card__meta-item">
+                                    <span class="ns-polaris-card__meta-count">18</span>
+                                    <span class="ns-polaris-card__meta-label">Models</span>
+                                </span>
+                                <span class="ns-polaris-card__meta-item">
+                                    <span class="ns-polaris-card__meta-count">7</span>
+                                    <span class="ns-polaris-card__meta-label">Templates</span>
+                                </span>
+                                <span class="ns-polaris-card__meta-item">
+                                    <span class="ns-polaris-card__meta-count">15</span>
+                                    <span class="ns-polaris-card__meta-label">Scenarios</span>
+                                </span>
+                            </div>
+                            <span class="ns-polaris-card__cta">
+                                Explore <span class="ns-polaris-card__arrow">→</span>
+                            </span>
+                        </div>
+                    </a>
+                </article>
+                
+                <article class="ns-polaris-card" role="article">
+                    <a href="#" class="ns-polaris-card__link" aria-label="Explore Change Navigator">
+                        <div class="ns-polaris-card__image" 
+                             style="background-image: url('https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=800&q=80');"
+                             role="img" 
+                             aria-label="Team collaboration and change management">
+                            <div class="ns-polaris-card__overlay"></div>
+                        </div>
+                        <div class="ns-polaris-card__content">
+                            <h3 class="ns-polaris-card__category">Change Navigator</h3>
+                            <p class="ns-polaris-card__description">
+                                Guide your organization through transformation with confidence.
+                            </p>
+                            <div class="ns-polaris-card__meta">
+                                <span class="ns-polaris-card__meta-item">
+                                    <span class="ns-polaris-card__meta-count">9</span>
+                                    <span class="ns-polaris-card__meta-label">Guides</span>
+                                </span>
+                                <span class="ns-polaris-card__meta-item">
+                                    <span class="ns-polaris-card__meta-count">6</span>
+                                    <span class="ns-polaris-card__meta-label">Tools</span>
+                                </span>
+                                <span class="ns-polaris-card__meta-item">
+                                    <span class="ns-polaris-card__meta-count">11</span>
+                                    <span class="ns-polaris-card__meta-label">Resources</span>
+                                </span>
+                            </div>
+                            <span class="ns-polaris-card__cta">
+                                Explore <span class="ns-polaris-card__arrow">→</span>
+                            </span>
+                        </div>
+                    </a>
+                </article>
+                
+            </div>
+        </section>
+        
+        <section class="demo-section">
+            <h2>Minimal Variant</h2>
+            <p>Cards without metadata for a cleaner, more focused presentation.</p>
+            
+            <div class="card-grid">
+                
+                <article class="ns-polaris-card" role="article">
+                    <a href="#" class="ns-polaris-card__link" aria-label="Explore Innovation Lab">
+                        <div class="ns-polaris-card__image" 
+                             style="background-image: url('https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=800&q=80');"
+                             role="img" 
+                             aria-label="Innovation and technology">
+                            <div class="ns-polaris-card__overlay"></div>
+                        </div>
+                        <div class="ns-polaris-card__content">
+                            <h3 class="ns-polaris-card__category">Innovation Lab</h3>
+                            <p class="ns-polaris-card__description">
+                                Experiment with emerging technologies and breakthrough ideas.
+                            </p>
+                            <span class="ns-polaris-card__cta">
+                                Explore <span class="ns-polaris-card__arrow">→</span>
+                            </span>
+                        </div>
+                    </a>
+                </article>
+                
+                <article class="ns-polaris-card" role="article">
+                    <a href="#" class="ns-polaris-card__link" aria-label="Explore Strategic Insights">
+                        <div class="ns-polaris-card__image" 
+                             style="background-image: url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80');"
+                             role="img" 
+                             aria-label="Strategic planning and analytics">
+                            <div class="ns-polaris-card__overlay"></div>
+                        </div>
+                        <div class="ns-polaris-card__content">
+                            <h3 class="ns-polaris-card__category">Strategic Insights</h3>
+                            <p class="ns-polaris-card__description">
+                                Access data-driven perspectives that inform better decisions.
+                            </p>
+                            <span class="ns-polaris-card__cta">
+                                Explore <span class="ns-polaris-card__arrow">→</span>
+                            </span>
+                        </div>
+                    </a>
+                </article>
+                
+            </div>
+        </section>
+        
+        <section class="demo-section">
+            <h2>Usage Example</h2>
+            <p>Copy and paste this code to use the Polaris Card in your project.</p>
+            
+            <div class="code-block">
+                <pre>&lt;!-- Include the CSS --&gt;
+&lt;link rel="stylesheet" href="css/components/polaris-card.css"&gt;
+
+&lt;!-- Use the component --&gt;
+&lt;article class="ns-polaris-card" role="article"&gt;
+  &lt;a href="#" class="ns-polaris-card__link" aria-label="Explore [Category]"&gt;
+    
+    &lt;div class="ns-polaris-card__image" 
+         style="background-image: url('[YOUR_IMAGE_URL]');"
+         role="img" 
+         aria-label="[Image description]"&gt;
+      &lt;div class="ns-polaris-card__overlay"&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    
+    &lt;div class="ns-polaris-card__content"&gt;
+      &lt;h3 class="ns-polaris-card__category"&gt;[Category Title]&lt;/h3&gt;
+      &lt;p class="ns-polaris-card__description"&gt;
+        [One sentence description]
+      &lt;/p&gt;
+      
+      &lt;!-- Optional metadata --&gt;
+      &lt;div class="ns-polaris-card__meta"&gt;
+        &lt;span class="ns-polaris-card__meta-item"&gt;
+          &lt;span class="ns-polaris-card__meta-count"&gt;12&lt;/span&gt;
+          &lt;span class="ns-polaris-card__meta-label"&gt;Articles&lt;/span&gt;
+        &lt;/span&gt;
+      &lt;/div&gt;
+      
+      &lt;span class="ns-polaris-card__cta"&gt;
+        Explore &lt;span class="ns-polaris-card__arrow"&gt;→&lt;/span&gt;
+      &lt;/span&gt;
+    &lt;/div&gt;
+    
+  &lt;/a&gt;
+&lt;/article&gt;</pre>
+            </div>
+        </section>
+        
+        <footer class="demo-footer">
+            <p>&copy; 2026 North Star Innovation. All rights reserved.</p>
+            <p>Polaris Card Component | North Star Design System v0.1.0</p>
+        </footer>
+        
+    </div>
+    
+</body>
+</html>

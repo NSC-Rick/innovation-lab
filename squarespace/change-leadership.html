@@ -1,0 +1,1136 @@
+<!-- 
+  NORTH STAR INNOVATION LAB - CHANGE LEADERSHIP
+  Squarespace Code Block - Ready to Copy & Paste
+  
+  INSTRUCTIONS:
+  1. Copy this entire file
+  2. In Squarespace, add a Code Block
+  3. Paste this code
+  4. Save and publish
+  
+  Sprint 3.1 - Leading people confidently through transformation.
+-->
+
+<style>
+  /* Reset */
+  .ns-cl * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  /* Container */
+  .ns-cl {
+    width: 100%;
+    background-color: rgba(10, 10, 10, 0.15);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    overflow: hidden;
+  }
+  
+  /* Breadcrumb */
+  .ns-cl-breadcrumb {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 24px 40px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    color: #808080;
+  }
+  
+  .ns-cl-breadcrumb a {
+    color: #808080;
+    text-decoration: none;
+    transition: color 0.3s ease;
+  }
+  
+  .ns-cl-breadcrumb a:hover {
+    color: #D4AF37;
+  }
+  
+  .ns-cl-breadcrumb-separator {
+    color: #404040;
+  }
+  
+  .ns-cl-breadcrumb-current {
+    color: #D4AF37;
+  }
+  
+  /* Hero Section */
+  .ns-cl-hero {
+    position: relative;
+    width: 100%;
+    min-height: 70vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  
+  .ns-cl-hero__background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+  }
+  
+  .ns-cl-hero__background img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  
+  .ns-cl-hero__overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      180deg,
+      rgba(10, 10, 10, 0.7) 0%,
+      rgba(10, 10, 10, 0.85) 100%
+    );
+    z-index: 1;
+  }
+  
+  .ns-cl-hero__content {
+    position: relative;
+    z-index: 2;
+    max-width: 900px;
+    padding: 80px 40px;
+    text-align: center;
+  }
+  
+  .ns-cl-hero__title {
+    font-size: clamp(48px, 8vw, 80px);
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    margin-bottom: 24px;
+  }
+  
+  .ns-cl-hero__tagline {
+    font-size: clamp(20px, 3vw, 28px);
+    font-weight: 500;
+    color: #D4AF37;
+    line-height: 1.4;
+    margin-bottom: 32px;
+  }
+  
+  .ns-cl-hero__intro {
+    font-size: clamp(16px, 2vw, 20px);
+    color: #b0b0b0;
+    line-height: 1.7;
+    max-width: 700px;
+    margin: 0 auto 40px;
+  }
+  
+  .ns-cl-hero__ctas {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  
+  .ns-cl-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 32px;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+  
+  .ns-cl-btn--primary {
+    background: #D4AF37;
+    color: #0a0a0a;
+  }
+  
+  .ns-cl-btn--primary:hover {
+    background: #e5c158;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(212, 175, 55, 0.3);
+  }
+  
+  .ns-cl-btn--secondary {
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+  }
+  
+  .ns-cl-btn--secondary:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(212, 175, 55, 0.4);
+    transform: translateY(-2px);
+  }
+  
+  /* Section Base */
+  .ns-cl-section {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 100px 40px;
+  }
+  
+  .ns-cl-section--compact {
+    padding: 80px 40px;
+  }
+  
+  .ns-cl-section-header {
+    text-align: center;
+    margin-bottom: 64px;
+  }
+  
+  .ns-cl-section-title {
+    font-size: clamp(36px, 5vw, 48px);
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    margin-bottom: 16px;
+  }
+  
+  .ns-cl-section-subtitle {
+    font-size: clamp(16px, 2vw, 20px);
+    color: #a0a0a0;
+    line-height: 1.6;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+  
+  /* Journey Flow */
+  .ns-cl-journey {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  
+  .ns-cl-journey-step {
+    width: 100%;
+    background: rgba(26, 26, 26, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 24px 32px;
+    text-align: center;
+    transition: all 0.3s ease;
+  }
+  
+  .ns-cl-journey-step:hover {
+    border-color: rgba(212, 175, 55, 0.3);
+    transform: translateX(8px);
+  }
+  
+  .ns-cl-journey-label {
+    font-size: 20px;
+    font-weight: 600;
+    color: #D4AF37;
+    margin-bottom: 8px;
+  }
+  
+  .ns-cl-journey-description {
+    font-size: 16px;
+    color: #a0a0a0;
+    line-height: 1.6;
+  }
+  
+  .ns-cl-journey-arrow {
+    font-size: 32px;
+    color: #D4AF37;
+  }
+  
+  /* Principles Grid */
+  .ns-cl-principles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 32px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  
+  .ns-cl-principle-card {
+    background: rgba(26, 26, 26, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 40px 32px;
+    text-align: center;
+    transition: all 0.3s ease;
+  }
+  
+  .ns-cl-principle-card:hover {
+    border-color: rgba(212, 175, 55, 0.4);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+  }
+  
+  .ns-cl-principle-icon {
+    font-size: 48px;
+    margin-bottom: 24px;
+  }
+  
+  .ns-cl-principle-title {
+    font-size: 24px;
+    font-weight: 600;
+    color: #ffffff;
+    margin-bottom: 16px;
+  }
+  
+  .ns-cl-principle-description {
+    font-size: 16px;
+    color: #a0a0a0;
+    line-height: 1.6;
+  }
+  
+  /* Insight Cards */
+  .ns-cl-insights {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  
+  .ns-cl-insight-card {
+    background: rgba(26, 26, 26, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 32px 28px;
+    transition: all 0.3s ease;
+  }
+  
+  .ns-cl-insight-card:hover {
+    border-color: rgba(212, 175, 55, 0.3);
+    transform: translateY(-2px);
+  }
+  
+  .ns-cl-insight-icon {
+    font-size: 32px;
+    margin-bottom: 16px;
+  }
+  
+  .ns-cl-insight-title {
+    font-size: 20px;
+    font-weight: 600;
+    color: #ffffff;
+    margin-bottom: 12px;
+  }
+  
+  .ns-cl-insight-description {
+    font-size: 15px;
+    color: #a0a0a0;
+    line-height: 1.6;
+  }
+  
+  /* Framework Visual */
+  .ns-cl-framework {
+    max-width: 800px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  
+  .ns-cl-framework-stage {
+    background: rgba(26, 26, 26, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-left: 4px solid #D4AF37;
+    border-radius: 12px;
+    padding: 28px 32px;
+    transition: all 0.3s ease;
+  }
+  
+  .ns-cl-framework-stage:hover {
+    border-left-color: #e5c158;
+    transform: translateX(8px);
+    background: rgba(26, 26, 26, 0.8);
+  }
+  
+  .ns-cl-framework-number {
+    font-size: 14px;
+    font-weight: 600;
+    color: #D4AF37;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 8px;
+  }
+  
+  .ns-cl-framework-title {
+    font-size: 24px;
+    font-weight: 600;
+    color: #ffffff;
+    margin-bottom: 12px;
+  }
+  
+  .ns-cl-framework-description {
+    font-size: 16px;
+    color: #a0a0a0;
+    line-height: 1.6;
+  }
+  
+  .ns-cl-framework-arrow {
+    text-align: center;
+    font-size: 24px;
+    color: #D4AF37;
+  }
+  
+  /* Reflection Cards */
+  .ns-cl-reflections {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 28px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  
+  .ns-cl-reflection-card {
+    background: rgba(26, 26, 26, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 32px 28px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+  
+  .ns-cl-reflection-card:hover {
+    border-color: rgba(212, 175, 55, 0.4);
+    background: rgba(26, 26, 26, 0.8);
+  }
+  
+  .ns-cl-reflection-icon {
+    font-size: 28px;
+    margin-bottom: 16px;
+  }
+  
+  .ns-cl-reflection-question {
+    font-size: 18px;
+    font-weight: 500;
+    color: #ffffff;
+    line-height: 1.5;
+  }
+  
+  /* Toolkit Cards */
+  .ns-cl-toolkit {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  
+  .ns-cl-toolkit-card {
+    background: rgba(26, 26, 26, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 32px 28px;
+    text-align: center;
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+  
+  .ns-cl-toolkit-card:hover {
+    border-color: rgba(212, 175, 55, 0.4);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  }
+  
+  .ns-cl-toolkit-icon {
+    font-size: 40px;
+    margin-bottom: 20px;
+  }
+  
+  .ns-cl-toolkit-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #ffffff;
+    margin-bottom: 12px;
+  }
+  
+  .ns-cl-toolkit-badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    color: #D4AF37;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 6px 12px;
+    background: rgba(212, 175, 55, 0.1);
+    border-radius: 4px;
+  }
+  
+  /* Polaris Cards */
+  .ns-cl-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 32px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  
+  .ns-cl-polaris-card {
+    background: rgba(26, 26, 26, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    overflow: hidden;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    display: block;
+  }
+  
+  .ns-cl-polaris-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(212, 175, 55, 0.4);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+  }
+  
+  .ns-cl-polaris-card__image-container {
+    position: relative;
+    width: 100%;
+    height: 220px;
+    overflow: hidden;
+  }
+  
+  .ns-cl-polaris-card__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+  
+  .ns-cl-polaris-card:hover .ns-cl-polaris-card__image {
+    transform: scale(1.05);
+  }
+  
+  .ns-cl-polaris-card__overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      180deg,
+      rgba(10, 10, 10, 0) 0%,
+      rgba(10, 10, 10, 0.6) 100%
+    );
+  }
+  
+  .ns-cl-polaris-card__content {
+    padding: 28px 24px;
+  }
+  
+  .ns-cl-polaris-card__category {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: #D4AF37;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 12px;
+  }
+  
+  .ns-cl-polaris-card__title {
+    font-size: 22px;
+    font-weight: 600;
+    color: #ffffff;
+    line-height: 1.3;
+    margin-bottom: 12px;
+  }
+  
+  .ns-cl-polaris-card__description {
+    font-size: 15px;
+    color: #a0a0a0;
+    line-height: 1.6;
+    margin-bottom: 16px;
+  }
+  
+  .ns-cl-polaris-card__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #D4AF37;
+    transition: gap 0.3s ease;
+  }
+  
+  .ns-cl-polaris-card:hover .ns-cl-polaris-card__cta {
+    gap: 12px;
+  }
+  
+  /* AI Preview */
+  .ns-cl-ai-preview {
+    max-width: 800px;
+    margin: 0 auto;
+    background: rgba(26, 26, 26, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    padding: 60px 48px;
+    text-align: center;
+  }
+  
+  .ns-cl-ai-icon {
+    font-size: 56px;
+    margin-bottom: 24px;
+  }
+  
+  .ns-cl-ai-title {
+    font-size: 32px;
+    font-weight: 600;
+    color: #ffffff;
+    margin-bottom: 16px;
+  }
+  
+  .ns-cl-ai-subtitle {
+    font-size: 16px;
+    font-weight: 600;
+    color: #D4AF37;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 20px;
+  }
+  
+  .ns-cl-ai-description {
+    font-size: 18px;
+    color: #a0a0a0;
+    line-height: 1.7;
+  }
+  
+  /* Responsive */
+  @media (max-width: 768px) {
+    .ns-cl-hero {
+      min-height: 60vh;
+    }
+    
+    .ns-cl-hero__content {
+      padding: 60px 24px;
+    }
+    
+    .ns-cl-section {
+      padding: 60px 24px;
+    }
+    
+    .ns-cl-section--compact {
+      padding: 48px 24px;
+    }
+    
+    .ns-cl-breadcrumb {
+      padding: 20px 24px;
+    }
+    
+    .ns-cl-hero__ctas {
+      flex-direction: column;
+      align-items: center;
+    }
+    
+    .ns-cl-btn {
+      width: 100%;
+      max-width: 300px;
+      justify-content: center;
+    }
+    
+    .ns-cl-principles,
+    .ns-cl-insights,
+    .ns-cl-reflections,
+    .ns-cl-toolkit,
+    .ns-cl-cards-grid {
+      grid-template-columns: 1fr;
+    }
+    
+    .ns-cl-ai-preview {
+      padding: 40px 28px;
+    }
+  }
+  
+  /* Reduced Motion */
+  @media (prefers-reduced-motion: reduce) {
+    .ns-cl-btn,
+    .ns-cl-journey-step,
+    .ns-cl-principle-card,
+    .ns-cl-insight-card,
+    .ns-cl-framework-stage,
+    .ns-cl-reflection-card,
+    .ns-cl-toolkit-card,
+    .ns-cl-polaris-card,
+    .ns-cl-polaris-card__image {
+      transition: none;
+    }
+    
+    .ns-cl-btn:hover,
+    .ns-cl-journey-step:hover,
+    .ns-cl-principle-card:hover,
+    .ns-cl-framework-stage:hover,
+    .ns-cl-toolkit-card:hover,
+    .ns-cl-polaris-card:hover {
+      transform: none;
+    }
+    
+    .ns-cl-polaris-card:hover .ns-cl-polaris-card__image {
+      transform: none;
+    }
+  }
+</style>
+
+<div class="ns-cl">
+  
+  <!-- Breadcrumb -->
+  <nav class="ns-cl-breadcrumb">
+    <a href="/">Home</a>
+    <span class="ns-cl-breadcrumb-separator">›</span>
+    <a href="/innovation-laboratory">Innovation Laboratory</a>
+    <span class="ns-cl-breadcrumb-separator">›</span>
+    <a href="/areas-of-exploration">Areas of Exploration</a>
+    <span class="ns-cl-breadcrumb-separator">›</span>
+    <span class="ns-cl-breadcrumb-current">Change Leadership</span>
+  </nav>
+  
+  <!-- Hero Section -->
+  <section class="ns-cl-hero">
+    <div class="ns-cl-hero__background">
+      <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=1920&h=1080&fit=crop&q=80" 
+           alt="Leadership - guiding people toward a bright horizon">
+    </div>
+    <div class="ns-cl-hero__overlay"></div>
+    <div class="ns-cl-hero__content">
+      <h1 class="ns-cl-hero__title">Change Leadership</h1>
+      <p class="ns-cl-hero__tagline">Leading people confidently through transformation.</p>
+      <p class="ns-cl-hero__intro">
+        Change is rarely difficult because of technology. It is difficult because it asks people to leave certainty behind. Great leaders create clarity, confidence, and momentum when everything else feels uncertain.
+      </p>
+      <div class="ns-cl-hero__ctas">
+        <a href="#framework" class="ns-cl-btn ns-cl-btn--primary">
+          Explore the Framework
+          <span>→</span>
+        </a>
+        <a href="#insights" class="ns-cl-btn ns-cl-btn--secondary">
+          Leadership Insights
+        </a>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Section 1: What is Change Leadership? -->
+  <section class="ns-cl-section">
+    <div class="ns-cl-section-header">
+      <h2 class="ns-cl-section-title">What is Change Leadership?</h2>
+      <p class="ns-cl-section-subtitle">
+        Leadership during change is different from managing projects. It's about guiding people through uncertainty with purpose and confidence.
+      </p>
+    </div>
+    
+    <div class="ns-cl-journey">
+      <div class="ns-cl-journey-step">
+        <div class="ns-cl-journey-label">Vision</div>
+        <p class="ns-cl-journey-description">Paint a clear picture of the future worth pursuing</p>
+      </div>
+      <div class="ns-cl-journey-arrow">↓</div>
+      <div class="ns-cl-journey-step">
+        <div class="ns-cl-journey-label">Communication</div>
+        <p class="ns-cl-journey-description">Share the story consistently and authentically</p>
+      </div>
+      <div class="ns-cl-journey-arrow">↓</div>
+      <div class="ns-cl-journey-step">
+        <div class="ns-cl-journey-label">Trust</div>
+        <p class="ns-cl-journey-description">Build confidence through transparency and action</p>
+      </div>
+      <div class="ns-cl-journey-arrow">↓</div>
+      <div class="ns-cl-journey-step">
+        <div class="ns-cl-journey-label">Engagement</div>
+        <p class="ns-cl-journey-description">Involve people in shaping the path forward</p>
+      </div>
+      <div class="ns-cl-journey-arrow">↓</div>
+      <div class="ns-cl-journey-step">
+        <div class="ns-cl-journey-label">Adoption</div>
+        <p class="ns-cl-journey-description">Support people as they embrace new ways of working</p>
+      </div>
+      <div class="ns-cl-journey-arrow">↓</div>
+      <div class="ns-cl-journey-step">
+        <div class="ns-cl-journey-label">Results</div>
+        <p class="ns-cl-journey-description">Deliver meaningful outcomes that reinforce the vision</p>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Section 2: Five Principles of Change Leadership -->
+  <section class="ns-cl-section">
+    <div class="ns-cl-section-header">
+      <h2 class="ns-cl-section-title">The Five Principles of Change Leadership</h2>
+      <p class="ns-cl-section-subtitle">
+        These interconnected principles guide leaders through transformation.
+      </p>
+    </div>
+    
+    <div class="ns-cl-principles">
+      <div class="ns-cl-principle-card">
+        <div class="ns-cl-principle-icon">🎯</div>
+        <h3 class="ns-cl-principle-title">Lead with Purpose</h3>
+        <p class="ns-cl-principle-description">
+          People follow leaders who know where they're going and why it matters. Clarity of purpose creates momentum.
+        </p>
+      </div>
+      
+      <div class="ns-cl-principle-card">
+        <div class="ns-cl-principle-icon">💬</div>
+        <h3 class="ns-cl-principle-title">Communicate with Clarity</h3>
+        <p class="ns-cl-principle-description">
+          Say what needs to be said. Listen to what needs to be heard. Repeat the message until it becomes shared understanding.
+        </p>
+      </div>
+      
+      <div class="ns-cl-principle-card">
+        <div class="ns-cl-principle-icon">🤝</div>
+        <h3 class="ns-cl-principle-title">Build Trust</h3>
+        <p class="ns-cl-principle-description">
+          Trust is earned through consistency, transparency, and following through on commitments—especially when it's difficult.
+        </p>
+      </div>
+      
+      <div class="ns-cl-principle-card">
+        <div class="ns-cl-principle-icon">⚡</div>
+        <h3 class="ns-cl-principle-title">Empower People</h3>
+        <p class="ns-cl-principle-description">
+          Give people the authority, resources, and confidence to contribute meaningfully to the transformation.
+        </p>
+      </div>
+      
+      <div class="ns-cl-principle-card">
+        <div class="ns-cl-principle-icon">🚀</div>
+        <h3 class="ns-cl-principle-title">Sustain Momentum</h3>
+        <p class="ns-cl-principle-description">
+          Change requires energy. Celebrate progress, address obstacles quickly, and keep people moving forward together.
+        </p>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Section 3: Why Change Fails -->
+  <section class="ns-cl-section" id="insights">
+    <div class="ns-cl-section-header">
+      <h2 class="ns-cl-section-title">Why Change Fails</h2>
+      <p class="ns-cl-section-subtitle">
+        Understanding common barriers helps leaders navigate them with confidence.
+      </p>
+    </div>
+    
+    <div class="ns-cl-insights">
+      <div class="ns-cl-insight-card">
+        <div class="ns-cl-insight-icon">🌫️</div>
+        <h3 class="ns-cl-insight-title">Unclear Vision</h3>
+        <p class="ns-cl-insight-description">
+          People can't move toward a future they can't see. Ambiguity creates hesitation and resistance.
+        </p>
+      </div>
+      
+      <div class="ns-cl-insight-card">
+        <div class="ns-cl-insight-icon">📢</div>
+        <h3 class="ns-cl-insight-title">Poor Communication</h3>
+        <p class="ns-cl-insight-description">
+          Silence creates anxiety. Inconsistent messages create confusion. Both erode trust and momentum.
+        </p>
+      </div>
+      
+      <div class="ns-cl-insight-card">
+        <div class="ns-cl-insight-icon">🛑</div>
+        <h3 class="ns-cl-insight-title">Resistance Ignored</h3>
+        <p class="ns-cl-insight-description">
+          Resistance is feedback. When leaders dismiss concerns instead of addressing them, resistance grows stronger.
+        </p>
+      </div>
+      
+      <div class="ns-cl-insight-card">
+        <div class="ns-cl-insight-icon">🔀</div>
+        <h3 class="ns-cl-insight-title">Leadership Misalignment</h3>
+        <p class="ns-cl-insight-description">
+          When leaders send conflicting messages or demonstrate conflicting priorities, teams lose direction and confidence.
+        </p>
+      </div>
+      
+      <div class="ns-cl-insight-card">
+        <div class="ns-cl-insight-icon">❌</div>
+        <h3 class="ns-cl-insight-title">Lack of Trust</h3>
+        <p class="ns-cl-insight-description">
+          Without trust, every message is questioned, every decision is doubted, and every setback confirms people's fears.
+        </p>
+      </div>
+      
+      <div class="ns-cl-insight-card">
+        <div class="ns-cl-insight-icon">⏳</div>
+        <h3 class="ns-cl-insight-title">No Reinforcement</h3>
+        <p class="ns-cl-insight-description">
+          Change requires sustained attention. When leaders move on too quickly, old habits return and momentum disappears.
+        </p>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Section 4: The North Star Change Leadership Framework -->
+  <section class="ns-cl-section" id="framework">
+    <div class="ns-cl-section-header">
+      <h2 class="ns-cl-section-title">The North Star Change Leadership Framework</h2>
+      <p class="ns-cl-section-subtitle">
+        A practical model for guiding people through transformation with confidence and purpose.
+      </p>
+    </div>
+    
+    <div class="ns-cl-framework">
+      <div class="ns-cl-framework-stage">
+        <div class="ns-cl-framework-number">Stage 1</div>
+        <h3 class="ns-cl-framework-title">Inspire</h3>
+        <p class="ns-cl-framework-description">
+          Create a compelling vision of the future. Help people see why change matters and what becomes possible.
+        </p>
+      </div>
+      <div class="ns-cl-framework-arrow">↓</div>
+      
+      <div class="ns-cl-framework-stage">
+        <div class="ns-cl-framework-number">Stage 2</div>
+        <h3 class="ns-cl-framework-title">Align</h3>
+        <p class="ns-cl-framework-description">
+          Ensure leadership speaks with one voice. Build shared understanding of priorities, timelines, and expectations.
+        </p>
+      </div>
+      <div class="ns-cl-framework-arrow">↓</div>
+      
+      <div class="ns-cl-framework-stage">
+        <div class="ns-cl-framework-number">Stage 3</div>
+        <h3 class="ns-cl-framework-title">Engage</h3>
+        <p class="ns-cl-framework-description">
+          Involve people in shaping the path forward. Listen to concerns, address resistance, and build commitment.
+        </p>
+      </div>
+      <div class="ns-cl-framework-arrow">↓</div>
+      
+      <div class="ns-cl-framework-stage">
+        <div class="ns-cl-framework-number">Stage 4</div>
+        <h3 class="ns-cl-framework-title">Enable</h3>
+        <p class="ns-cl-framework-description">
+          Provide the tools, training, and support people need to succeed. Remove obstacles and empower action.
+        </p>
+      </div>
+      <div class="ns-cl-framework-arrow">↓</div>
+      
+      <div class="ns-cl-framework-stage">
+        <div class="ns-cl-framework-number">Stage 5</div>
+        <h3 class="ns-cl-framework-title">Reinforce</h3>
+        <p class="ns-cl-framework-description">
+          Celebrate progress, recognize contributions, and address setbacks quickly. Keep momentum strong.
+        </p>
+      </div>
+      <div class="ns-cl-framework-arrow">↓</div>
+      
+      <div class="ns-cl-framework-stage">
+        <div class="ns-cl-framework-number">Stage 6</div>
+        <h3 class="ns-cl-framework-title">Grow</h3>
+        <p class="ns-cl-framework-description">
+          Embed new ways of working into culture. Build capability for continuous adaptation and improvement.
+        </p>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Section 5: Leadership Reflection -->
+  <section class="ns-cl-section--compact">
+    <div class="ns-cl-section-header">
+      <h2 class="ns-cl-section-title">Leadership Reflection</h2>
+      <p class="ns-cl-section-subtitle">
+        Thoughtful questions to guide your approach to change.
+      </p>
+    </div>
+    
+    <div class="ns-cl-reflections">
+      <div class="ns-cl-reflection-card">
+        <div class="ns-cl-reflection-icon">💭</div>
+        <p class="ns-cl-reflection-question">
+          Are people inspired or simply informed?
+        </p>
+      </div>
+      
+      <div class="ns-cl-reflection-card">
+        <div class="ns-cl-reflection-icon">🎯</div>
+        <p class="ns-cl-reflection-question">
+          Do employees understand the purpose behind the change?
+        </p>
+      </div>
+      
+      <div class="ns-cl-reflection-card">
+        <div class="ns-cl-reflection-icon">🌊</div>
+        <p class="ns-cl-reflection-question">
+          Where is uncertainty greatest?
+        </p>
+      </div>
+      
+      <div class="ns-cl-reflection-card">
+        <div class="ns-cl-reflection-icon">🤐</div>
+        <p class="ns-cl-reflection-question">
+          What conversations are leaders avoiding?
+        </p>
+      </div>
+      
+      <div class="ns-cl-reflection-card">
+        <div class="ns-cl-reflection-icon">🏆</div>
+        <p class="ns-cl-reflection-question">
+          How will success be recognized?
+        </p>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Section 6: Practical Leadership Toolkit -->
+  <section class="ns-cl-section">
+    <div class="ns-cl-section-header">
+      <h2 class="ns-cl-section-title">Practical Leadership Toolkit</h2>
+      <p class="ns-cl-section-subtitle">
+        Resources to support your leadership through transformation.
+      </p>
+    </div>
+    
+    <div class="ns-cl-toolkit">
+      <div class="ns-cl-toolkit-card">
+        <div class="ns-cl-toolkit-icon">💬</div>
+        <h3 class="ns-cl-toolkit-title">Leadership Conversation Guide</h3>
+        <div class="ns-cl-toolkit-badge">Coming Soon</div>
+      </div>
+      
+      <div class="ns-cl-toolkit-card">
+        <div class="ns-cl-toolkit-icon">🗺️</div>
+        <h3 class="ns-cl-toolkit-title">Stakeholder Mapping Canvas</h3>
+        <div class="ns-cl-toolkit-badge">Coming Soon</div>
+      </div>
+      
+      <div class="ns-cl-toolkit-card">
+        <div class="ns-cl-toolkit-icon">✅</div>
+        <h3 class="ns-cl-toolkit-title">Communication Checklist</h3>
+        <div class="ns-cl-toolkit-badge">Coming Soon</div>
+      </div>
+      
+      <div class="ns-cl-toolkit-card">
+        <div class="ns-cl-toolkit-icon">📊</div>
+        <h3 class="ns-cl-toolkit-title">Change Readiness Discussion Guide</h3>
+        <div class="ns-cl-toolkit-badge">Coming Soon</div>
+      </div>
+      
+      <div class="ns-cl-toolkit-card">
+        <div class="ns-cl-toolkit-icon">🎯</div>
+        <h3 class="ns-cl-toolkit-title">Meeting Facilitation Toolkit</h3>
+        <div class="ns-cl-toolkit-badge">Coming Soon</div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Section 7: Related Explorations -->
+  <section class="ns-cl-section">
+    <div class="ns-cl-section-header">
+      <h2 class="ns-cl-section-title">Related Explorations</h2>
+      <p class="ns-cl-section-subtitle">
+        Continue your journey through the Innovation Laboratory.
+      </p>
+    </div>
+    
+    <div class="ns-cl-cards-grid">
+      <a href="/adoption-engineering" class="ns-cl-polaris-card">
+        <div class="ns-cl-polaris-card__image-container">
+          <img class="ns-cl-polaris-card__image" 
+               src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&h=600&fit=crop&q=80" 
+               alt="Adoption Engineering"
+               loading="lazy">
+          <div class="ns-cl-polaris-card__overlay"></div>
+        </div>
+        <div class="ns-cl-polaris-card__content">
+          <span class="ns-cl-polaris-card__category">CHANGE</span>
+          <h3 class="ns-cl-polaris-card__title">Adoption Engineering</h3>
+          <p class="ns-cl-polaris-card__description">
+            Designing change that people actually embrace.
+          </p>
+          <span class="ns-cl-polaris-card__cta">
+            Explore
+            <span>→</span>
+          </span>
+        </div>
+      </a>
+      
+      <a href="/innovation-velocity" class="ns-cl-polaris-card">
+        <div class="ns-cl-polaris-card__image-container">
+          <img class="ns-cl-polaris-card__image" 
+               src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800&h=600&fit=crop&q=80" 
+               alt="Innovation Velocity"
+               loading="lazy">
+          <div class="ns-cl-polaris-card__overlay"></div>
+        </div>
+        <div class="ns-cl-polaris-card__content">
+          <span class="ns-cl-polaris-card__category">FRAMEWORK</span>
+          <h3 class="ns-cl-polaris-card__title">Innovation Velocity</h3>
+          <p class="ns-cl-polaris-card__description">
+            Accelerating the journey from ideas to measurable impact.
+          </p>
+          <span class="ns-cl-polaris-card__cta">
+            Explore
+            <span>→</span>
+          </span>
+        </div>
+      </a>
+      
+      <a href="/business-competitiveness-ai" class="ns-cl-polaris-card">
+        <div class="ns-cl-polaris-card__image-container">
+          <img class="ns-cl-polaris-card__image" 
+               src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&h=600&fit=crop&q=80" 
+               alt="Business Competitiveness with AI"
+               loading="lazy">
+          <div class="ns-cl-polaris-card__overlay"></div>
+        </div>
+        <div class="ns-cl-polaris-card__content">
+          <span class="ns-cl-polaris-card__category">AI</span>
+          <h3 class="ns-cl-polaris-card__title">Business Competitiveness with AI</h3>
+          <p class="ns-cl-polaris-card__description">
+            Using AI to strengthen organizations.
+          </p>
+          <span class="ns-cl-polaris-card__cta">
+            Explore
+            <span>→</span>
+          </span>
+        </div>
+      </a>
+      
+      <a href="/community-intelligence" class="ns-cl-polaris-card">
+        <div class="ns-cl-polaris-card__image-container">
+          <img class="ns-cl-polaris-card__image" 
+               src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=800&h=600&fit=crop&q=80" 
+               alt="Community Intelligence"
+               loading="lazy">
+          <div class="ns-cl-polaris-card__overlay"></div>
+        </div>
+        <div class="ns-cl-polaris-card__content">
+          <span class="ns-cl-polaris-card__category">COMMUNITY</span>
+          <h3 class="ns-cl-polaris-card__title">Community Intelligence</h3>
+          <p class="ns-cl-polaris-card__description">
+            Connecting people, knowledge, and organizations.
+          </p>
+          <span class="ns-cl-polaris-card__cta">
+            Explore
+            <span>→</span>
+          </span>
+        </div>
+      </a>
+    </div>
+  </section>
+  
+  <!-- Ask the Innovation Laboratory -->
+  <section class="ns-cl-section--compact">
+    <div class="ns-cl-ai-preview">
+      <div class="ns-cl-ai-icon">⭐</div>
+      <h2 class="ns-cl-ai-title">Ask the Innovation Laboratory</h2>
+      <p class="ns-cl-ai-subtitle">Coming Soon</p>
+      <p class="ns-cl-ai-description">
+        An AI companion that helps leaders navigate organizational transformation with practical guidance and research-backed insights.
+      </p>
+    </div>
+  </section>
+  
+</div>

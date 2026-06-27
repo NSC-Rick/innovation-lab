@@ -1,0 +1,38 @@
+/*
+ * North Star Design System - Main Stylesheet
+ * 
+ * Purpose: Core stylesheet that imports and orchestrates all design system styles
+ * 
+ * This file serves as the entry point for the North Star Design System.
+ * It establishes the foundation for a premium, minimal, cinematic design language
+ * with dark themes, gold accents, and smooth animations.
+ * 
+ * Design Principles:
+ * - Premium & Minimal aesthetic
+ * - Cinematic experience
+ * - Dark theme with gold accents
+ * - Rounded cards and smooth transitions
+ * - Fully responsive
+ * - Squarespace Code Block compatible
+ * 
+ * Usage:
+ * Import this file in your HTML or include via Squarespace Code Block
+ * 
+ * TODO: Add CSS custom properties (variables) for the design system
+ * TODO: Define spacing scale
+ * TODO: Define breakpoints for responsive design
+ * TODO: Add utility classes
+ */
+
+:root {
+  /* TODO: Define CSS custom properties here */
+  /* Color palette, spacing, typography scales, etc. */
+}
+
+/* TODO: Add CSS reset or normalize */
+
+/* TODO: Add base styles */
+
+/* TODO: Add utility classes */
+
+/* TODO: Add component-specific imports or styles */

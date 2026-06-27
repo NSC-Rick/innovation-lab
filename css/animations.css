@@ -1,0 +1,468 @@
+/**
+ * North Star Design System - Motion & Animation System
+ * 
+ * WHY THIS EXISTS:
+ * Motion creates life and guides attention. Our animation system is designed to feel
+ * cinematic and premium while remaining subtle and purposeful. Every animation serves
+ * a function: providing feedback, guiding attention, or creating delight. We never
+ * animate for animation's sake.
+ * 
+ * PHILOSOPHY:
+ * - Calm over flashy - animations should feel natural, not jarring
+ * - Purposeful motion - every animation has a reason to exist
+ * - Performance first - 60fps minimum, GPU-accelerated
+ * - Respect user preferences - honor prefers-reduced-motion
+ * - Cinematic timing - easing curves inspired by film and physics
+ * 
+ * PERFORMANCE:
+ * We only animate properties that don't trigger layout recalculation:
+ * - transform (translate, scale, rotate)
+ * - opacity
+ * - filter (blur, etc.)
+ * Avoid animating: width, height, top, left, margin, padding
+ */
+
+/* ============================================
+ * DURATION TOKENS
+ * ============================================
+ * WHY: Consistent timing creates rhythm and predictability.
+ * Faster for small UI changes, slower for major transitions.
+ */
+
+:root {
+  --ns-duration-instant: 100ms;     /* Instant feedback - hover states */
+  --ns-duration-fast: 200ms;        /* Quick transitions - tooltips, dropdowns */
+  --ns-duration-normal: 300ms;      /* Standard transitions - most UI */
+  --ns-duration-moderate: 400ms;    /* Moderate transitions - cards, modals */
+  --ns-duration-slow: 600ms;        /* Slow transitions - page transitions */
+  --ns-duration-slower: 800ms;      /* Very slow - dramatic reveals */
+}
+
+/* ============================================
+ * EASING FUNCTIONS
+ * ============================================
+ * WHY: Easing creates natural, physics-based motion. Linear motion feels
+ * robotic; eased motion feels organic and premium.
+ * 
+ * NAMING: ease-[in/out/in-out]-[curve-name]
+ */
+
+:root {
+  /* Standard Easing - smooth, general purpose */
+  --ns-ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  
+  /* Ease Out - starts fast, ends slow (most common for UI) */
+  --ns-ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --ns-ease-out-back: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ns-ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ns-ease-out-circ: cubic-bezier(0, 0.55, 0.45, 1);
+  
+  /* Ease In - starts slow, ends fast (for exits) */
+  --ns-ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ns-ease-in-back: cubic-bezier(0.36, 0, 0.66, -0.56);
+  --ns-ease-in-expo: cubic-bezier(0.7, 0, 0.84, 0);
+  
+  /* Ease In-Out - slow start and end (for continuous motion) */
+  --ns-ease-in-out: cubic-bezier(0.4, 0, 0.6, 1);
+  --ns-ease-in-out-back: cubic-bezier(0.68, -0.6, 0.32, 1.6);
+  
+  /* Cinematic - film-inspired easing */
+  --ns-ease-cinematic: cubic-bezier(0.83, 0, 0.17, 1);
+  
+  /* Bounce - playful, use sparingly */
+  --ns-ease-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+/* ============================================
+ * KEYFRAME ANIMATIONS
+ * ============================================ */
+
+/* Fade In */
+@keyframes ns-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Fade Out */
+@keyframes ns-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+/* Slide Up */
+@keyframes ns-slide-up {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Slide Down */
+@keyframes ns-slide-down {
+  from {
+    transform: translateY(-20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Slide In from Left */
+@keyframes ns-slide-in-left {
+  from {
+    transform: translateX(-20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* Slide In from Right */
+@keyframes ns-slide-in-right {
+  from {
+    transform: translateX(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* Scale In */
+@keyframes ns-scale-in {
+  from {
+    transform: scale(0.95);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Scale Out */
+@keyframes ns-scale-out {
+  from {
+    transform: scale(1);
+    opacity: 1;
+  }
+  to {
+    transform: scale(0.95);
+    opacity: 0;
+  }
+}
+
+/* Pulse - subtle attention grabber */
+@keyframes ns-pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+/* Shimmer - loading state */
+@keyframes ns-shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+/* Spin - loading spinner */
+@keyframes ns-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Glow - subtle emphasis */
+@keyframes ns-glow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(212, 175, 55, 0.4);
+  }
+}
+
+/* ============================================
+ * ANIMATION UTILITY CLASSES
+ * ============================================ */
+
+/* Fade Animations */
+.ns-animate-fade-in {
+  animation: ns-fade-in var(--ns-duration-normal) var(--ns-ease-smooth);
+}
+
+.ns-animate-fade-out {
+  animation: ns-fade-out var(--ns-duration-normal) var(--ns-ease-smooth);
+}
+
+/* Slide Animations */
+.ns-animate-slide-up {
+  animation: ns-slide-up var(--ns-duration-moderate) var(--ns-ease-out);
+}
+
+.ns-animate-slide-down {
+  animation: ns-slide-down var(--ns-duration-moderate) var(--ns-ease-out);
+}
+
+.ns-animate-slide-in-left {
+  animation: ns-slide-in-left var(--ns-duration-moderate) var(--ns-ease-out);
+}
+
+.ns-animate-slide-in-right {
+  animation: ns-slide-in-right var(--ns-duration-moderate) var(--ns-ease-out);
+}
+
+/* Scale Animations */
+.ns-animate-scale-in {
+  animation: ns-scale-in var(--ns-duration-normal) var(--ns-ease-out);
+}
+
+.ns-animate-scale-out {
+  animation: ns-scale-out var(--ns-duration-normal) var(--ns-ease-in);
+}
+
+/* Loading Animations */
+.ns-animate-pulse {
+  animation: ns-pulse 2s var(--ns-ease-in-out) infinite;
+}
+
+.ns-animate-spin {
+  animation: ns-spin 1s linear infinite;
+}
+
+.ns-animate-glow {
+  animation: ns-glow 2s var(--ns-ease-in-out) infinite;
+}
+
+/* ============================================
+ * TRANSITION UTILITIES
+ * ============================================ */
+
+/* All Properties */
+.ns-transition-all {
+  transition: all var(--ns-duration-normal) var(--ns-ease-smooth);
+}
+
+.ns-transition-all-fast {
+  transition: all var(--ns-duration-fast) var(--ns-ease-smooth);
+}
+
+.ns-transition-all-slow {
+  transition: all var(--ns-duration-slow) var(--ns-ease-smooth);
+}
+
+/* Specific Properties */
+.ns-transition-opacity {
+  transition: opacity var(--ns-duration-normal) var(--ns-ease-smooth);
+}
+
+.ns-transition-transform {
+  transition: transform var(--ns-duration-normal) var(--ns-ease-smooth);
+}
+
+.ns-transition-colors {
+  transition: color var(--ns-duration-normal) var(--ns-ease-smooth),
+              background-color var(--ns-duration-normal) var(--ns-ease-smooth),
+              border-color var(--ns-duration-normal) var(--ns-ease-smooth);
+}
+
+.ns-transition-shadow {
+  transition: box-shadow var(--ns-duration-normal) var(--ns-ease-smooth);
+}
+
+/* ============================================
+ * HOVER EFFECTS
+ * ============================================
+ * WHY: Hover effects provide immediate feedback and create delight.
+ * They should be subtle and purposeful.
+ */
+
+/* Lift on Hover */
+.ns-hover-lift {
+  transition: transform var(--ns-duration-normal) var(--ns-ease-out);
+}
+
+.ns-hover-lift:hover {
+  transform: translateY(-4px);
+}
+
+/* Scale on Hover */
+.ns-hover-scale {
+  transition: transform var(--ns-duration-normal) var(--ns-ease-out);
+}
+
+.ns-hover-scale:hover {
+  transform: scale(1.05);
+}
+
+/* Glow on Hover */
+.ns-hover-glow {
+  transition: box-shadow var(--ns-duration-normal) var(--ns-ease-smooth);
+}
+
+.ns-hover-glow:hover {
+  box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+}
+
+/* Brighten on Hover */
+.ns-hover-brighten {
+  transition: filter var(--ns-duration-normal) var(--ns-ease-smooth);
+}
+
+.ns-hover-brighten:hover {
+  filter: brightness(1.1);
+}
+
+/* Gold Accent on Hover */
+.ns-hover-gold {
+  transition: color var(--ns-duration-fast) var(--ns-ease-smooth);
+}
+
+.ns-hover-gold:hover {
+  color: var(--ns-color-gold-500);
+}
+
+/* ============================================
+ * SCROLL REVEAL UTILITIES
+ * ============================================
+ * WHY: Scroll-triggered animations create a sense of discovery and
+ * guide attention as users explore content.
+ * 
+ * USAGE: Add these classes, then use JavaScript Intersection Observer
+ * to add .is-visible when element enters viewport.
+ */
+
+.ns-scroll-reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity var(--ns-duration-moderate) var(--ns-ease-out),
+              transform var(--ns-duration-moderate) var(--ns-ease-out);
+}
+
+.ns-scroll-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Stagger delays for sequential reveals */
+.ns-scroll-reveal-delay-1 {
+  transition-delay: 100ms;
+}
+
+.ns-scroll-reveal-delay-2 {
+  transition-delay: 200ms;
+}
+
+.ns-scroll-reveal-delay-3 {
+  transition-delay: 300ms;
+}
+
+.ns-scroll-reveal-delay-4 {
+  transition-delay: 400ms;
+}
+
+/* ============================================
+ * LOADING STATES
+ * ============================================ */
+
+/* Skeleton Loading */
+.ns-skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--ns-color-dark-700) 0%,
+    var(--ns-color-dark-600) 50%,
+    var(--ns-color-dark-700) 100%
+  );
+  background-size: 200% 100%;
+  animation: ns-shimmer 2s ease-in-out infinite;
+  border-radius: 4px;
+}
+
+/* Spinner */
+.ns-spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--ns-color-dark-600);
+  border-top-color: var(--ns-color-gold-500);
+  border-radius: 50%;
+  animation: ns-spin 0.8s linear infinite;
+}
+
+/* Pulse Loader */
+.ns-pulse-loader {
+  animation: ns-pulse 1.5s var(--ns-ease-in-out) infinite;
+}
+
+/* ============================================
+ * ACCESSIBILITY - REDUCED MOTION
+ * ============================================
+ * WHY: Some users experience motion sickness or prefer reduced motion.
+ * We respect this preference by disabling or minimizing animations.
+ */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  
+  /* Keep essential feedback but remove decorative motion */
+  .ns-hover-lift:hover {
+    transform: none;
+  }
+  
+  .ns-hover-scale:hover {
+    transform: none;
+  }
+  
+  .ns-scroll-reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ============================================
+ * PERFORMANCE HINTS
+ * ============================================
+ * WHY: These hints tell the browser to optimize for animation performance.
+ */
+
+.ns-will-animate {
+  will-change: transform, opacity;
+}
+
+/* Remove will-change after animation completes to free resources */
+.ns-will-animate.animation-complete {
+  will-change: auto;
+}

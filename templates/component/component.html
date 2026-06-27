@@ -1,0 +1,96 @@
+<!--
+  North Star Design System - [Component Name]
+  
+  TEMPLATE INSTRUCTIONS:
+  1. Replace [component-name] with actual component name (kebab-case)
+  2. Use semantic HTML5 elements
+  3. Include all necessary ARIA attributes
+  4. Ensure keyboard accessibility
+  5. Follow BEM naming convention: ns-[component]__[element]--[modifier]
+  6. Delete this comment block when creating real component
+-->
+
+<!-- 
+  ACCESSIBILITY CHECKLIST:
+  ☐ Semantic HTML used
+  ☐ ARIA roles defined (if needed)
+  ☐ ARIA labels provided
+  ☐ Keyboard navigable
+  ☐ Focus states visible
+  ☐ Screen reader tested
+  ☐ Color contrast verified (WCAG AA)
+  ☐ Touch targets 44x44px minimum
+-->
+
+<div class="ns-[component-name]" role="[role-if-needed]" aria-label="[Descriptive label]">
+  
+  <!-- Component Header (if applicable) -->
+  <div class="ns-[component-name]__header">
+    <h3 class="ns-[component-name]__title">
+      [Component Title]
+    </h3>
+    <p class="ns-[component-name]__description">
+      [Optional description text]
+    </p>
+  </div>
+  
+  <!-- Component Body -->
+  <div class="ns-[component-name]__body">
+    
+    <!-- Main Content Area -->
+    <div class="ns-[component-name]__content">
+      [Main content goes here]
+    </div>
+    
+    <!-- Interactive Elements (if applicable) -->
+    <button 
+      class="ns-[component-name]__action"
+      type="button"
+      aria-label="[Action description]"
+    >
+      [Action Text]
+    </button>
+    
+  </div>
+  
+  <!-- Component Footer (if applicable) -->
+  <div class="ns-[component-name]__footer">
+    [Footer content]
+  </div>
+  
+</div>
+
+<!-- 
+  VARIANT EXAMPLE: Add modifier class for variants
+  
+  <div class="ns-[component-name] ns-[component-name]--[variant-name]">
+    ...
+  </div>
+-->
+
+<!-- 
+  STATE EXAMPLE: Add state class for dynamic states
+  
+  <div class="ns-[component-name] is-loading">
+    ...
+  </div>
+  
+  <div class="ns-[component-name] is-disabled">
+    ...
+  </div>
+-->
+
+<!-- 
+  USAGE NOTES:
+  
+  1. Always include aria-label or aria-labelledby for screen readers
+  2. Use semantic HTML (nav, article, section, etc.) when appropriate
+  3. Ensure all interactive elements are keyboard accessible (tab, enter, space)
+  4. Provide visible focus indicators (handled by CSS)
+  5. Use button for actions, a for navigation
+  6. Include loading and error states if component fetches data
+  7. Test with keyboard only (no mouse)
+  8. Test with screen reader (NVDA, JAWS, VoiceOver)
+  9. Verify color contrast with browser tools
+  10. Test on mobile devices (touch targets, viewport)
+-->

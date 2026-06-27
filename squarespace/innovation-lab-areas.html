@@ -1,0 +1,474 @@
+<!-- 
+  NORTH STAR INNOVATION LAB - AREAS OF EXPLORATION
+  Squarespace Code Block - Ready to Copy & Paste
+  
+  INSTRUCTIONS:
+  1. Copy this entire file
+  2. In Squarespace, add a Code Block
+  3. Paste this code
+  4. Save and publish
+  
+  No external dependencies required.
+-->
+
+<style>
+  /* Reset for Code Block */
+  .ns-exploration-section * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  /* Section Container */
+  .ns-exploration-section {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 80px 40px;
+    background-color: rgba(10, 10, 10, 0.15);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  }
+  
+  /* Section Header */
+  .ns-exploration-header {
+    text-align: center;
+    margin-bottom: 64px;
+  }
+  
+  .ns-exploration-title {
+    font-size: 48px;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+  
+  .ns-exploration-subtitle {
+    font-size: 20px;
+    color: #a0a0a0;
+    line-height: 1.6;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+  
+  /* Card Grid */
+  .ns-exploration-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    margin-bottom: 48px;
+  }
+  
+  /* Polaris Card */
+  .ns-polaris-card {
+    position: relative;
+    display: block;
+    background-color: #1a1a1a;
+    border-radius: 16px;
+    overflow: hidden;
+    text-decoration: none;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  
+  .ns-polaris-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(212, 175, 55, 0.3);
+    border-color: rgba(212, 175, 55, 0.4);
+  }
+  
+  /* Image Container */
+  .ns-polaris-card__image-container {
+    position: relative;
+    width: 100%;
+    padding-top: 75%; /* 4:3 aspect ratio */
+    overflow: hidden;
+    background-color: #242424;
+  }
+  
+  .ns-polaris-card__image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .ns-polaris-card:hover .ns-polaris-card__image {
+    transform: scale(1.08);
+  }
+  
+  /* Gradient Overlay */
+  .ns-polaris-card__overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(10, 10, 10, 0) 0%,
+      rgba(10, 10, 10, 0.4) 50%,
+      rgba(10, 10, 10, 0.95) 100%
+    );
+    pointer-events: none;
+    transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .ns-polaris-card:hover .ns-polaris-card__overlay {
+    opacity: 0.85;
+  }
+  
+  /* Card Content */
+  .ns-polaris-card__content {
+    padding: 32px 28px;
+    position: relative;
+    z-index: 1;
+  }
+  
+  .ns-polaris-card__category {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    color: #D4AF37;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 12px;
+  }
+  
+  .ns-polaris-card__title {
+    font-size: 24px;
+    font-weight: 600;
+    color: #ffffff;
+    line-height: 1.3;
+    margin-bottom: 12px;
+    letter-spacing: -0.01em;
+  }
+  
+  .ns-polaris-card__description {
+    font-size: 15px;
+    color: #b0b0b0;
+    line-height: 1.6;
+    margin-bottom: 20px;
+  }
+  
+  .ns-polaris-card__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #D4AF37;
+    transition: gap 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .ns-polaris-card:hover .ns-polaris-card__cta {
+    gap: 12px;
+  }
+  
+  .cta-arrow {
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .ns-polaris-card:hover .cta-arrow {
+    transform: translateX(4px);
+  }
+  
+  /* Responsive Design */
+  @media (max-width: 1200px) {
+    .ns-exploration-section {
+      padding: 64px 32px;
+    }
+    
+    .ns-exploration-title {
+      font-size: 40px;
+    }
+    
+    .ns-exploration-grid {
+      gap: 24px;
+    }
+  }
+  
+  @media (max-width: 900px) {
+    .ns-exploration-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .ns-exploration-title {
+      font-size: 36px;
+    }
+    
+    .ns-exploration-subtitle {
+      font-size: 18px;
+    }
+  }
+  
+  @media (max-width: 600px) {
+    .ns-exploration-section {
+      padding: 48px 20px;
+    }
+    
+    .ns-exploration-header {
+      margin-bottom: 40px;
+    }
+    
+    .ns-exploration-title {
+      font-size: 32px;
+    }
+    
+    .ns-exploration-subtitle {
+      font-size: 16px;
+    }
+    
+    .ns-exploration-grid {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    
+    .ns-polaris-card__content {
+      padding: 24px 20px;
+    }
+    
+    .ns-polaris-card__title {
+      font-size: 20px;
+    }
+  }
+  
+  /* Reduced Motion Support */
+  @media (prefers-reduced-motion: reduce) {
+    .ns-polaris-card,
+    .ns-polaris-card__image,
+    .ns-polaris-card__overlay,
+    .ns-polaris-card__cta,
+    .cta-arrow {
+      transition: none;
+    }
+    
+    .ns-polaris-card:hover {
+      transform: none;
+    }
+    
+    .ns-polaris-card:hover .ns-polaris-card__image {
+      transform: none;
+    }
+  }
+</style>
+
+<section class="ns-exploration-section">
+  
+  <!-- Section Header -->
+  <div class="ns-exploration-header">
+    <h2 class="ns-exploration-title">Areas of Exploration</h2>
+    <p class="ns-exploration-subtitle">
+      We guide organizations through transformative innovation across emerging technologies and strategic domains.
+    </p>
+  </div>
+  
+  <!-- 3x3 Card Grid -->
+  <div class="ns-exploration-grid">
+    
+    <!-- Card 1: Innovation Velocity -->
+    <a href="/innovation-velocity" class="ns-polaris-card">
+      <div class="ns-polaris-card__image-container">
+        <img class="ns-polaris-card__image" 
+             src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800&h=600&fit=crop&q=80" 
+             alt="Innovation velocity - movement and momentum"
+             loading="lazy">
+        <div class="ns-polaris-card__overlay"></div>
+      </div>
+      <div class="ns-polaris-card__content">
+        <span class="ns-polaris-card__category">FRAMEWORK</span>
+        <h3 class="ns-polaris-card__title">Innovation Velocity</h3>
+        <p class="ns-polaris-card__description">
+          Accelerating the journey from ideas to measurable impact.
+        </p>
+        <span class="ns-polaris-card__cta">
+          Explore
+          <span class="cta-arrow">→</span>
+        </span>
+      </div>
+    </a>
+    
+    <!-- Card 2: Adoption Engineering -->
+    <a href="/adoption-engineering" class="ns-polaris-card">
+      <div class="ns-polaris-card__image-container">
+        <img class="ns-polaris-card__image" 
+             src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&h=600&fit=crop&q=80" 
+             alt="Adoption engineering - people and transformation"
+             loading="lazy">
+        <div class="ns-polaris-card__overlay"></div>
+      </div>
+      <div class="ns-polaris-card__content">
+        <span class="ns-polaris-card__category">CHANGE</span>
+        <h3 class="ns-polaris-card__title">Adoption Engineering</h3>
+        <p class="ns-polaris-card__description">
+          Designing change that people actually embrace.
+        </p>
+        <span class="ns-polaris-card__cta">
+          Explore
+          <span class="cta-arrow">→</span>
+        </span>
+      </div>
+    </a>
+    
+    <!-- Card 3: Community Intelligence -->
+    <a href="/community-intelligence" class="ns-polaris-card">
+      <div class="ns-polaris-card__image-container">
+        <img class="ns-polaris-card__image" 
+             src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=800&h=600&fit=crop&q=80" 
+             alt="Community intelligence - connected networks"
+             loading="lazy">
+        <div class="ns-polaris-card__overlay"></div>
+      </div>
+      <div class="ns-polaris-card__content">
+        <span class="ns-polaris-card__category">COMMUNITY</span>
+        <h3 class="ns-polaris-card__title">Community Intelligence</h3>
+        <p class="ns-polaris-card__description">
+          Connecting people, knowledge, and organizations to strengthen communities.
+        </p>
+        <span class="ns-polaris-card__cta">
+          Explore
+          <span class="cta-arrow">→</span>
+        </span>
+      </div>
+    </a>
+    
+    <!-- Card 4: Small Business Intelligence -->
+    <a href="/small-business-intelligence" class="ns-polaris-card">
+      <div class="ns-polaris-card__image-container">
+        <img class="ns-polaris-card__image" 
+             src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&h=600&fit=crop&q=80" 
+             alt="Small business intelligence - analytics and insight"
+             loading="lazy">
+        <div class="ns-polaris-card__overlay"></div>
+      </div>
+      <div class="ns-polaris-card__content">
+        <span class="ns-polaris-card__category">BUSINESS</span>
+        <h3 class="ns-polaris-card__title">Small Business Intelligence</h3>
+        <p class="ns-polaris-card__description">
+          Helping entrepreneurs make smarter decisions through data, AI, and practical insight.
+        </p>
+        <span class="ns-polaris-card__cta">
+          Explore
+          <span class="cta-arrow">→</span>
+        </span>
+      </div>
+    </a>
+    
+    <!-- Card 5: Business Competitiveness with AI -->
+    <a href="/business-competitiveness-ai" class="ns-polaris-card">
+      <div class="ns-polaris-card__image-container">
+        <img class="ns-polaris-card__image" 
+             src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&h=600&fit=crop&q=80" 
+             alt="Business competitiveness with AI - modern technology"
+             loading="lazy">
+        <div class="ns-polaris-card__overlay"></div>
+      </div>
+      <div class="ns-polaris-card__content">
+        <span class="ns-polaris-card__category">AI</span>
+        <h3 class="ns-polaris-card__title">Business Competitiveness with AI</h3>
+        <p class="ns-polaris-card__description">
+          Using artificial intelligence to strengthen organizations, productivity, and competitive advantage.
+        </p>
+        <span class="ns-polaris-card__cta">
+          Explore
+          <span class="cta-arrow">→</span>
+        </span>
+      </div>
+    </a>
+    
+    <!-- Card 6: Change Leadership -->
+    <a href="/change-leadership" class="ns-polaris-card">
+      <div class="ns-polaris-card__image-container">
+        <img class="ns-polaris-card__image" 
+             src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=800&h=600&fit=crop&q=80" 
+             alt="Change leadership - guiding transformation"
+             loading="lazy">
+        <div class="ns-polaris-card__overlay"></div>
+      </div>
+      <div class="ns-polaris-card__content">
+        <span class="ns-polaris-card__category">LEADERSHIP</span>
+        <h3 class="ns-polaris-card__title">Change Leadership</h3>
+        <p class="ns-polaris-card__description">
+          Leading people confidently through transformation.
+        </p>
+        <span class="ns-polaris-card__cta">
+          Explore
+          <span class="cta-arrow">→</span>
+        </span>
+      </div>
+    </a>
+    
+    <!-- Card 7: Experiments -->
+    <a href="/experiments" class="ns-polaris-card">
+      <div class="ns-polaris-card__image-container">
+        <img class="ns-polaris-card__image" 
+             src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=800&h=600&fit=crop&q=80" 
+             alt="Experiments - innovation lab and prototyping"
+             loading="lazy">
+        <div class="ns-polaris-card__overlay"></div>
+      </div>
+      <div class="ns-polaris-card__content">
+        <span class="ns-polaris-card__category">LAB</span>
+        <h3 class="ns-polaris-card__title">Experiments</h3>
+        <p class="ns-polaris-card__description">
+          Testing ideas through rapid prototyping and practical exploration.
+        </p>
+        <span class="ns-polaris-card__cta">
+          Explore
+          <span class="cta-arrow">→</span>
+        </span>
+      </div>
+    </a>
+    
+    <!-- Card 8: Research & Insights -->
+    <a href="/research-insights" class="ns-polaris-card">
+      <div class="ns-polaris-card__image-container">
+        <img class="ns-polaris-card__image" 
+             src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=800&h=600&fit=crop&q=80" 
+             alt="Research and insights - knowledge library"
+             loading="lazy">
+        <div class="ns-polaris-card__overlay"></div>
+      </div>
+      <div class="ns-polaris-card__content">
+        <span class="ns-polaris-card__category">KNOWLEDGE</span>
+        <h3 class="ns-polaris-card__title">Research & Insights</h3>
+        <p class="ns-polaris-card__description">
+          Curated research, observations, frameworks, and thought leadership.
+        </p>
+        <span class="ns-polaris-card__cta">
+          Explore
+          <span class="cta-arrow">→</span>
+        </span>
+      </div>
+    </a>
+    
+    <!-- Card 9: Future Signals -->
+    <a href="/future-signals" class="ns-polaris-card">
+      <div class="ns-polaris-card__image-container">
+        <img class="ns-polaris-card__image" 
+             src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=800&h=600&fit=crop&q=80" 
+             alt="Future signals - emerging technology and horizon"
+             loading="lazy">
+        <div class="ns-polaris-card__overlay"></div>
+      </div>
+      <div class="ns-polaris-card__content">
+        <span class="ns-polaris-card__category">FUTURE</span>
+        <h3 class="ns-polaris-card__title">Future Signals</h3>
+        <p class="ns-polaris-card__description">
+          Emerging technologies, trends, and ideas worth watching.
+        </p>
+        <span class="ns-polaris-card__cta">
+          Explore
+          <span class="cta-arrow">→</span>
+        </span>
+      </div>
+    </a>
+    
+  </div>
+  
+</section>

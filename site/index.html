@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="North Star Design System - A premium, cinematic design system for innovation labs. Premium • Calm • Cinematic • Intelligent • Human • Exploratory • Timeless.">
+  <title>North Star Design System</title>
+  
+  <!-- Design System CSS -->
+  <link rel="stylesheet" href="../css/colors.css">
+  <link rel="stylesheet" href="../css/typography.css">
+  <link rel="stylesheet" href="../css/spacing.css">
+  <link rel="stylesheet" href="../css/shadows.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  
+  <!-- Component CSS -->
+  <link rel="stylesheet" href="../components/cards/polaris-card.css">
+  
+  <!-- Site CSS -->
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/navigation.css">
+  <link rel="stylesheet" href="css/home.css">
+</head>
+<body>
+  
+  <!-- Skip to main content -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  
+  <!-- Mobile Menu Toggle -->
+  <button class="mobile-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+    <span class="hamburger-icon">
+      <span></span>
+      <span></span>
+      <span></span>
+    </span>
+  </button>
+  
+  <!-- Sidebar Navigation -->
+  <nav class="site-nav" role="navigation" aria-label="Main navigation">
+    <div class="site-nav__header">
+      <a href="index.html" class="site-logo">
+        <span class="site-logo__icon">★</span>
+        <span class="site-logo__text">North Star</span>
+      </a>
+      <span class="site-version">v2.0.0</span>
+    </div>
+    
+    <div class="site-nav__search">
+      <input type="search" 
+             class="search-input" 
+             placeholder="Search..." 
+             aria-label="Search documentation"
+             id="site-search">
+      <span class="search-shortcut" aria-hidden="true">⌘K</span>
+    </div>
+    
+    <ul class="site-nav__menu">
+      <li>
+        <a href="index.html" class="site-nav__link is-active" aria-current="page">
+          <span class="nav-icon">🏠</span>
+          Home
+        </a>
+      </li>
+      <li>
+        <a href="getting-started.html" class="site-nav__link">
+          <span class="nav-icon">🚀</span>
+          Getting Started
+        </a>
+      </li>
+      <li>
+        <a href="principles.html" class="site-nav__link">
+          <span class="nav-icon">💎</span>
+          Design Principles
+        </a>
+      </li>
+      
+      <li class="site-nav__section">
+        <button class="site-nav__section-toggle" aria-expanded="true">
+          <span class="nav-icon">🎨</span>
+          Design Tokens
+          <span class="toggle-icon" aria-hidden="true">▼</span>
+        </button>
+        <ul class="site-nav__submenu">
+          <li><a href="tokens/colors.html" class="site-nav__link">Colors</a></li>
+          <li><a href="tokens/typography.html" class="site-nav__link">Typography</a></li>
+          <li><a href="tokens/spacing.html" class="site-nav__link">Spacing</a></li>
+          <li><a href="tokens/shadows.html" class="site-nav__link">Shadows</a></li>
+          <li><a href="tokens/motion.html" class="site-nav__link">Motion</a></li>
+        </ul>
+      </li>
+      
+      <li class="site-nav__section">
+        <button class="site-nav__section-toggle" aria-expanded="false">
+          <span class="nav-icon">🧩</span>
+          Components
+          <span class="toggle-icon" aria-hidden="true">▶</span>
+        </button>
+        <ul class="site-nav__submenu">
+          <li><a href="components/index.html" class="site-nav__link">All Components</a></li>
+          <li><a href="components/buttons.html" class="site-nav__link">Buttons</a></li>
+          <li><a href="components/cards.html" class="site-nav__link">Cards</a></li>
+          <li><a href="components/forms.html" class="site-nav__link">Forms</a></li>
+          <li><a href="components/navigation.html" class="site-nav__link">Navigation</a></li>
+          <li><a href="components/tables.html" class="site-nav__link">Tables</a></li>
+          <li><a href="components/dialogs.html" class="site-nav__link">Dialogs</a></li>
+          <li><a href="components/alerts.html" class="site-nav__link">Alerts</a></li>
+          <li><a href="components/badges.html" class="site-nav__link">Badges</a></li>
+          <li><a href="components/tooltips.html" class="site-nav__link">Tooltips</a></li>
+        </ul>
+      </li>
+      
+      <li>
+        <a href="patterns.html" class="site-nav__link">
+          <span class="nav-icon">📐</span>
+          Patterns
+        </a>
+      </li>
+      <li>
+        <a href="playground.html" class="site-nav__link">
+          <span class="nav-icon">🎮</span>
+          Playground
+        </a>
+      </li>
+      
+      <li class="site-nav__section">
+        <button class="site-nav__section-toggle" aria-expanded="false">
+          <span class="nav-icon">📚</span>
+          Documentation
+          <span class="toggle-icon" aria-hidden="true">▶</span>
+        </button>
+        <ul class="site-nav__submenu">
+          <li><a href="docs/manifest.html" class="site-nav__link">Manifesto</a></li>
+          <li><a href="docs/architecture.html" class="site-nav__link">Architecture Decisions</a></li>
+          <li><a href="docs/standards.html" class="site-nav__link">Component Standards</a></li>
+          <li><a href="docs/naming.html" class="site-nav__link">Naming Conventions</a></li>
+          <li><a href="docs/lifecycle.html" class="site-nav__link">Component Lifecycle</a></li>
+          <li><a href="docs/checklist.html" class="site-nav__link">Quality Checklist</a></li>
+          <li><a href="docs/scorecard.html" class="site-nav__link">Component Scorecard</a></li>
+        </ul>
+      </li>
+      
+      <li>
+        <a href="roadmap.html" class="site-nav__link">
+          <span class="nav-icon">🗺️</span>
+          Roadmap
+        </a>
+      </li>
+      <li>
+        <a href="about.html" class="site-nav__link">
+          <span class="nav-icon">ℹ️</span>
+          About
+        </a>
+      </li>
+    </ul>
+    
+    <div class="site-nav__footer">
+      <a href="https://github.com/northstar/design-system" 
+         class="nav-footer-link" 
+         target="_blank" 
+         rel="noopener noreferrer">
+        <span class="nav-icon">⚡</span>
+        GitHub
+      </a>
+      <a href="#" class="nav-footer-link">
+        <span class="nav-icon">🌙</span>
+        Dark Mode
+      </a>
+    </div>
+  </nav>
+  
+  <!-- Main Content -->
+  <main id="main-content" class="site-main">
+    
+    <!-- Hero Section -->
+    <section class="hero" role="banner">
+      <div class="hero__background" aria-hidden="true"></div>
+      
+      <div class="hero__content">
+        <div class="hero__badge">
+          <span class="badge-icon">★</span>
+          <span class="badge-text">Design System v2.0.0</span>
+        </div>
+        
+        <h1 class="hero__title">
+          The North Star<br>
+          Design System
+        </h1>
+        
+        <p class="hero__subtitle">
+          A premium, cinematic design system for innovation labs.
+        </p>
+        
+        <div class="hero__principles">
+          <span class="principle">Premium</span>
+          <span class="principle-separator">•</span>
+          <span class="principle">Calm</span>
+          <span class="principle-separator">•</span>
+          <span class="principle">Cinematic</span>
+          <span class="principle-separator">•</span>
+          <span class="principle">Intelligent</span>
+          <span class="principle-separator">•</span>
+          <span class="principle">Human</span>
+          <span class="principle-separator">•</span>
+          <span class="principle">Exploratory</span>
+          <span class="principle-separator">•</span>
+          <span class="principle">Timeless</span>
+        </div>
+        
+        <div class="hero__actions">
+          <a href="components/index.html" class="hero-button hero-button--primary">
+            Explore Components
+            <span class="button-arrow" aria-hidden="true">→</span>
+          </a>
+          <a href="principles.html" class="hero-button hero-button--secondary">
+            Design Principles
+          </a>
+          <a href="https://github.com/northstar/design-system" 
+             class="hero-button hero-button--tertiary"
+             target="_blank"
+             rel="noopener noreferrer">
+            <span class="button-icon" aria-hidden="true">⚡</span>
+            GitHub
+          </a>
+        </div>
+      </div>
+      
+      <div class="hero__scroll-indicator" aria-hidden="true">
+        <span class="scroll-text">Scroll to explore</span>
+        <span class="scroll-arrow">↓</span>
+      </div>
+    </section>
+    
+    <!-- Featured Section -->
+    <section class="featured-section">
+      <div class="section-header">
+        <h2 class="section-title">Explore the System</h2>
+        <p class="section-description">
+          Discover design tokens, components, patterns, and documentation.
+        </p>
+      </div>
+      
+      <div class="featured-grid">
+        
+        <!-- Components Card -->
+        <a href="components/index.html" class="ns-polaris-card" data-category="explore">
+          <div class="ns-polaris-card__image-container">
+            <div class="ns-polaris-card__image ns-polaris-card__image--placeholder" 
+                 style="background: linear-gradient(135deg, #D4AF37 0%, #B89B2F 100%);"
+                 role="img"
+                 aria-label="Components illustration">
+              <span class="placeholder-icon" style="font-size: 4rem;">🧩</span>
+            </div>
+            <div class="ns-polaris-card__overlay"></div>
+          </div>
+          <div class="ns-polaris-card__content">
+            <span class="ns-polaris-card__category">Library</span>
+            <h3 class="ns-polaris-card__title">Components</h3>
+            <p class="ns-polaris-card__description">
+              Production-ready UI components built with accessibility and performance in mind.
+            </p>
+            <span class="ns-polaris-card__cta">
+              Explore Components
+              <span class="cta-arrow" aria-hidden="true">→</span>
+            </span>
+          </div>
+        </a>
+        
+        <!-- Design Tokens Card -->
+        <a href="tokens/colors.html" class="ns-polaris-card" data-category="explore">
+          <div class="ns-polaris-card__image-container">
+            <div class="ns-polaris-card__image ns-polaris-card__image--placeholder" 
+                 style="background: linear-gradient(135deg, #1a1a1a 0%, #2e2e2e 100%);"
+                 role="img"
+                 aria-label="Design tokens illustration">
+              <span class="placeholder-icon" style="font-size: 4rem;">🎨</span>
+            </div>
+            <div class="ns-polaris-card__overlay"></div>
+          </div>
+          <div class="ns-polaris-card__content">
+            <span class="ns-polaris-card__category">Foundation</span>
+            <h3 class="ns-polaris-card__title">Design Tokens</h3>
+            <p class="ns-polaris-card__description">
+              Colors, typography, spacing, shadows, and motion tokens that power the system.
+            </p>
+            <span class="ns-polaris-card__cta">
+              Browse Tokens
+              <span class="cta-arrow" aria-hidden="true">→</span>
+            </span>
+          </div>
+        </a>
+        
+        <!-- Typography Card -->
+        <a href="tokens/typography.html" class="ns-polaris-card" data-category="explore">
+          <div class="ns-polaris-card__image-container">
+            <div class="ns-polaris-card__image ns-polaris-card__image--placeholder" 
+                 style="background: linear-gradient(135deg, #242424 0%, #1a1a1a 100%);"
+                 role="img"
+                 aria-label="Typography illustration">
+              <span class="placeholder-icon" style="font-size: 4rem; font-weight: 700;">Aa</span>
+            </div>
+            <div class="ns-polaris-card__overlay"></div>
+          </div>
+          <div class="ns-polaris-card__content">
+            <span class="ns-polaris-card__category">Typography</span>
+            <h3 class="ns-polaris-card__title">Type System</h3>
+            <p class="ns-polaris-card__description">
+              A modular scale with mathematical harmony for clear visual hierarchy.
+            </p>
+            <span class="ns-polaris-card__cta">
+              View Typography
+              <span class="cta-arrow" aria-hidden="true">→</span>
+            </span>
+          </div>
+        </a>
+        
+        <!-- Motion Card -->
+        <a href="tokens/motion.html" class="ns-polaris-card" data-category="explore">
+          <div class="ns-polaris-card__image-container">
+            <div class="ns-polaris-card__image ns-polaris-card__image--placeholder" 
+                 style="background: linear-gradient(135deg, #2e2e2e 0%, #242424 100%);"
+                 role="img"
+                 aria-label="Motion illustration">
+              <span class="placeholder-icon" style="font-size: 4rem;">⚡</span>
+            </div>
+            <div class="ns-polaris-card__overlay"></div>
+          </div>
+          <div class="ns-polaris-card__content">
+            <span class="ns-polaris-card__category">Animation</span>
+            <h3 class="ns-polaris-card__title">Motion System</h3>
+            <p class="ns-polaris-card__description">
+              Cinematic animations with film-inspired easing curves and purposeful timing.
+            </p>
+            <span class="ns-polaris-card__cta">
+              Explore Motion
+              <span class="cta-arrow" aria-hidden="true">→</span>
+            </span>
+          </div>
+        </a>
+        
+        <!-- Patterns Card -->
+        <a href="patterns.html" class="ns-polaris-card" data-category="explore">
+          <div class="ns-polaris-card__image-container">
+            <div class="ns-polaris-card__image ns-polaris-card__image--placeholder" 
+                 style="background: linear-gradient(135deg, #1a1a1a 0%, #121212 100%);"
+                 role="img"
+                 aria-label="Patterns illustration">
+              <span class="placeholder-icon" style="font-size: 4rem;">📐</span>
+            </div>
+            <div class="ns-polaris-card__overlay"></div>
+          </div>
+          <div class="ns-polaris-card__content">
+            <span class="ns-polaris-card__category">Guidance</span>
+            <h3 class="ns-polaris-card__title">Patterns</h3>
+            <p class="ns-polaris-card__description">
+              Common UI patterns and best practices for building consistent experiences.
+            </p>
+            <span class="ns-polaris-card__cta">
+              View Patterns
+              <span class="cta-arrow" aria-hidden="true">→</span>
+            </span>
+          </div>
+        </a>
+        
+        <!-- Playground Card -->
+        <a href="playground.html" class="ns-polaris-card" data-category="explore">
+          <div class="ns-polaris-card__image-container">
+            <div class="ns-polaris-card__image ns-polaris-card__image--placeholder" 
+                 style="background: linear-gradient(135deg, #D4AF37 0%, #9A8227 100%);"
+                 role="img"
+                 aria-label="Playground illustration">
+              <span class="placeholder-icon" style="font-size: 4rem;">🎮</span>
+            </div>
+            <div class="ns-polaris-card__overlay"></div>
+          </div>
+          <div class="ns-polaris-card__content">
+            <span class="ns-polaris-card__category">Interactive</span>
+            <h3 class="ns-polaris-card__title">Playground</h3>
+            <p class="ns-polaris-card__description">
+              Experiment with components, customize variants, and copy implementation code.
+            </p>
+            <span class="ns-polaris-card__cta">
+              Open Playground
+              <span class="cta-arrow" aria-hidden="true">→</span>
+            </span>
+          </div>
+        </a>
+        
+      </div>
+    </section>
+    
+    <!-- Philosophy Section -->
+    <section class="philosophy-section">
+      <div class="philosophy-content">
+        <h2 class="philosophy-title">Built on Seven Principles</h2>
+        <p class="philosophy-intro">
+          Every decision in the North Star Design System flows from seven core principles. 
+          These aren't marketing buzzwords—they're the framework for every choice we make.
+        </p>
+        
+        <div class="principles-grid">
+          <div class="principle-card">
+            <div class="principle-card__icon">💎</div>
+            <h3 class="principle-card__title">Premium</h3>
+            <p class="principle-card__description">
+              High quality in every detail, refined without being ostentatious.
+            </p>
+          </div>
+          
+          <div class="principle-card">
+            <div class="principle-card__icon">🧘</div>
+            <h3 class="principle-card__title">Calm</h3>
+            <p class="principle-card__description">
+              Peaceful, focused environments that reduce cognitive load.
+            </p>
+          </div>
+          
+          <div class="principle-card">
+            <div class="principle-card__icon">🎬</div>
+            <h3 class="principle-card__title">Cinematic</h3>
+            <p class="principle-card__description">
+              Film-quality visual experiences with dramatic lighting and smooth motion.
+            </p>
+          </div>
+          
+          <div class="principle-card">
+            <div class="principle-card__icon">🧠</div>
+            <h3 class="principle-card__title">Intelligent</h3>
+            <p class="principle-card__description">
+              Thoughtful, purposeful design that demonstrates expertise.
+            </p>
+          </div>
+          
+          <div class="principle-card">
+            <div class="principle-card__icon">❤️</div>
+            <h3 class="principle-card__title">Human</h3>
+            <p class="principle-card__description">
+              Warm, approachable, and respectful of human needs.
+            </p>
+          </div>
+          
+          <div class="principle-card">
+            <div class="principle-card__icon">🔭</div>
+            <h3 class="principle-card__title">Exploratory</h3>
+            <p class="principle-card__description">
+              Design that invites discovery and curiosity.
+            </p>
+          </div>
+          
+          <div class="principle-card">
+            <div class="principle-card__icon">⏳</div>
+            <h3 class="principle-card__title">Timeless</h3>
+            <p class="principle-card__description">
+              Design that ages well, avoiding trends for lasting quality.
+            </p>
+          </div>
+        </div>
+        
+        <div class="philosophy-cta">
+          <a href="principles.html" class="text-link">
+            Read the full philosophy
+            <span class="link-arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Stats Section -->
+    <section class="stats-section">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-card__value">50+</div>
+          <div class="stat-card__label">Design Tokens</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card__value">10+</div>
+          <div class="stat-card__label">Components</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card__value">100%</div>
+          <div class="stat-card__label">WCAG AA</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card__value">60fps</div>
+          <div class="stat-card__label">Animations</div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- CTA Section -->
+    <section class="cta-section">
+      <div class="cta-content">
+        <h2 class="cta-title">Ready to Build?</h2>
+        <p class="cta-description">
+          Start building with the North Star Design System today.
+        </p>
+        <div class="cta-actions">
+          <a href="getting-started.html" class="hero-button hero-button--primary">
+            Get Started
+            <span class="button-arrow" aria-hidden="true">→</span>
+          </a>
+          <a href="components/index.html" class="hero-button hero-button--secondary">
+            Browse Components
+          </a>
+        </div>
+      </div>
+    </section>
+    
+  </main>
+  
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3 class="footer-title">North Star Design System</h3>
+        <p class="footer-description">
+          A premium, cinematic design system for innovation labs.
+        </p>
+        <p class="footer-version">Version 2.0.0</p>
+      </div>
+      
+      <div class="footer-section">
+        <h4 class="footer-heading">Resources</h4>
+        <ul class="footer-links">
+          <li><a href="getting-started.html">Getting Started</a></li>
+          <li><a href="components/index.html">Components</a></li>
+          <li><a href="tokens/colors.html">Design Tokens</a></li>
+          <li><a href="playground.html">Playground</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-section">
+        <h4 class="footer-heading">Documentation</h4>
+        <ul class="footer-links">
+          <li><a href="principles.html">Design Principles</a></li>
+          <li><a href="docs/manifest.html">Manifesto</a></li>
+          <li><a href="docs/architecture.html">Architecture</a></li>
+          <li><a href="docs/standards.html">Standards</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-section">
+        <h4 class="footer-heading">Community</h4>
+        <ul class="footer-links">
+          <li><a href="https://github.com/northstar/design-system" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a href="roadmap.html">Roadmap</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <p class="footer-copyright">
+        © 2024 North Star Innovation. Built with the North Star Design System.
+      </p>
+      <p class="footer-license">
+        Licensed under MIT. Premium • Calm • Cinematic • Intelligent • Human • Exploratory • Timeless.
+      </p>
+    </div>
+  </footer>
+  
+  <!-- Component JavaScript -->
+  <script src="../components/cards/polaris-card.js"></script>
+  
+  <!-- Site JavaScript -->
+  <script src="js/navigation.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/animations.js"></script>
+  
+</body>
+</html>

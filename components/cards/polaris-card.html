@@ -1,0 +1,71 @@
+<!--
+  Polaris Card Component
+  
+  The flagship navigation component for the North Star Design System.
+  Represents an area of exploration with a premium, magazine-cover aesthetic.
+  
+  Features:
+  - Large hero image (70% of card)
+  - Gradient overlay for readability
+  - Category, description, and metadata
+  - Smooth hover interactions
+  - Fully responsive
+  - WCAG AA accessible
+  
+  Usage:
+  Copy this HTML structure and customize the content, image, and link.
+  Ensure polaris-card.css is included in your page.
+  
+  Variants:
+  - Default: With all metadata
+  - Minimal: Without metadata (remove .ns-polaris-card__meta)
+  - Custom image: Replace data-image attribute or use inline style
+-->
+
+<article class="ns-polaris-card" role="article">
+  <a href="#" class="ns-polaris-card__link" aria-label="Explore Community Intelligence">
+    
+    <!-- Hero Image Section (70%) -->
+    <div class="ns-polaris-card__image" 
+         style="background-image: url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800&q=80');"
+         role="img" 
+         aria-label="Community Intelligence visualization">
+      <div class="ns-polaris-card__overlay"></div>
+    </div>
+    
+    <!-- Content Section (30%) -->
+    <div class="ns-polaris-card__content">
+      
+      <!-- Category Title -->
+      <h3 class="ns-polaris-card__category">Community Intelligence</h3>
+      
+      <!-- Description -->
+      <p class="ns-polaris-card__description">
+        Discover insights that drive meaningful change in your community.
+      </p>
+      
+      <!-- Optional Metadata -->
+      <div class="ns-polaris-card__meta">
+        <span class="ns-polaris-card__meta-item">
+          <span class="ns-polaris-card__meta-count">12</span>
+          <span class="ns-polaris-card__meta-label">Articles</span>
+        </span>
+        <span class="ns-polaris-card__meta-item">
+          <span class="ns-polaris-card__meta-count">5</span>
+          <span class="ns-polaris-card__meta-label">Frameworks</span>
+        </span>
+        <span class="ns-polaris-card__meta-item">
+          <span class="ns-polaris-card__meta-count">8</span>
+          <span class="ns-polaris-card__meta-label">Experiments</span>
+        </span>
+      </div>
+      
+      <!-- Call to Action -->
+      <span class="ns-polaris-card__cta">
+        Explore <span class="ns-polaris-card__arrow">→</span>
+      </span>
+      
+    </div>
+    
+  </a>
+</article>

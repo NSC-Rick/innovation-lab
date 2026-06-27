@@ -1,0 +1,296 @@
+/**
+ * Polaris Card Component Styles
+ * 
+ * The flagship navigation component for the North Star Design System.
+ * Premium, cinematic, magazine-cover aesthetic.
+ * 
+ * Design Principles:
+ * - Premium and minimal
+ * - Cinematic and calm
+ * - Intelligent and aspirational
+ * - Invites curiosity, doesn't sell
+ * 
+ * Features:
+ * - Large hero image (70%)
+ * - Dark glass effect
+ * - Gold accent highlights
+ * - Smooth hover interactions
+ * - Fully responsive
+ * - WCAG AA accessible
+ */
+
+.ns-polaris-card {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  height: 600px;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #0a0a0a;
+  box-shadow: 
+    0 4px 6px rgba(0, 0, 0, 0.1),
+    0 8px 16px rgba(0, 0, 0, 0.15),
+    0 16px 32px rgba(0, 0, 0, 0.1);
+  transition: 
+    transform 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform;
+}
+
+.ns-polaris-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 
+    0 8px 12px rgba(0, 0, 0, 0.15),
+    0 16px 32px rgba(0, 0, 0, 0.2),
+    0 24px 48px rgba(0, 0, 0, 0.15),
+    0 0 0 1px rgba(212, 175, 55, 0.3);
+}
+
+.ns-polaris-card__link {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  text-decoration: none;
+  color: inherit;
+  outline: none;
+}
+
+.ns-polaris-card__link:focus-visible {
+  outline: 3px solid #D4AF37;
+  outline-offset: 4px;
+  border-radius: 20px;
+}
+
+.ns-polaris-card__image {
+  position: relative;
+  flex: 0 0 70%;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  overflow: hidden;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.ns-polaris-card:hover .ns-polaris-card__image {
+  transform: scale(1.03);
+}
+
+.ns-polaris-card__overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 60%;
+  background: linear-gradient(
+    to bottom,
+    rgba(10, 10, 10, 0) 0%,
+    rgba(10, 10, 10, 0.3) 30%,
+    rgba(10, 10, 10, 0.7) 70%,
+    rgba(10, 10, 10, 0.95) 100%
+  );
+  pointer-events: none;
+}
+
+.ns-polaris-card__content {
+  position: relative;
+  flex: 0 0 30%;
+  padding: 24px 28px 28px;
+  background: rgba(15, 15, 15, 0.95);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ns-polaris-card__category {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+  transition: color 0.3s ease;
+}
+
+.ns-polaris-card:hover .ns-polaris-card__category {
+  color: #D4AF37;
+}
+
+.ns-polaris-card__description {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.75);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+.ns-polaris-card__meta {
+  display: flex;
+  gap: 16px;
+  margin-top: 4px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.ns-polaris-card__meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ns-polaris-card__meta-count {
+  font-size: 18px;
+  font-weight: 600;
+  color: #D4AF37;
+  line-height: 1;
+}
+
+.ns-polaris-card__meta-label {
+  font-size: 11px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.5);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  line-height: 1;
+}
+
+.ns-polaris-card__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+  font-size: 14px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.7);
+  letter-spacing: 0.02em;
+  transition: color 0.3s ease;
+}
+
+.ns-polaris-card:hover .ns-polaris-card__cta {
+  color: #D4AF37;
+}
+
+.ns-polaris-card__arrow {
+  display: inline-block;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.ns-polaris-card:hover .ns-polaris-card__arrow {
+  transform: translateX(4px);
+}
+
+@media (max-width: 768px) {
+  .ns-polaris-card {
+    max-width: 100%;
+    height: 520px;
+    border-radius: 16px;
+  }
+  
+  .ns-polaris-card__content {
+    padding: 20px 24px 24px;
+    gap: 10px;
+  }
+  
+  .ns-polaris-card__category {
+    font-size: 22px;
+  }
+  
+  .ns-polaris-card__description {
+    font-size: 14px;
+  }
+  
+  .ns-polaris-card__meta {
+    gap: 12px;
+  }
+  
+  .ns-polaris-card__meta-count {
+    font-size: 16px;
+  }
+  
+  .ns-polaris-card__meta-label {
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .ns-polaris-card {
+    height: 480px;
+    border-radius: 12px;
+  }
+  
+  .ns-polaris-card__image {
+    flex: 0 0 65%;
+  }
+  
+  .ns-polaris-card__content {
+    flex: 0 0 35%;
+    padding: 18px 20px 20px;
+    gap: 8px;
+  }
+  
+  .ns-polaris-card__category {
+    font-size: 20px;
+  }
+  
+  .ns-polaris-card__description {
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  
+  .ns-polaris-card__meta {
+    gap: 10px;
+    padding-top: 10px;
+  }
+  
+  .ns-polaris-card__meta-count {
+    font-size: 15px;
+  }
+  
+  .ns-polaris-card__cta {
+    font-size: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ns-polaris-card,
+  .ns-polaris-card__image,
+  .ns-polaris-card__category,
+  .ns-polaris-card__cta,
+  .ns-polaris-card__arrow {
+    transition: none;
+  }
+  
+  .ns-polaris-card:hover {
+    transform: none;
+  }
+  
+  .ns-polaris-card:hover .ns-polaris-card__image {
+    transform: none;
+  }
+  
+  .ns-polaris-card:hover .ns-polaris-card__arrow {
+    transform: none;
+  }
+}
+
+@media (min-width: 1440px) {
+  .ns-polaris-card {
+    max-width: 460px;
+    height: 640px;
+  }
+  
+  .ns-polaris-card__content {
+    padding: 28px 32px 32px;
+    gap: 14px;
+  }
+  
+  .ns-polaris-card__category {
+    font-size: 26px;
+  }
+  
+  .ns-polaris-card__description {
+    font-size: 16px;
+  }
+}

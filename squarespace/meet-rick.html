@@ -1,0 +1,1022 @@
+<!-- 
+  NORTH STAR INNOVATION LAB - MEET RICK
+  Flagship Experience - Not a Resume
+  
+  INSTRUCTIONS:
+  1. Copy this entire file
+  2. In Squarespace, add a Code Block
+  3. Paste this code
+  4. Save and publish
+  
+  This page explains the person behind the Innovation Lab and how decades of 
+  experience across multiple disciplines shaped the Lab's philosophy.
+-->
+
+<style>
+  /* Reset */
+  .ns-rick * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  /* Container */
+  .ns-rick {
+    width: 100%;
+    background-color: rgba(10, 10, 10, 0.15);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    overflow: hidden;
+  }
+  
+  /* Hero Section */
+  .ns-rick-hero {
+    position: relative;
+    width: 100%;
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  
+  .ns-rick-hero__background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+  }
+  
+  .ns-rick-hero__background img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  
+  .ns-rick-hero__overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      180deg,
+      rgba(10, 10, 10, 0.7) 0%,
+      rgba(10, 10, 10, 0.9) 100%
+    );
+    z-index: 1;
+  }
+  
+  .ns-rick-hero__content {
+    position: relative;
+    z-index: 2;
+    max-width: 900px;
+    padding: 80px 40px;
+    text-align: center;
+  }
+  
+  .ns-rick-hero__title {
+    font-size: clamp(48px, 8vw, 72px);
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    margin-bottom: 24px;
+  }
+  
+  .ns-rick-hero__subtitle {
+    font-size: clamp(24px, 3vw, 32px);
+    font-weight: 500;
+    color: #D4AF37;
+    line-height: 1.3;
+    margin-bottom: 32px;
+    font-style: italic;
+  }
+  
+  .ns-rick-hero__description {
+    font-size: clamp(18px, 2vw, 22px);
+    color: #c0c0c0;
+    line-height: 1.7;
+    margin-bottom: 48px;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  
+  .ns-rick-hero__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 36px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #0a0a0a;
+    background: #D4AF37;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+  }
+  
+  .ns-rick-hero__cta:hover {
+    background: #e5c158;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(212, 175, 55, 0.3);
+  }
+  
+  .ns-rick-hero__cta-arrow {
+    transition: transform 0.3s ease;
+  }
+  
+  .ns-rick-hero__cta:hover .ns-rick-hero__cta-arrow {
+    transform: translateY(4px);
+  }
+  
+  /* Section Base */
+  .ns-rick-section {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 100px 40px;
+  }
+  
+  .ns-rick-section--narrow {
+    max-width: 900px;
+  }
+  
+  .ns-rick-section-header {
+    text-align: center;
+    margin-bottom: 60px;
+  }
+  
+  .ns-rick-section-title {
+    font-size: clamp(36px, 5vw, 52px);
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    margin-bottom: 20px;
+  }
+  
+  .ns-rick-section-subtitle {
+    font-size: clamp(18px, 2.5vw, 24px);
+    color: #a0a0a0;
+    line-height: 1.6;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+  
+  /* Why Section - Editorial */
+  .ns-rick-why {
+    background: rgba(26, 26, 26, 0.4);
+    border-radius: 24px;
+    padding: 60px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  
+  .ns-rick-why__content {
+    font-size: 20px;
+    color: #c0c0c0;
+    line-height: 1.8;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  
+  .ns-rick-why__content p {
+    margin-bottom: 24px;
+  }
+  
+  .ns-rick-why__content p:last-child {
+    margin-bottom: 0;
+  }
+  
+  .ns-rick-why__highlight {
+    color: #D4AF37;
+    font-weight: 600;
+  }
+  
+  /* Journey Cards */
+  .ns-rick-journey-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 32px;
+    margin-top: 60px;
+  }
+  
+  .ns-rick-journey-card {
+    background: rgba(26, 26, 26, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    padding: 40px 32px;
+    transition: all 0.4s ease;
+    cursor: pointer;
+  }
+  
+  .ns-rick-journey-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(212, 175, 55, 0.4);
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.4);
+  }
+  
+  .ns-rick-journey-card__icon {
+    font-size: 48px;
+    margin-bottom: 24px;
+    display: block;
+  }
+  
+  .ns-rick-journey-card__title {
+    font-size: 24px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 16px;
+  }
+  
+  .ns-rick-journey-card__description {
+    font-size: 16px;
+    color: #a0a0a0;
+    line-height: 1.7;
+    margin-bottom: 20px;
+  }
+  
+  .ns-rick-journey-card__expand {
+    font-size: 14px;
+    color: #D4AF37;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  
+  .ns-rick-journey-card__expand-arrow {
+    transition: transform 0.3s ease;
+  }
+  
+  .ns-rick-journey-card:hover .ns-rick-journey-card__expand-arrow {
+    transform: translateX(4px);
+  }
+  
+  /* Projects Gallery */
+  .ns-rick-projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 32px;
+  }
+  
+  .ns-rick-project-card {
+    background: rgba(26, 26, 26, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: block;
+  }
+  
+  .ns-rick-project-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(212, 175, 55, 0.4);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+  }
+  
+  .ns-rick-project-card__image {
+    position: relative;
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+  }
+  
+  .ns-rick-project-card__image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+  
+  .ns-rick-project-card:hover .ns-rick-project-card__image img {
+    transform: scale(1.05);
+  }
+  
+  .ns-rick-project-card__overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      180deg,
+      rgba(10, 10, 10, 0) 0%,
+      rgba(10, 10, 10, 0.6) 100%
+    );
+  }
+  
+  .ns-rick-project-card__content {
+    padding: 24px;
+  }
+  
+  .ns-rick-project-card__category {
+    font-size: 11px;
+    font-weight: 600;
+    color: #D4AF37;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 12px;
+    display: block;
+  }
+  
+  .ns-rick-project-card__title {
+    font-size: 20px;
+    font-weight: 600;
+    color: #ffffff;
+    margin-bottom: 12px;
+    line-height: 1.3;
+  }
+  
+  .ns-rick-project-card__description {
+    font-size: 14px;
+    color: #a0a0a0;
+    line-height: 1.6;
+    margin-bottom: 16px;
+  }
+  
+  .ns-rick-project-card__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  
+  .ns-rick-project-card__tag {
+    font-size: 12px;
+    color: #808080;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 4px 10px;
+    border-radius: 4px;
+  }
+  
+  /* Exploration Cards */
+  .ns-rick-explore-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 24px;
+  }
+  
+  .ns-rick-explore-card {
+    background: rgba(26, 26, 26, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 28px 24px;
+    text-align: center;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: block;
+  }
+  
+  .ns-rick-explore-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(212, 175, 55, 0.4);
+    background: rgba(26, 26, 26, 0.7);
+  }
+  
+  .ns-rick-explore-card__icon {
+    font-size: 36px;
+    margin-bottom: 16px;
+    display: block;
+  }
+  
+  .ns-rick-explore-card__title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #ffffff;
+    margin-bottom: 8px;
+  }
+  
+  .ns-rick-explore-card__status {
+    font-size: 12px;
+    color: #D4AF37;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  
+  /* Philosophy Section */
+  .ns-rick-philosophy {
+    background: rgba(26, 26, 26, 0.3);
+    border-radius: 24px;
+    padding: 80px 60px;
+    text-align: center;
+  }
+  
+  .ns-rick-philosophy__quote {
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 600;
+    color: #ffffff;
+    line-height: 1.4;
+    font-style: italic;
+    margin-bottom: 32px;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  
+  .ns-rick-philosophy__quote--gold {
+    color: #D4AF37;
+  }
+  
+  .ns-rick-philosophy__divider {
+    width: 60px;
+    height: 2px;
+    background: #D4AF37;
+    margin: 48px auto;
+  }
+  
+  /* Workbench Section */
+  .ns-rick-workbench-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 28px;
+  }
+  
+  .ns-rick-workbench-card {
+    background: rgba(26, 26, 26, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-left: 4px solid #D4AF37;
+    border-radius: 12px;
+    padding: 32px 28px;
+  }
+  
+  .ns-rick-workbench-card__status {
+    font-size: 11px;
+    font-weight: 700;
+    color: #D4AF37;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 16px;
+    display: block;
+  }
+  
+  .ns-rick-workbench-card__title {
+    font-size: 20px;
+    font-weight: 600;
+    color: #ffffff;
+    margin-bottom: 12px;
+  }
+  
+  .ns-rick-workbench-card__items {
+    list-style: none;
+  }
+  
+  .ns-rick-workbench-card__item {
+    font-size: 15px;
+    color: #a0a0a0;
+    line-height: 1.6;
+    margin-bottom: 8px;
+    padding-left: 20px;
+    position: relative;
+  }
+  
+  .ns-rick-workbench-card__item:before {
+    content: "→";
+    position: absolute;
+    left: 0;
+    color: #D4AF37;
+  }
+  
+  /* Final CTA */
+  .ns-rick-final-cta {
+    background: linear-gradient(
+      135deg,
+      rgba(26, 26, 26, 0.8) 0%,
+      rgba(26, 26, 26, 0.4) 100%
+    );
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 24px;
+    padding: 80px 60px;
+    text-align: center;
+  }
+  
+  .ns-rick-final-cta__title {
+    font-size: clamp(32px, 5vw, 48px);
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 24px;
+  }
+  
+  .ns-rick-final-cta__description {
+    font-size: 18px;
+    color: #a0a0a0;
+    line-height: 1.7;
+    margin-bottom: 48px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  
+  .ns-rick-final-cta__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+  }
+  
+  .ns-rick-final-cta__link {
+    font-size: 16px;
+    font-weight: 600;
+    color: #D4AF37;
+    text-decoration: none;
+    padding: 14px 28px;
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    border-radius: 8px;
+    transition: all 0.3s ease;
+  }
+  
+  .ns-rick-final-cta__link:hover {
+    background: rgba(212, 175, 55, 0.1);
+    border-color: rgba(212, 175, 55, 0.6);
+    transform: translateY(-2px);
+  }
+  
+  /* Responsive */
+  @media (max-width: 768px) {
+    .ns-rick-hero {
+      min-height: 70vh;
+    }
+    
+    .ns-rick-hero__content {
+      padding: 60px 24px;
+    }
+    
+    .ns-rick-section {
+      padding: 60px 24px;
+    }
+    
+    .ns-rick-why {
+      padding: 40px 28px;
+    }
+    
+    .ns-rick-why__content {
+      font-size: 18px;
+    }
+    
+    .ns-rick-journey-grid,
+    .ns-rick-projects-grid,
+    .ns-rick-explore-grid,
+    .ns-rick-workbench-grid {
+      grid-template-columns: 1fr;
+    }
+    
+    .ns-rick-philosophy {
+      padding: 60px 32px;
+    }
+    
+    .ns-rick-final-cta {
+      padding: 60px 32px;
+    }
+    
+    .ns-rick-final-cta__links {
+      flex-direction: column;
+    }
+    
+    .ns-rick-final-cta__link {
+      width: 100%;
+      text-align: center;
+    }
+  }
+  
+  /* Reduced Motion */
+  @media (prefers-reduced-motion: reduce) {
+    .ns-rick-hero__cta,
+    .ns-rick-journey-card,
+    .ns-rick-project-card,
+    .ns-rick-project-card__image img,
+    .ns-rick-explore-card,
+    .ns-rick-final-cta__link {
+      transition: none;
+    }
+    
+    .ns-rick-hero__cta:hover,
+    .ns-rick-journey-card:hover,
+    .ns-rick-project-card:hover,
+    .ns-rick-explore-card:hover,
+    .ns-rick-final-cta__link:hover {
+      transform: none;
+    }
+    
+    .ns-rick-project-card:hover .ns-rick-project-card__image img {
+      transform: none;
+    }
+  }
+</style>
+
+<div class="ns-rick">
+  
+  <!-- Hero Section -->
+  <section class="ns-rick-hero">
+    <div class="ns-rick-hero__background">
+      <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=1920&h=1080&fit=crop&q=80" 
+           alt="Meet Rick Daniell">
+    </div>
+    <div class="ns-rick-hero__overlay"></div>
+    <div class="ns-rick-hero__content">
+      <h1 class="ns-rick-hero__title">Meet Rick Daniell</h1>
+      <p class="ns-rick-hero__subtitle">Curiosity. Connection. Contribution.</p>
+      <p class="ns-rick-hero__description">
+        Innovation often emerges where disciplines intersect. The North Star Innovation Lab exists at the convergence of systems thinking, business strategy, change leadership, and hands-on building.
+      </p>
+      <a href="#journey" class="ns-rick-hero__cta">
+        Explore the Journey
+        <span class="ns-rick-hero__cta-arrow">↓</span>
+      </a>
+    </div>
+  </section>
+  
+  <!-- Why the Innovation Lab Exists -->
+  <section class="ns-rick-section ns-rick-section--narrow">
+    <div class="ns-rick-section-header">
+      <h2 class="ns-rick-section-title">Why the Innovation Lab Exists</h2>
+    </div>
+    
+    <div class="ns-rick-why">
+      <div class="ns-rick-why__content">
+        <p>
+          The Innovation Lab was not created to sell consulting services or promote a methodology.
+        </p>
+        <p>
+          It exists because <span class="ns-rick-why__highlight">curiosity demands exploration</span>, and exploration creates unexpected connections.
+        </p>
+        <p>
+          Throughout my career, I've observed that the most valuable insights rarely emerge from staying within a single discipline. They appear when you connect ideas from systems thinking with practical business challenges. When you apply change leadership principles to technology adoption. When you build working prototypes to test abstract theories.
+        </p>
+        <p>
+          The Innovation Lab is a space for <span class="ns-rick-why__highlight">experimentation, synthesis, and generous sharing</span>. It's where decades of experience across business, technology, leadership, and community work converge into frameworks, tools, and insights that help others discover new perspectives.
+        </p>
+        <p>
+          This is not a consulting practice. It's a living laboratory for exploring how organizations learn, adapt, and create value in an increasingly complex world.
+        </p>
+      </div>
+    </div>
+  </section>
+  
+  <!-- The Journey -->
+  <section id="journey" class="ns-rick-section">
+    <div class="ns-rick-section-header">
+      <h2 class="ns-rick-section-title">The Journey</h2>
+      <p class="ns-rick-section-subtitle">
+        Four perspectives that shape how the Innovation Lab approaches every challenge.
+      </p>
+    </div>
+    
+    <div class="ns-rick-journey-grid">
+      
+      <div class="ns-rick-journey-card">
+        <span class="ns-rick-journey-card__icon">🔄</span>
+        <h3 class="ns-rick-journey-card__title">Systems Thinker</h3>
+        <p class="ns-rick-journey-card__description">
+          Organizations are complex adaptive systems. Understanding feedback loops, unintended consequences, and emergent behavior is essential for meaningful change.
+        </p>
+        <span class="ns-rick-journey-card__expand">
+          Learn more
+          <span class="ns-rick-journey-card__expand-arrow">→</span>
+        </span>
+      </div>
+      
+      <div class="ns-rick-journey-card">
+        <span class="ns-rick-journey-card__icon">💼</span>
+        <h3 class="ns-rick-journey-card__title">Business Advisor</h3>
+        <p class="ns-rick-journey-card__description">
+          Strategy without execution is theory. Decades of working with organizations—from small businesses to Fortune 500 companies—taught me how ideas become measurable value.
+        </p>
+        <span class="ns-rick-journey-card__expand">
+          Learn more
+          <span class="ns-rick-journey-card__expand-arrow">→</span>
+        </span>
+      </div>
+      
+      <div class="ns-rick-journey-card">
+        <span class="ns-rick-journey-card__icon">🎯</span>
+        <h3 class="ns-rick-journey-card__title">Change Leader</h3>
+        <p class="ns-rick-journey-card__description">
+          People determine whether innovation succeeds. Leading transformation requires understanding behavior, building trust, and creating environments where change feels possible.
+        </p>
+        <span class="ns-rick-journey-card__expand">
+          Learn more
+          <span class="ns-rick-journey-card__expand-arrow">→</span>
+        </span>
+      </div>
+      
+      <div class="ns-rick-journey-card">
+        <span class="ns-rick-journey-card__icon">🔨</span>
+        <h3 class="ns-rick-journey-card__title">Builder</h3>
+        <p class="ns-rick-journey-card__description">
+          Theory becomes real when you build working systems. From financial models to IoT devices to design systems, building reveals what actually works.
+        </p>
+        <span class="ns-rick-journey-card__expand">
+          Learn more
+          <span class="ns-rick-journey-card__expand-arrow">→</span>
+        </span>
+      </div>
+      
+    </div>
+  </section>
+  
+  <!-- Building Instead of Talking -->
+  <section class="ns-rick-section">
+    <div class="ns-rick-section-header">
+      <h2 class="ns-rick-section-title">Building Instead of Talking</h2>
+      <p class="ns-rick-section-subtitle">
+        Working projects that explore ideas through experimentation.
+      </p>
+    </div>
+    
+    <div class="ns-rick-projects-grid">
+      
+      <a href="/innovation-velocity" class="ns-rick-project-card">
+        <div class="ns-rick-project-card__image">
+          <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800&h=600&fit=crop&q=80" 
+               alt="Innovation Velocity"
+               loading="lazy">
+          <div class="ns-rick-project-card__overlay"></div>
+        </div>
+        <div class="ns-rick-project-card__content">
+          <span class="ns-rick-project-card__category">Framework</span>
+          <h3 class="ns-rick-project-card__title">Innovation Velocity</h3>
+          <p class="ns-rick-project-card__description">
+            Measuring the speed at which organizations move from ideas to measurable value.
+          </p>
+          <div class="ns-rick-project-card__tags">
+            <span class="ns-rick-project-card__tag">Strategy</span>
+            <span class="ns-rick-project-card__tag">Metrics</span>
+          </div>
+        </div>
+      </a>
+      
+      <a href="/adoption-engineering" class="ns-rick-project-card">
+        <div class="ns-rick-project-card__image">
+          <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&h=600&fit=crop&q=80" 
+               alt="Adoption Engineering"
+               loading="lazy">
+          <div class="ns-rick-project-card__overlay"></div>
+        </div>
+        <div class="ns-rick-project-card__content">
+          <span class="ns-rick-project-card__category">Framework</span>
+          <h3 class="ns-rick-project-card__title">Adoption Engineering</h3>
+          <p class="ns-rick-project-card__description">
+            Designing change that people actually embrace through intentional behavior design.
+          </p>
+          <div class="ns-rick-project-card__tags">
+            <span class="ns-rick-project-card__tag">Change</span>
+            <span class="ns-rick-project-card__tag">Behavior</span>
+          </div>
+        </div>
+      </a>
+      
+      <a href="#" class="ns-rick-project-card">
+        <div class="ns-rick-project-card__image">
+          <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&h=600&fit=crop&q=80" 
+               alt="Financial Modeler"
+               loading="lazy">
+          <div class="ns-rick-project-card__overlay"></div>
+        </div>
+        <div class="ns-rick-project-card__content">
+          <span class="ns-rick-project-card__category">Tool</span>
+          <h3 class="ns-rick-project-card__title">Financial Modeler</h3>
+          <p class="ns-rick-project-card__description">
+            Interactive financial planning and scenario modeling for strategic decision-making.
+          </p>
+          <div class="ns-rick-project-card__tags">
+            <span class="ns-rick-project-card__tag">Finance</span>
+            <span class="ns-rick-project-card__tag">Planning</span>
+          </div>
+        </div>
+      </a>
+      
+      <a href="#" class="ns-rick-project-card">
+        <div class="ns-rick-project-card__image">
+          <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=800&h=600&fit=crop&q=80" 
+               alt="Community Intelligence"
+               loading="lazy">
+          <div class="ns-rick-project-card__overlay"></div>
+        </div>
+        <div class="ns-rick-project-card__content">
+          <span class="ns-rick-project-card__category">Platform</span>
+          <h3 class="ns-rick-project-card__title">Community Intelligence</h3>
+          <p class="ns-rick-project-card__description">
+            Connecting people, knowledge, and organizations to strengthen communities.
+          </p>
+          <div class="ns-rick-project-card__tags">
+            <span class="ns-rick-project-card__tag">Community</span>
+            <span class="ns-rick-project-card__tag">Network</span>
+          </div>
+        </div>
+      </a>
+      
+      <a href="#" class="ns-rick-project-card">
+        <div class="ns-rick-project-card__image">
+          <img src="https://images.unsplash.com/photo-1501139083538-0139583c060f?w=800&h=600&fit=crop&q=80" 
+               alt="Change Navigator"
+               loading="lazy">
+          <div class="ns-rick-project-card__overlay"></div>
+        </div>
+        <div class="ns-rick-project-card__content">
+          <span class="ns-rick-project-card__category">Tool</span>
+          <h3 class="ns-rick-project-card__title">Change Navigator</h3>
+          <p class="ns-rick-project-card__description">
+            Guided assessment and planning tool for organizational transformation initiatives.
+          </p>
+          <div class="ns-rick-project-card__tags">
+            <span class="ns-rick-project-card__tag">Change</span>
+            <span class="ns-rick-project-card__tag">Assessment</span>
+          </div>
+        </div>
+      </a>
+      
+      <a href="#" class="ns-rick-project-card">
+        <div class="ns-rick-project-card__image">
+          <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&h=600&fit=crop&q=80" 
+               alt="North Star Design System"
+               loading="lazy">
+          <div class="ns-rick-project-card__overlay"></div>
+        </div>
+        <div class="ns-rick-project-card__content">
+          <span class="ns-rick-project-card__category">System</span>
+          <h3 class="ns-rick-project-card__title">North Star Design System</h3>
+          <p class="ns-rick-project-card__description">
+            Premium design language and component library for the Innovation Lab.
+          </p>
+          <div class="ns-rick-project-card__tags">
+            <span class="ns-rick-project-card__tag">Design</span>
+            <span class="ns-rick-project-card__tag">Components</span>
+          </div>
+        </div>
+      </a>
+      
+    </div>
+  </section>
+  
+  <!-- Philosophy -->
+  <section class="ns-rick-section ns-rick-section--narrow">
+    <div class="ns-rick-philosophy">
+      <p class="ns-rick-philosophy__quote">
+        "The best ideas emerge at the <span class="ns-rick-philosophy__quote--gold">intersection of disciplines</span>."
+      </p>
+      
+      <div class="ns-rick-philosophy__divider"></div>
+      
+      <p class="ns-rick-philosophy__quote">
+        "Build to learn. <span class="ns-rick-philosophy__quote--gold">Learn to build better</span>."
+      </p>
+      
+      <div class="ns-rick-philosophy__divider"></div>
+      
+      <p class="ns-rick-philosophy__quote">
+        "Share generously. <span class="ns-rick-philosophy__quote--gold">Knowledge compounds</span> when it's given away."
+      </p>
+    </div>
+  </section>
+  
+  <!-- Areas Currently Being Explored -->
+  <section class="ns-rick-section">
+    <div class="ns-rick-section-header">
+      <h2 class="ns-rick-section-title">Areas Currently Being Explored</h2>
+      <p class="ns-rick-section-subtitle">
+        Active research, experimentation, and framework development.
+      </p>
+    </div>
+    
+    <div class="ns-rick-explore-grid">
+      
+      <a href="/innovation-velocity" class="ns-rick-explore-card">
+        <span class="ns-rick-explore-card__icon">⚡</span>
+        <h3 class="ns-rick-explore-card__title">Innovation Velocity</h3>
+        <span class="ns-rick-explore-card__status">Active</span>
+      </a>
+      
+      <a href="/adoption-engineering" class="ns-rick-explore-card">
+        <span class="ns-rick-explore-card__icon">🔧</span>
+        <h3 class="ns-rick-explore-card__title">Adoption Engineering</h3>
+        <span class="ns-rick-explore-card__status">Active</span>
+      </a>
+      
+      <a href="/change-leadership" class="ns-rick-explore-card">
+        <span class="ns-rick-explore-card__icon">🎯</span>
+        <h3 class="ns-rick-explore-card__title">Change Leadership</h3>
+        <span class="ns-rick-explore-card__status">Active</span>
+      </a>
+      
+      <a href="#" class="ns-rick-explore-card">
+        <span class="ns-rick-explore-card__icon">🌐</span>
+        <h3 class="ns-rick-explore-card__title">Community Intelligence</h3>
+        <span class="ns-rick-explore-card__status">Research</span>
+      </a>
+      
+      <a href="/business-competitiveness-ai" class="ns-rick-explore-card">
+        <span class="ns-rick-explore-card__icon">🤖</span>
+        <h3 class="ns-rick-explore-card__title">AI Competitiveness</h3>
+        <span class="ns-rick-explore-card__status">Active</span>
+      </a>
+      
+      <a href="#" class="ns-rick-explore-card">
+        <span class="ns-rick-explore-card__icon">📚</span>
+        <h3 class="ns-rick-explore-card__title">Knowledge Systems</h3>
+        <span class="ns-rick-explore-card__status">Research</span>
+      </a>
+      
+      <a href="#" class="ns-rick-explore-card">
+        <span class="ns-rick-explore-card__icon">🎓</span>
+        <h3 class="ns-rick-explore-card__title">Microlearning</h3>
+        <span class="ns-rick-explore-card__status">Exploring</span>
+      </a>
+      
+      <a href="#" class="ns-rick-explore-card">
+        <span class="ns-rick-explore-card__icon">🔀</span>
+        <h3 class="ns-rick-explore-card__title">Cross-Pollination</h3>
+        <span class="ns-rick-explore-card__status">Exploring</span>
+      </a>
+      
+    </div>
+  </section>
+  
+  <!-- What's On My Workbench -->
+  <section class="ns-rick-section">
+    <div class="ns-rick-section-header">
+      <h2 class="ns-rick-section-title">What's On My Workbench</h2>
+      <p class="ns-rick-section-subtitle">
+        Current experiments, research, and building projects.
+      </p>
+    </div>
+    
+    <div class="ns-rick-workbench-grid">
+      
+      <div class="ns-rick-workbench-card">
+        <span class="ns-rick-workbench-card__status">Researching</span>
+        <h3 class="ns-rick-workbench-card__title">Active Topics</h3>
+        <ul class="ns-rick-workbench-card__items">
+          <li class="ns-rick-workbench-card__item">AI adoption patterns in small organizations</li>
+          <li class="ns-rick-workbench-card__item">Measuring innovation velocity metrics</li>
+          <li class="ns-rick-workbench-card__item">Community knowledge networks</li>
+        </ul>
+      </div>
+      
+      <div class="ns-rick-workbench-card">
+        <span class="ns-rick-workbench-card__status">Building</span>
+        <h3 class="ns-rick-workbench-card__title">Current Projects</h3>
+        <ul class="ns-rick-workbench-card__items">
+          <li class="ns-rick-workbench-card__item">Innovation Velocity assessment tool</li>
+          <li class="ns-rick-workbench-card__item">Adoption Engineering framework</li>
+          <li class="ns-rick-workbench-card__item">Knowledge constellation visualizer</li>
+        </ul>
+      </div>
+      
+      <div class="ns-rick-workbench-card">
+        <span class="ns-rick-workbench-card__status">Writing</span>
+        <h3 class="ns-rick-workbench-card__title">In Progress</h3>
+        <ul class="ns-rick-workbench-card__items">
+          <li class="ns-rick-workbench-card__item">Speed to Value white paper</li>
+          <li class="ns-rick-workbench-card__item">Adoption Engineering playbook</li>
+          <li class="ns-rick-workbench-card__item">Change Leadership insights series</li>
+        </ul>
+      </div>
+      
+      <div class="ns-rick-workbench-card">
+        <span class="ns-rick-workbench-card__status">Experimenting</span>
+        <h3 class="ns-rick-workbench-card__title">Testing Ideas</h3>
+        <ul class="ns-rick-workbench-card__items">
+          <li class="ns-rick-workbench-card__item">Microlearning delivery patterns</li>
+          <li class="ns-rick-workbench-card__item">Interactive framework visualizations</li>
+          <li class="ns-rick-workbench-card__item">AI-assisted research synthesis</li>
+        </ul>
+      </div>
+      
+    </div>
+  </section>
+  
+  <!-- Final CTA -->
+  <section class="ns-rick-section">
+    <div class="ns-rick-final-cta">
+      <h2 class="ns-rick-final-cta__title">Continue Exploring</h2>
+      <p class="ns-rick-final-cta__description">
+        The Innovation Lab is a living space for discovery. Explore frameworks, read insights, experiment with tools, or discover how different ideas connect.
+      </p>
+      <div class="ns-rick-final-cta__links">
+        <a href="/areas-of-exploration" class="ns-rick-final-cta__link">Areas of Exploration</a>
+        <a href="/insights" class="ns-rick-final-cta__link">Insights</a>
+        <a href="/tools" class="ns-rick-final-cta__link">Tools & Experiments</a>
+        <a href="/white-papers" class="ns-rick-final-cta__link">White Papers</a>
+        <a href="/learning-studio" class="ns-rick-final-cta__link">Learning Studio</a>
+      </div>
+    </div>
+  </section>
+  
+</div>
+
+<script>
+  // Smooth scroll for hero CTA
+  document.addEventListener('DOMContentLoaded', function() {
+    const heroBtn = document.querySelector('.ns-rick-hero__cta');
+    if (heroBtn) {
+      heroBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    }
+  });
+</script>

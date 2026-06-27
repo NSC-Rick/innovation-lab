@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>[Component Name] - North Star Design System Demo</title>
+  
+  <!-- Design System CSS -->
+  <link rel="stylesheet" href="../../css/colors.css">
+  <link rel="stylesheet" href="../../css/typography.css">
+  <link rel="stylesheet" href="../../css/spacing.css">
+  <link rel="stylesheet" href="../../css/shadows.css">
+  <link rel="stylesheet" href="../../css/animations.css">
+  
+  <!-- Component CSS -->
+  <link rel="stylesheet" href="component.css">
+  
+  <!-- Demo Page Styles -->
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: var(--ns-font-primary);
+      background-color: var(--ns-color-dark-900);
+      color: var(--ns-color-text-secondary);
+      padding: var(--ns-space-xl);
+      line-height: var(--ns-line-height-normal);
+    }
+    
+    .demo-container {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    
+    .demo-header {
+      margin-bottom: var(--ns-space-3xl);
+      text-align: center;
+    }
+    
+    .demo-title {
+      font-size: var(--ns-font-size-4xl);
+      font-weight: var(--ns-font-weight-bold);
+      color: var(--ns-color-text-primary);
+      margin-bottom: var(--ns-space-sm);
+    }
+    
+    .demo-subtitle {
+      font-size: var(--ns-font-size-lg);
+      color: var(--ns-color-text-tertiary);
+    }
+    
+    .demo-section {
+      margin-bottom: var(--ns-space-3xl);
+    }
+    
+    .demo-section-title {
+      font-size: var(--ns-font-size-2xl);
+      font-weight: var(--ns-font-weight-semibold);
+      color: var(--ns-color-text-primary);
+      margin-bottom: var(--ns-space-md);
+      padding-bottom: var(--ns-space-sm);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    
+    .demo-section-description {
+      margin-bottom: var(--ns-space-lg);
+      color: var(--ns-color-text-tertiary);
+    }
+    
+    .demo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: var(--ns-space-lg);
+      margin-bottom: var(--ns-space-xl);
+    }
+    
+    .demo-example {
+      background-color: var(--ns-color-dark-800);
+      padding: var(--ns-space-lg);
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    
+    .demo-example-title {
+      font-size: var(--ns-font-size-md);
+      font-weight: var(--ns-font-weight-medium);
+      color: var(--ns-color-gold-500);
+      margin-bottom: var(--ns-space-md);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-size: var(--ns-font-size-sm);
+    }
+    
+    .demo-code {
+      background-color: var(--ns-color-dark-700);
+      padding: var(--ns-space-md);
+      border-radius: 8px;
+      margin-top: var(--ns-space-lg);
+      overflow-x: auto;
+    }
+    
+    .demo-code pre {
+      font-family: var(--ns-font-mono);
+      font-size: var(--ns-font-size-sm);
+      color: var(--ns-color-text-secondary);
+      line-height: 1.6;
+    }
+    
+    .demo-code code {
+      color: var(--ns-color-gold-400);
+    }
+    
+    .demo-controls {
+      background-color: var(--ns-color-dark-800);
+      padding: var(--ns-space-lg);
+      border-radius: 12px;
+      margin-bottom: var(--ns-space-xl);
+    }
+    
+    .demo-controls-title {
+      font-size: var(--ns-font-size-lg);
+      font-weight: var(--ns-font-weight-semibold);
+      color: var(--ns-color-text-primary);
+      margin-bottom: var(--ns-space-md);
+    }
+    
+    .demo-button {
+      padding: var(--ns-space-sm) var(--ns-space-md);
+      background-color: var(--ns-color-gold-500);
+      color: var(--ns-color-dark-900);
+      border: none;
+      border-radius: 8px;
+      font-family: var(--ns-font-primary);
+      font-size: var(--ns-font-size-md);
+      font-weight: var(--ns-font-weight-medium);
+      cursor: pointer;
+      transition: background-color var(--ns-duration-fast) var(--ns-ease-smooth);
+      margin-right: var(--ns-space-sm);
+      margin-bottom: var(--ns-space-sm);
+    }
+    
+    .demo-button:hover {
+      background-color: var(--ns-color-gold-400);
+    }
+    
+    .demo-button:focus-visible {
+      outline: 3px solid var(--ns-color-gold-500);
+      outline-offset: 2px;
+    }
+    
+    @media (max-width: 768px) {
+      body {
+        padding: var(--ns-space-md);
+      }
+      
+      .demo-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  
+  <div class="demo-container">
+    
+    <!-- Header -->
+    <header class="demo-header">
+      <h1 class="demo-title">[Component Name]</h1>
+      <p class="demo-subtitle">North Star Design System Component Demo</p>
+    </header>
+    
+    <!-- Section 1: Default State -->
+    <section class="demo-section">
+      <h2 class="demo-section-title">Default State</h2>
+      <p class="demo-section-description">
+        The component in its default, unmodified state.
+      </p>
+      
+      <div class="demo-example">
+        <div class="demo-example-title">Default Example</div>
+        
+        <!-- COMPONENT EXAMPLE -->
+        <div class="ns-[component-name]">
+          <div class="ns-[component-name]__header">
+            <h3 class="ns-[component-name]__title">Component Title</h3>
+            <p class="ns-[component-name]__description">Component description text goes here.</p>
+          </div>
+          <div class="ns-[component-name]__body">
+            <div class="ns-[component-name]__content">
+              Main content area with example text.
+            </div>
+            <button class="ns-[component-name]__action" type="button">
+              Action Button
+            </button>
+          </div>
+        </div>
+        
+      </div>
+      
+      <!-- Code Example -->
+      <div class="demo-code">
+        <pre><code>&lt;div class="ns-[component-name]"&gt;
+  &lt;div class="ns-[component-name]__header"&gt;
+    &lt;h3 class="ns-[component-name]__title"&gt;Component Title&lt;/h3&gt;
+    &lt;p class="ns-[component-name]__description"&gt;Description&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class="ns-[component-name]__body"&gt;
+    &lt;div class="ns-[component-name]__content"&gt;Content&lt;/div&gt;
+    &lt;button class="ns-[component-name]__action"&gt;Action&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+      </div>
+    </section>
+    
+    <!-- Section 2: Variants -->
+    <section class="demo-section">
+      <h2 class="demo-section-title">Variants</h2>
+      <p class="demo-section-description">
+        Different visual and functional variations of the component.
+      </p>
+      
+      <div class="demo-grid">
+        
+        <!-- Variant 1: Compact -->
+        <div class="demo-example">
+          <div class="demo-example-title">Compact Variant</div>
+          <div class="ns-[component-name] ns-[component-name]--compact">
+            <div class="ns-[component-name]__header">
+              <h3 class="ns-[component-name]__title">Compact Title</h3>
+            </div>
+            <div class="ns-[component-name]__body">
+              <div class="ns-[component-name]__content">Compact content</div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Variant 2: Featured -->
+        <div class="demo-example">
+          <div class="demo-example-title">Featured Variant</div>
+          <div class="ns-[component-name] ns-[component-name]--featured">
+            <div class="ns-[component-name]__header">
+              <h3 class="ns-[component-name]__title">Featured Title</h3>
+            </div>
+            <div class="ns-[component-name]__body">
+              <div class="ns-[component-name]__content">Featured content</div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Variant 3: Minimal -->
+        <div class="demo-example">
+          <div class="demo-example-title">Minimal Variant</div>
+          <div class="ns-[component-name] ns-[component-name]--minimal">
+            <div class="ns-[component-name]__header">
+              <h3 class="ns-[component-name]__title">Minimal Title</h3>
+            </div>
+            <div class="ns-[component-name]__body">
+              <div class="ns-[component-name]__content">Minimal content</div>
+            </div>
+          </div>
+        </div>
+        
+      </div>
+    </section>
+    
+    <!-- Section 3: States -->
+    <section class="demo-section">
+      <h2 class="demo-section-title">Component States</h2>
+      <p class="demo-section-description">
+        Different states the component can be in.
+      </p>
+      
+      <div class="demo-grid">
+        
+        <!-- State: Disabled -->
+        <div class="demo-example">
+          <div class="demo-example-title">Disabled State</div>
+          <div class="ns-[component-name] is-disabled">
+            <div class="ns-[component-name]__header">
+              <h3 class="ns-[component-name]__title">Disabled Component</h3>
+            </div>
+            <div class="ns-[component-name]__body">
+              <div class="ns-[component-name]__content">This component is disabled</div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- State: Loading -->
+        <div class="demo-example">
+          <div class="demo-example-title">Loading State</div>
+          <div class="ns-[component-name] is-loading">
+            <div class="ns-[component-name]__header">
+              <h3 class="ns-[component-name]__title">Loading Component</h3>
+            </div>
+            <div class="ns-[component-name]__body">
+              <div class="ns-[component-name]__content">This component is loading</div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- State: Error -->
+        <div class="demo-example">
+          <div class="demo-example-title">Error State</div>
+          <div class="ns-[component-name] is-error">
+            <div class="ns-[component-name]__header">
+              <h3 class="ns-[component-name]__title">Error State</h3>
+            </div>
+            <div class="ns-[component-name]__body">
+              <div class="ns-[component-name]__content">This component has an error</div>
+            </div>
+          </div>
+        </div>
+        
+      </div>
+    </section>
+    
+    <!-- Section 4: Interactive Demo -->
+    <section class="demo-section">
+      <h2 class="demo-section-title">Interactive Demo</h2>
+      <p class="demo-section-description">
+        Test component behavior with interactive controls.
+      </p>
+      
+      <div class="demo-controls">
+        <div class="demo-controls-title">Controls</div>
+        <button class="demo-button" onclick="demoToggle()">Toggle State</button>
+        <button class="demo-button" onclick="demoDisable()">Disable</button>
+        <button class="demo-button" onclick="demoEnable()">Enable</button>
+        <button class="demo-button" onclick="demoReset()">Reset</button>
+      </div>
+      
+      <div class="demo-example">
+        <div class="demo-example-title">Interactive Component</div>
+        <div id="interactive-demo" class="ns-[component-name]" data-ns-component="[component-name]">
+          <div class="ns-[component-name]__header">
+            <h3 class="ns-[component-name]__title">Interactive Example</h3>
+            <p class="ns-[component-name]__description">Use the controls above to test behavior</p>
+          </div>
+          <div class="ns-[component-name]__body">
+            <div class="ns-[component-name]__content">
+              Click the action button or use the controls above.
+            </div>
+            <button class="ns-[component-name]__action" type="button">
+              Interact
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Section 5: Accessibility -->
+    <section class="demo-section">
+      <h2 class="demo-section-title">Accessibility Features</h2>
+      <p class="demo-section-description">
+        This component includes the following accessibility features:
+      </p>
+      
+      <div class="demo-example">
+        <ul style="list-style: none; padding: 0;">
+          <li style="margin-bottom: var(--ns-space-sm); color: var(--ns-color-text-secondary);">
+            ✅ <strong style="color: var(--ns-color-text-primary);">Keyboard Navigation:</strong> Fully accessible via Tab, Enter, Space, and Arrow keys
+          </li>
+          <li style="margin-bottom: var(--ns-space-sm); color: var(--ns-color-text-secondary);">
+            ✅ <strong style="color: var(--ns-color-text-primary);">Screen Reader Support:</strong> Proper ARIA labels and live regions
+          </li>
+          <li style="margin-bottom: var(--ns-space-sm); color: var(--ns-color-text-secondary);">
+            ✅ <strong style="color: var(--ns-color-text-primary);">Focus Indicators:</strong> Clear, visible focus states (3px gold outline)
+          </li>
+          <li style="margin-bottom: var(--ns-space-sm); color: var(--ns-color-text-secondary);">
+            ✅ <strong style="color: var(--ns-color-text-primary);">Color Contrast:</strong> WCAG AA compliant (4.5:1 minimum)
+          </li>
+          <li style="margin-bottom: var(--ns-space-sm); color: var(--ns-color-text-secondary);">
+            ✅ <strong style="color: var(--ns-color-text-primary);">Reduced Motion:</strong> Respects prefers-reduced-motion preference
+          </li>
+          <li style="margin-bottom: var(--ns-space-sm); color: var(--ns-color-text-secondary);">
+            ✅ <strong style="color: var(--ns-color-text-primary);">Touch Targets:</strong> Minimum 44x44px on mobile devices
+          </li>
+        </ul>
+      </div>
+    </section>
+    
+  </div>
+  
+  <!-- Component JavaScript -->
+  <script src="component.js"></script>
+  
+  <!-- Demo Controls JavaScript -->
+  <script>
+    // Get interactive demo component instance
+    let demoComponent = null;
+    
+    // Wait for component to initialize
+    setTimeout(() => {
+      const element = document.getElementById('interactive-demo');
+      if (window.NS && window.NS.ComponentName) {
+        demoComponent = new NS.ComponentName(element);
+      }
+    }, 100);
+    
+    // Demo control functions
+    function demoToggle() {
+      if (demoComponent) {
+        demoComponent.toggle();
+      }
+    }
+    
+    function demoDisable() {
+      if (demoComponent) {
+        demoComponent.disable();
+      }
+    }
+    
+    function demoEnable() {
+      if (demoComponent) {
+        demoComponent.enable();
+      }
+    }
+    
+    function demoReset() {
+      if (demoComponent) {
+        demoComponent.close();
+        demoComponent.enable();
+      }
+    }
+  </script>
+  
+</body>
+</html>

@@ -1,0 +1,1427 @@
+<!-- 
+  NORTH STAR INNOVATION LAB - BUSINESS COMPETITIVENESS WITH AI
+  Squarespace Code Block - Ready to Copy & Paste
+  
+  INSTRUCTIONS:
+  1. Copy this entire file
+  2. In Squarespace, add a Code Block
+  3. Paste this code
+  4. Save and publish
+  
+  Sprint 3.2 - Using AI to strengthen organizations and competitive advantage.
+-->
+
+<style>
+  /* Reset */
+  .ns-ai * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  /* Container */
+  .ns-ai {
+    width: 100%;
+    background-color: rgba(10, 10, 10, 0.15);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    overflow: hidden;
+  }
+  
+  /* Breadcrumb */
+  .ns-ai-breadcrumb {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 24px 40px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    color: #808080;
+  }
+  
+  .ns-ai-breadcrumb a {
+    color: #808080;
+    text-decoration: none;
+    transition: color 0.3s ease;
+  }
+  
+  .ns-ai-breadcrumb a:hover {
+    color: #D4AF37;
+  }
+  
+  .ns-ai-breadcrumb-separator {
+    color: #404040;
+  }
+  
+  .ns-ai-breadcrumb-current {
+    color: #D4AF37;
+  }
+  
+  /* Hero Section */
+  .ns-ai-hero {
+    position: relative;
+    width: 100%;
+    min-height: 70vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  
+  .ns-ai-hero__background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+  }
+  
+  .ns-ai-hero__background img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  
+  .ns-ai-hero__overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      180deg,
+      rgba(10, 10, 10, 0.7) 0%,
+      rgba(10, 10, 10, 0.85) 100%
+    );
+    z-index: 1;
+  }
+  
+  .ns-ai-hero__content {
+    position: relative;
+    z-index: 2;
+    max-width: 900px;
+    padding: 80px 40px;
+    text-align: center;
+  }
+  
+  .ns-ai-hero__title {
+    font-size: clamp(48px, 8vw, 80px);
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    margin-bottom: 24px;
+  }
+  
+  .ns-ai-hero__tagline {
+    font-size: clamp(20px, 3vw, 28px);
+    font-weight: 500;
+    color: #D4AF37;
+    line-height: 1.4;
+    margin-bottom: 32px;
+  }
+  
+  .ns-ai-hero__intro {
+    font-size: clamp(16px, 2vw, 20px);
+    color: #b0b0b0;
+    line-height: 1.7;
+    max-width: 700px;
+    margin: 0 auto 40px;
+  }
+  
+  .ns-ai-hero__ctas {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  
+  .ns-ai-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 32px;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+  
+  .ns-ai-btn--primary {
+    background: #D4AF37;
+    color: #0a0a0a;
+  }
+  
+  .ns-ai-btn--primary:hover {
+    background: #e5c158;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(212, 175, 55, 0.3);
+  }
+  
+  .ns-ai-btn--secondary {
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+  }
+  
+  .ns-ai-btn--secondary:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(212, 175, 55, 0.4);
+    transform: translateY(-2px);
+  }
+  
+  /* Section Base */
+  .ns-ai-section {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 100px 40px;
+  }
+  
+  .ns-ai-section--compact {
+    padding: 80px 40px;
+  }
+  
+  .ns-ai-section-header {
+    text-align: center;
+    margin-bottom: 64px;
+  }
+  
+  .ns-ai-section-title {
+    font-size: clamp(36px, 5vw, 48px);
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    margin-bottom: 16px;
+  }
+  
+  .ns-ai-section-subtitle {
+    font-size: clamp(16px, 2vw, 20px);
+    color: #a0a0a0;
+    line-height: 1.6;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+  
+  /* Flow Visualization */
+  .ns-ai-flow {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  
+  .ns-ai-flow-step {
+    width: 100%;
+    background: rgba(26, 26, 26, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 24px 32px;
+    text-align: center;
+    transition: all 0.3s ease;
+  }
+  
+  .ns-ai-flow-step:hover {
+    border-color: rgba(212, 175, 55, 0.3);
+    transform: translateX(8px);
+  }
+  
+  .ns-ai-flow-label {
+    font-size: 20px;
+    font-weight: 600;
+    color: #D4AF37;
+    margin-bottom: 8px;
+  }
+  
+  .ns-ai-flow-description {
+    font-size: 16px;
+    color: #a0a0a0;
+    line-height: 1.6;
+  }
+  
+  .ns-ai-flow-arrow {
+    font-size: 32px;
+    color: #D4AF37;
+  }
+  
+  /* Advantage Cards */
+  .ns-ai-advantages {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 32px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  
+  .ns-ai-advantage-card {
+    background: rgba(26, 26, 26, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 40px 32px;
+    text-align: center;
+    transition: all 0.3s ease;
+  }
+  
+  .ns-ai-advantage-card:hover {
+    border-color: rgba(212, 175, 55, 0.4);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+  }
+  
+  .ns-ai-advantage-icon {
+    font-size: 48px;
+    margin-bottom: 24px;
+  }
+  
+  .ns-ai-advantage-title {
+    font-size: 24px;
+    font-weight: 600;
+    color: #ffffff;
+    margin-bottom: 16px;
+  }
+  
+  .ns-ai-advantage-description {
+    font-size: 16px;
+    color: #a0a0a0;
+    line-height: 1.6;
+  }
+  
+  /* Framework Visual */
+  .ns-ai-framework {
+    max-width: 800px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  
+  .ns-ai-framework-stage {
+    background: rgba(26, 26, 26, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-left: 4px solid #D4AF37;
+    border-radius: 12px;
+    padding: 28px 32px;
+    transition: all 0.3s ease;
+  }
+  
+  .ns-ai-framework-stage:hover {
+    border-left-color: #e5c158;
+    transform: translateX(8px);
+    background: rgba(26, 26, 26, 0.8);
+  }
+  
+  .ns-ai-framework-number {
+    font-size: 14px;
+    font-weight: 600;
+    color: #D4AF37;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 8px;
+  }
+  
+  .ns-ai-framework-title {
+    font-size: 24px;
+    font-weight: 600;
+    color: #ffffff;
+    margin-bottom: 12px;
+  }
+  
+  .ns-ai-framework-description {
+    font-size: 16px;
+    color: #a0a0a0;
+    line-height: 1.6;
+  }
+  
+  .ns-ai-framework-arrow {
+    text-align: center;
+    font-size: 24px;
+    color: #D4AF37;
+  }
+  
+  /* Application Cards */
+  .ns-ai-applications {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  
+  .ns-ai-application-card {
+    background: rgba(26, 26, 26, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 32px 28px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+  
+  .ns-ai-application-card:hover {
+    border-color: rgba(212, 175, 55, 0.3);
+    transform: translateY(-2px);
+  }
+  
+  .ns-ai-application-icon {
+    font-size: 32px;
+    margin-bottom: 16px;
+  }
+  
+  .ns-ai-application-title {
+    font-size: 20px;
+    font-weight: 600;
+    color: #ffffff;
+    margin-bottom: 12px;
+  }
+  
+  .ns-ai-application-description {
+    font-size: 15px;
+    color: #a0a0a0;
+    line-height: 1.6;
+  }
+  
+  /* Question Cards */
+  .ns-ai-questions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 28px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  
+  .ns-ai-question-card {
+    background: rgba(26, 26, 26, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 32px 28px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+  
+  .ns-ai-question-card:hover {
+    border-color: rgba(212, 175, 55, 0.4);
+    background: rgba(26, 26, 26, 0.8);
+  }
+  
+  .ns-ai-question-icon {
+    font-size: 28px;
+    margin-bottom: 16px;
+  }
+  
+  .ns-ai-question-text {
+    font-size: 18px;
+    font-weight: 500;
+    color: #ffffff;
+    line-height: 1.5;
+  }
+  
+  /* Toolkit Cards */
+  .ns-ai-toolkit {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  
+  .ns-ai-toolkit-card {
+    background: rgba(26, 26, 26, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 32px 28px;
+    text-align: center;
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+  
+  .ns-ai-toolkit-card:hover {
+    border-color: rgba(212, 175, 55, 0.4);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  }
+  
+  .ns-ai-toolkit-icon {
+    font-size: 40px;
+    margin-bottom: 20px;
+  }
+  
+  .ns-ai-toolkit-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #ffffff;
+    margin-bottom: 12px;
+  }
+  
+  .ns-ai-toolkit-badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    color: #D4AF37;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 6px 12px;
+    background: rgba(212, 175, 55, 0.1);
+    border-radius: 4px;
+  }
+  
+  /* Polaris Cards */
+  .ns-ai-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 32px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  
+  .ns-ai-polaris-card {
+    background: rgba(26, 26, 26, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    overflow: hidden;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    display: block;
+  }
+  
+  .ns-ai-polaris-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(212, 175, 55, 0.4);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+  }
+  
+  .ns-ai-polaris-card__image-container {
+    position: relative;
+    width: 100%;
+    height: 220px;
+    overflow: hidden;
+  }
+  
+  .ns-ai-polaris-card__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+  
+  .ns-ai-polaris-card:hover .ns-ai-polaris-card__image {
+    transform: scale(1.05);
+  }
+  
+  .ns-ai-polaris-card__overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      180deg,
+      rgba(10, 10, 10, 0) 0%,
+      rgba(10, 10, 10, 0.6) 100%
+    );
+  }
+  
+  .ns-ai-polaris-card__content {
+    padding: 28px 24px;
+  }
+  
+  .ns-ai-polaris-card__category {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: #D4AF37;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 12px;
+  }
+  
+  .ns-ai-polaris-card__title {
+    font-size: 22px;
+    font-weight: 600;
+    color: #ffffff;
+    line-height: 1.3;
+    margin-bottom: 12px;
+  }
+  
+  .ns-ai-polaris-card__description {
+    font-size: 15px;
+    color: #a0a0a0;
+    line-height: 1.6;
+    margin-bottom: 16px;
+  }
+  
+  .ns-ai-polaris-card__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #D4AF37;
+    transition: gap 0.3s ease;
+  }
+  
+  .ns-ai-polaris-card:hover .ns-ai-polaris-card__cta {
+    gap: 12px;
+  }
+  
+  /* AI Preview */
+  .ns-ai-preview {
+    max-width: 800px;
+    margin: 0 auto;
+    background: rgba(26, 26, 26, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    padding: 60px 48px;
+    text-align: center;
+  }
+  
+  .ns-ai-preview-icon {
+    font-size: 56px;
+    margin-bottom: 24px;
+  }
+  
+  .ns-ai-preview-title {
+    font-size: 32px;
+    font-weight: 600;
+    color: #ffffff;
+    margin-bottom: 16px;
+  }
+  
+  .ns-ai-preview-subtitle {
+    font-size: 16px;
+    font-weight: 600;
+    color: #D4AF37;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 20px;
+  }
+  
+  .ns-ai-preview-description {
+    font-size: 18px;
+    color: #a0a0a0;
+    line-height: 1.7;
+  }
+  
+  /* Responsive */
+  @media (max-width: 768px) {
+    .ns-ai-hero {
+      min-height: 60vh;
+    }
+    
+    .ns-ai-hero__content {
+      padding: 60px 24px;
+    }
+    
+    .ns-ai-section {
+      padding: 60px 24px;
+    }
+    
+    .ns-ai-section--compact {
+      padding: 48px 24px;
+    }
+    
+    .ns-ai-breadcrumb {
+      padding: 20px 24px;
+    }
+    
+    .ns-ai-hero__ctas {
+      flex-direction: column;
+      align-items: center;
+    }
+    
+    .ns-ai-btn {
+      width: 100%;
+      max-width: 300px;
+      justify-content: center;
+    }
+    
+    .ns-ai-advantages,
+    .ns-ai-applications,
+    .ns-ai-questions,
+    .ns-ai-toolkit,
+    .ns-ai-cards-grid {
+      grid-template-columns: 1fr;
+    }
+    
+    .ns-ai-preview {
+      padding: 40px 28px;
+    }
+  }
+  
+  /* Reduced Motion */
+  @media (prefers-reduced-motion: reduce) {
+    .ns-ai-btn,
+    .ns-ai-flow-step,
+    .ns-ai-advantage-card,
+    .ns-ai-framework-stage,
+    .ns-ai-application-card,
+    .ns-ai-question-card,
+    .ns-ai-toolkit-card,
+    .ns-ai-polaris-card,
+    .ns-ai-polaris-card__image {
+      transition: none;
+    }
+    
+    .ns-ai-btn:hover,
+    .ns-ai-flow-step:hover,
+    .ns-ai-advantage-card:hover,
+    .ns-ai-framework-stage:hover,
+    .ns-ai-toolkit-card:hover,
+    .ns-ai-polaris-card:hover {
+      transform: none;
+    }
+    
+    .ns-ai-polaris-card:hover .ns-ai-polaris-card__image {
+      transform: none;
+    }
+  }
+</style>
+
+<div class="ns-ai">
+  
+  <!-- Breadcrumb -->
+  <nav class="ns-ai-breadcrumb">
+    <a href="/">Home</a>
+    <span class="ns-ai-breadcrumb-separator">›</span>
+    <a href="/innovation-laboratory">Innovation Laboratory</a>
+    <span class="ns-ai-breadcrumb-separator">›</span>
+    <a href="/areas-of-exploration">Areas of Exploration</a>
+    <span class="ns-ai-breadcrumb-separator">›</span>
+    <span class="ns-ai-breadcrumb-current">Business Competitiveness with AI</span>
+  </nav>
+  
+  <!-- Hero Section -->
+  <section class="ns-ai-hero">
+    <div class="ns-ai-hero__background">
+      <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1920&h=1080&fit=crop&q=80" 
+           alt="Business leader overlooking dynamic digital landscape">
+    </div>
+    <div class="ns-ai-hero__overlay"></div>
+    <div class="ns-ai-hero__content">
+      <h1 class="ns-ai-hero__title">Business Competitiveness with AI</h1>
+      <p class="ns-ai-hero__tagline">Using artificial intelligence to strengthen organizations, productivity, and competitive advantage.</p>
+      <p class="ns-ai-hero__intro">
+        Artificial intelligence is no longer a future technology. It is becoming a practical capability that helps organizations make better decisions, work more efficiently, and create new opportunities for growth. The greatest competitive advantage will belong to organizations that learn how to combine human judgment with intelligent technology.
+      </p>
+      <div class="ns-ai-hero__ctas">
+        <a href="#framework" class="ns-ai-btn ns-ai-btn--primary">
+          Explore the Framework
+          <span>→</span>
+        </a>
+        <a href="#applications" class="ns-ai-btn ns-ai-btn--secondary">
+          AI Success Stories
+        </a>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Section 1: Why AI Matters -->
+  <section class="ns-ai-section">
+    <div class="ns-ai-section-header">
+      <h2 class="ns-ai-section-title">Why AI Matters</h2>
+      <p class="ns-ai-section-subtitle">
+        AI should not replace people. It should amplify people. When human expertise combines with intelligent technology, organizations become more competitive.
+      </p>
+    </div>
+    
+    <div class="ns-ai-flow">
+      <div class="ns-ai-flow-step">
+        <div class="ns-ai-flow-label">Human Expertise</div>
+        <p class="ns-ai-flow-description">Deep knowledge, judgment, creativity, and strategic thinking</p>
+      </div>
+      <div class="ns-ai-flow-arrow">↓</div>
+      <div class="ns-ai-flow-step">
+        <div class="ns-ai-flow-label">Artificial Intelligence</div>
+        <p class="ns-ai-flow-description">Pattern recognition, data analysis, automation, and augmentation</p>
+      </div>
+      <div class="ns-ai-flow-arrow">↓</div>
+      <div class="ns-ai-flow-step">
+        <div class="ns-ai-flow-label">Better Decisions</div>
+        <p class="ns-ai-flow-description">Faster insights, reduced uncertainty, improved outcomes</p>
+      </div>
+      <div class="ns-ai-flow-arrow">↓</div>
+      <div class="ns-ai-flow-step">
+        <div class="ns-ai-flow-label">Competitive Advantage</div>
+        <p class="ns-ai-flow-description">Stronger market position, operational excellence, innovation</p>
+      </div>
+      <div class="ns-ai-flow-arrow">↓</div>
+      <div class="ns-ai-flow-step">
+        <div class="ns-ai-flow-label">Continuous Learning</div>
+        <p class="ns-ai-flow-description">Organizations that improve faster than their competitors</p>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Section 2: Five Competitive Advantages -->
+  <section class="ns-ai-section">
+    <div class="ns-ai-section-header">
+      <h2 class="ns-ai-section-title">Five Competitive Advantages</h2>
+      <p class="ns-ai-section-subtitle">
+        Organizations that effectively integrate AI gain measurable advantages across multiple dimensions.
+      </p>
+    </div>
+    
+    <div class="ns-ai-advantages">
+      <div class="ns-ai-advantage-card">
+        <div class="ns-ai-advantage-icon">🎯</div>
+        <h3 class="ns-ai-advantage-title">Better Decisions</h3>
+        <p class="ns-ai-advantage-description">
+          AI helps leaders see patterns, predict outcomes, and make more informed strategic choices by analyzing data at scale and surfacing insights humans might miss.
+        </p>
+      </div>
+      
+      <div class="ns-ai-advantage-card">
+        <div class="ns-ai-advantage-icon">⚡</div>
+        <h3 class="ns-ai-advantage-title">Higher Productivity</h3>
+        <p class="ns-ai-advantage-description">
+          Automating repetitive tasks and accelerating workflows allows teams to focus on high-value work that requires creativity, judgment, and human connection.
+        </p>
+      </div>
+      
+      <div class="ns-ai-advantage-card">
+        <div class="ns-ai-advantage-icon">🚀</div>
+        <h3 class="ns-ai-advantage-title">Faster Innovation</h3>
+        <p class="ns-ai-advantage-description">
+          AI accelerates experimentation, reduces time to insight, and helps organizations test ideas faster—turning innovation from a slow process into a competitive capability.
+        </p>
+      </div>
+      
+      <div class="ns-ai-advantage-card">
+        <div class="ns-ai-advantage-icon">💎</div>
+        <h3 class="ns-ai-advantage-title">Improved Customer Experience</h3>
+        <p class="ns-ai-advantage-description">
+          Personalized interactions, faster responses, and predictive service create better customer experiences that build loyalty and drive growth.
+        </p>
+      </div>
+      
+      <div class="ns-ai-advantage-card">
+        <div class="ns-ai-advantage-icon">📚</div>
+        <h3 class="ns-ai-advantage-title">Knowledge Amplification</h3>
+        <p class="ns-ai-advantage-description">
+          AI helps organizations capture, organize, and share institutional knowledge—ensuring expertise scales beyond individual employees.
+        </p>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Featured Insight Section -->
+  <style>
+  /* Featured Insight Component */
+  .ns-featured-insight {
+    max-width: 1200px;
+    margin: 80px auto;
+    padding: 0 40px;
+  }
+  
+  .ns-featured-insight__container {
+    display: grid;
+    grid-template-columns: 40% 60%;
+    gap: 0;
+    background: rgba(26, 26, 26, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: all 0.4s ease;
+  }
+  
+  .ns-featured-insight__container:hover {
+    transform: translateY(-4px);
+    border-color: rgba(212, 175, 55, 0.4);
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.4);
+  }
+  
+  /* Image Section */
+  .ns-featured-insight__image-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: 400px;
+    overflow: hidden;
+  }
+  
+  .ns-featured-insight__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+  
+  .ns-featured-insight__container:hover .ns-featured-insight__image {
+    transform: scale(1.05);
+  }
+  
+  .ns-featured-insight__image-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      135deg,
+      rgba(10, 10, 10, 0.3) 0%,
+      rgba(10, 10, 10, 0.6) 100%
+    );
+  }
+  
+  /* Content Section */
+  .ns-featured-insight__content {
+    padding: 48px 56px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  
+  /* Header */
+  .ns-featured-insight__header {
+    margin-bottom: 24px;
+  }
+  
+  .ns-featured-insight__label {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    color: #D4AF37;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    margin-bottom: 12px;
+  }
+  
+  .ns-featured-insight__meta {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+  
+  .ns-featured-insight__category {
+    font-size: 13px;
+    font-weight: 600;
+    color: #a0a0a0;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  
+  .ns-featured-insight__meta-separator {
+    width: 4px;
+    height: 4px;
+    background: #404040;
+    border-radius: 50%;
+  }
+  
+  .ns-featured-insight__reading-time {
+    font-size: 13px;
+    color: #808080;
+  }
+  
+  /* Title Section */
+  .ns-featured-insight__title {
+    font-size: clamp(28px, 4vw, 36px);
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    margin-bottom: 12px;
+  }
+  
+  .ns-featured-insight__subtitle {
+    font-size: clamp(16px, 2vw, 18px);
+    font-weight: 500;
+    color: #D4AF37;
+    line-height: 1.4;
+    margin-bottom: 20px;
+  }
+  
+  .ns-featured-insight__teaser {
+    font-size: 16px;
+    color: #b0b0b0;
+    line-height: 1.7;
+    margin-bottom: 32px;
+  }
+  
+  /* CTAs */
+  .ns-featured-insight__actions {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  
+  .ns-featured-insight__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 28px;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+  }
+  
+  .ns-featured-insight__cta--primary {
+    background: #D4AF37;
+    color: #0a0a0a;
+  }
+  
+  .ns-featured-insight__cta--primary:hover {
+    background: #e5c158;
+    transform: translateX(4px);
+  }
+  
+  .ns-featured-insight__cta--primary:hover .ns-featured-insight__cta-arrow {
+    transform: translateX(4px);
+  }
+  
+  .ns-featured-insight__cta--secondary {
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+  }
+  
+  .ns-featured-insight__cta--secondary:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(212, 175, 55, 0.4);
+  }
+  
+  .ns-featured-insight__cta-arrow {
+    transition: transform 0.3s ease;
+  }
+  
+  /* Responsive */
+  @media (max-width: 968px) {
+    .ns-featured-insight__container {
+      grid-template-columns: 1fr;
+    }
+    
+    .ns-featured-insight__image-container {
+      min-height: 300px;
+    }
+    
+    .ns-featured-insight__content {
+      padding: 40px 32px;
+    }
+  }
+  
+  @media (max-width: 768px) {
+    .ns-featured-insight {
+      margin: 60px auto;
+      padding: 0 24px;
+    }
+    
+    .ns-featured-insight__content {
+      padding: 32px 24px;
+    }
+    
+    .ns-featured-insight__actions {
+      flex-direction: column;
+    }
+    
+    .ns-featured-insight__cta {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+  
+  /* Reduced Motion */
+  @media (prefers-reduced-motion: reduce) {
+    .ns-featured-insight__container,
+    .ns-featured-insight__image,
+    .ns-featured-insight__cta,
+    .ns-featured-insight__cta-arrow {
+      transition: none;
+    }
+    
+    .ns-featured-insight__container:hover {
+      transform: none;
+    }
+    
+    .ns-featured-insight__container:hover .ns-featured-insight__image {
+      transform: none;
+    }
+    
+    .ns-featured-insight__cta--primary:hover {
+      transform: none;
+    }
+    
+    .ns-featured-insight__cta--primary:hover .ns-featured-insight__cta-arrow {
+      transform: none;
+    }
+  }
+  </style>
+  
+  <div class="ns-featured-insight">
+    <div class="ns-featured-insight__container">
+      
+      <!-- Image Section -->
+      <div class="ns-featured-insight__image-container">
+        <img class="ns-featured-insight__image" 
+             src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=1200&h=800&fit=crop&q=80" 
+             alt="AI Advisory Board - Multiple Perspectives"
+             loading="lazy">
+        <div class="ns-featured-insight__image-overlay"></div>
+      </div>
+      
+      <!-- Content Section -->
+      <div class="ns-featured-insight__content">
+        
+        <!-- Header -->
+        <div class="ns-featured-insight__header">
+          <span class="ns-featured-insight__label">Featured Insight • Insight #001</span>
+          
+          <div class="ns-featured-insight__meta">
+            <span class="ns-featured-insight__category">Business Competitiveness with AI</span>
+            <span class="ns-featured-insight__meta-separator"></span>
+            <span class="ns-featured-insight__reading-time">12 minute read</span>
+          </div>
+        </div>
+        
+        <!-- Title Section -->
+        <h3 class="ns-featured-insight__title">One Question. Three AI Perspectives. One Better Decision.</h3>
+        <p class="ns-featured-insight__subtitle">The AI Advisory Board</p>
+        
+        <p class="ns-featured-insight__teaser">
+          Most organizations are asking which AI platform they should choose. The Innovation Lab asked a different question: What happens when multiple AI systems independently examine the same idea—and a human synthesizes the results?
+        </p>
+        
+        <!-- CTAs -->
+        <div class="ns-featured-insight__actions">
+          <a href="/insights/ai-advisory-board" class="ns-featured-insight__cta ns-featured-insight__cta--primary">
+            Read the Insight
+            <span class="ns-featured-insight__cta-arrow">→</span>
+          </a>
+          <a href="/insights" class="ns-featured-insight__cta ns-featured-insight__cta--secondary">
+            More Insights
+          </a>
+        </div>
+        
+      </div>
+      
+    </div>
+  </div>
+  
+  <!-- Section 3: The North Star AI Competitiveness Framework -->
+  <section class="ns-ai-section" id="framework">
+    <div class="ns-ai-section-header">
+      <h2 class="ns-ai-section-title">The North Star AI Competitiveness Framework</h2>
+      <p class="ns-ai-section-subtitle">
+        A practical roadmap for building AI capability that creates lasting competitive advantage.
+      </p>
+    </div>
+    
+    <div class="ns-ai-framework">
+      <div class="ns-ai-framework-stage">
+        <div class="ns-ai-framework-number">Stage 1</div>
+        <h3 class="ns-ai-framework-title">Discover</h3>
+        <p class="ns-ai-framework-description">
+          Identify where AI can create the most value. Understand current capabilities, pain points, and opportunities across the organization.
+        </p>
+      </div>
+      <div class="ns-ai-framework-arrow">↓</div>
+      
+      <div class="ns-ai-framework-stage">
+        <div class="ns-ai-framework-number">Stage 2</div>
+        <h3 class="ns-ai-framework-title">Experiment</h3>
+        <p class="ns-ai-framework-description">
+          Start small with focused pilots. Test AI applications in controlled environments. Learn what works before scaling.
+        </p>
+      </div>
+      <div class="ns-ai-framework-arrow">↓</div>
+      
+      <div class="ns-ai-framework-stage">
+        <div class="ns-ai-framework-number">Stage 3</div>
+        <h3 class="ns-ai-framework-title">Integrate</h3>
+        <p class="ns-ai-framework-description">
+          Embed successful AI capabilities into workflows and systems. Ensure adoption through training, support, and change management.
+        </p>
+      </div>
+      <div class="ns-ai-framework-arrow">↓</div>
+      
+      <div class="ns-ai-framework-stage">
+        <div class="ns-ai-framework-number">Stage 4</div>
+        <h3 class="ns-ai-framework-title">Optimize</h3>
+        <p class="ns-ai-framework-description">
+          Refine AI systems based on real-world performance. Improve accuracy, efficiency, and user experience through continuous iteration.
+        </p>
+      </div>
+      <div class="ns-ai-framework-arrow">↓</div>
+      
+      <div class="ns-ai-framework-stage">
+        <div class="ns-ai-framework-number">Stage 5</div>
+        <h3 class="ns-ai-framework-title">Compete</h3>
+        <p class="ns-ai-framework-description">
+          Leverage AI as a strategic differentiator. Use intelligent capabilities to outperform competitors and create new market opportunities.
+        </p>
+      </div>
+      <div class="ns-ai-framework-arrow">↓</div>
+      
+      <div class="ns-ai-framework-stage">
+        <div class="ns-ai-framework-number">Stage 6</div>
+        <h3 class="ns-ai-framework-title">Lead</h3>
+        <p class="ns-ai-framework-description">
+          Build organizational AI fluency. Create a culture where intelligent technology and human expertise continuously evolve together.
+        </p>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Section 4: Practical Business Applications -->
+  <section class="ns-ai-section" id="applications">
+    <div class="ns-ai-section-header">
+      <h2 class="ns-ai-section-title">Practical Business Applications</h2>
+      <p class="ns-ai-section-subtitle">
+        AI creates value across every function when applied thoughtfully to real business challenges.
+      </p>
+    </div>
+    
+    <div class="ns-ai-applications">
+      <div class="ns-ai-application-card">
+        <div class="ns-ai-application-icon">🎯</div>
+        <h3 class="ns-ai-application-title">Strategic Planning</h3>
+        <p class="ns-ai-application-description">
+          Analyze market trends, competitive positioning, and scenario planning with AI-powered insights that inform better strategic decisions.
+        </p>
+      </div>
+      
+      <div class="ns-ai-application-card">
+        <div class="ns-ai-application-icon">📢</div>
+        <h3 class="ns-ai-application-title">Marketing</h3>
+        <p class="ns-ai-application-description">
+          Personalize campaigns, optimize content, predict customer behavior, and measure effectiveness with greater precision and speed.
+        </p>
+      </div>
+      
+      <div class="ns-ai-application-card">
+        <div class="ns-ai-application-icon">💬</div>
+        <h3 class="ns-ai-application-title">Customer Service</h3>
+        <p class="ns-ai-application-description">
+          Provide faster, more accurate support through intelligent routing, automated responses, and predictive issue resolution.
+        </p>
+      </div>
+      
+      <div class="ns-ai-application-card">
+        <div class="ns-ai-application-icon">⚙️</div>
+        <h3 class="ns-ai-application-title">Operations</h3>
+        <p class="ns-ai-application-description">
+          Optimize supply chains, predict maintenance needs, improve resource allocation, and reduce operational inefficiencies.
+        </p>
+      </div>
+      
+      <div class="ns-ai-application-card">
+        <div class="ns-ai-application-icon">💰</div>
+        <h3 class="ns-ai-application-title">Financial Analysis</h3>
+        <p class="ns-ai-application-description">
+          Detect patterns, forecast performance, identify risks, and automate reporting to support better financial decision-making.
+        </p>
+      </div>
+      
+      <div class="ns-ai-application-card">
+        <div class="ns-ai-application-icon">📚</div>
+        <h3 class="ns-ai-application-title">Knowledge Management</h3>
+        <p class="ns-ai-application-description">
+          Capture institutional knowledge, surface relevant information instantly, and help employees find answers without searching.
+        </p>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Section 5: Questions Every Leader Should Ask -->
+  <section class="ns-ai-section--compact">
+    <div class="ns-ai-section-header">
+      <h2 class="ns-ai-section-title">Questions Every Leader Should Ask</h2>
+      <p class="ns-ai-section-subtitle">
+        Thoughtful questions to guide your AI strategy and implementation.
+      </p>
+    </div>
+    
+    <div class="ns-ai-questions">
+      <div class="ns-ai-question-card">
+        <div class="ns-ai-question-icon">⏱️</div>
+        <p class="ns-ai-question-text">
+          Where does our organization lose time?
+        </p>
+      </div>
+      
+      <div class="ns-ai-question-card">
+        <div class="ns-ai-question-icon">🔍</div>
+        <p class="ns-ai-question-text">
+          Where do employees repeatedly search for information?
+        </p>
+      </div>
+      
+      <div class="ns-ai-question-card">
+        <div class="ns-ai-question-icon">💡</div>
+        <p class="ns-ai-question-text">
+          What decisions could be improved with better insight?
+        </p>
+      </div>
+      
+      <div class="ns-ai-question-card">
+        <div class="ns-ai-question-icon">👤</div>
+        <p class="ns-ai-question-text">
+          What work should remain uniquely human?
+        </p>
+      </div>
+      
+      <div class="ns-ai-question-card">
+        <div class="ns-ai-question-icon">💎</div>
+        <p class="ns-ai-question-text">
+          How will AI improve customer value?
+        </p>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Section 6: AI Readiness Toolkit -->
+  <section class="ns-ai-section">
+    <div class="ns-ai-section-header">
+      <h2 class="ns-ai-section-title">AI Readiness Toolkit</h2>
+      <p class="ns-ai-section-subtitle">
+        Resources to help your organization build AI capability strategically.
+      </p>
+    </div>
+    
+    <div class="ns-ai-toolkit">
+      <div class="ns-ai-toolkit-card">
+        <div class="ns-ai-toolkit-icon">📋</div>
+        <h3 class="ns-ai-toolkit-title">AI Readiness Assessment</h3>
+        <div class="ns-ai-toolkit-badge">Coming Soon</div>
+      </div>
+      
+      <div class="ns-ai-toolkit-card">
+        <div class="ns-ai-toolkit-icon">🗺️</div>
+        <h3 class="ns-ai-toolkit-title">AI Opportunity Canvas</h3>
+        <div class="ns-ai-toolkit-badge">Coming Soon</div>
+      </div>
+      
+      <div class="ns-ai-toolkit-card">
+        <div class="ns-ai-toolkit-icon">🛣️</div>
+        <h3 class="ns-ai-toolkit-title">Implementation Roadmap</h3>
+        <div class="ns-ai-toolkit-badge">Coming Soon</div>
+      </div>
+      
+      <div class="ns-ai-toolkit-card">
+        <div class="ns-ai-toolkit-icon">💬</div>
+        <h3 class="ns-ai-toolkit-title">Leadership Discussion Guide</h3>
+        <div class="ns-ai-toolkit-badge">Coming Soon</div>
+      </div>
+      
+      <div class="ns-ai-toolkit-card">
+        <div class="ns-ai-toolkit-icon">✅</div>
+        <h3 class="ns-ai-toolkit-title">AI Governance Checklist</h3>
+        <div class="ns-ai-toolkit-badge">Coming Soon</div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Section 7: Related Explorations -->
+  <section class="ns-ai-section">
+    <div class="ns-ai-section-header">
+      <h2 class="ns-ai-section-title">Related Explorations</h2>
+      <p class="ns-ai-section-subtitle">
+        Continue your journey through the Innovation Laboratory.
+      </p>
+    </div>
+    
+    <div class="ns-ai-cards-grid">
+      <a href="/innovation-velocity" class="ns-ai-polaris-card">
+        <div class="ns-ai-polaris-card__image-container">
+          <img class="ns-ai-polaris-card__image" 
+               src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800&h=600&fit=crop&q=80" 
+               alt="Innovation Velocity"
+               loading="lazy">
+          <div class="ns-ai-polaris-card__overlay"></div>
+        </div>
+        <div class="ns-ai-polaris-card__content">
+          <span class="ns-ai-polaris-card__category">FRAMEWORK</span>
+          <h3 class="ns-ai-polaris-card__title">Innovation Velocity</h3>
+          <p class="ns-ai-polaris-card__description">
+            Accelerating the journey from ideas to measurable impact.
+          </p>
+          <span class="ns-ai-polaris-card__cta">
+            Explore
+            <span>→</span>
+          </span>
+        </div>
+      </a>
+      
+      <a href="/adoption-engineering" class="ns-ai-polaris-card">
+        <div class="ns-ai-polaris-card__image-container">
+          <img class="ns-ai-polaris-card__image" 
+               src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&h=600&fit=crop&q=80" 
+               alt="Adoption Engineering"
+               loading="lazy">
+          <div class="ns-ai-polaris-card__overlay"></div>
+        </div>
+        <div class="ns-ai-polaris-card__content">
+          <span class="ns-ai-polaris-card__category">CHANGE</span>
+          <h3 class="ns-ai-polaris-card__title">Adoption Engineering</h3>
+          <p class="ns-ai-polaris-card__description">
+            Designing change that people actually embrace.
+          </p>
+          <span class="ns-ai-polaris-card__cta">
+            Explore
+            <span>→</span>
+          </span>
+        </div>
+      </a>
+      
+      <a href="/change-leadership" class="ns-ai-polaris-card">
+        <div class="ns-ai-polaris-card__image-container">
+          <img class="ns-ai-polaris-card__image" 
+               src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=800&h=600&fit=crop&q=80" 
+               alt="Change Leadership"
+               loading="lazy">
+          <div class="ns-ai-polaris-card__overlay"></div>
+        </div>
+        <div class="ns-ai-polaris-card__content">
+          <span class="ns-ai-polaris-card__category">LEADERSHIP</span>
+          <h3 class="ns-ai-polaris-card__title">Change Leadership</h3>
+          <p class="ns-ai-polaris-card__description">
+            Leading people confidently through transformation.
+          </p>
+          <span class="ns-ai-polaris-card__cta">
+            Explore
+            <span>→</span>
+          </span>
+        </div>
+      </a>
+      
+      <a href="/small-business-intelligence" class="ns-ai-polaris-card">
+        <div class="ns-ai-polaris-card__image-container">
+          <img class="ns-ai-polaris-card__image" 
+               src="https://images.unsplash.com/photo-1556761175-b413da4baf72?w=800&h=600&fit=crop&q=80" 
+               alt="Small Business Intelligence"
+               loading="lazy">
+          <div class="ns-ai-polaris-card__overlay"></div>
+        </div>
+        <div class="ns-ai-polaris-card__content">
+          <span class="ns-ai-polaris-card__category">BUSINESS</span>
+          <h3 class="ns-ai-polaris-card__title">Small Business Intelligence</h3>
+          <p class="ns-ai-polaris-card__description">
+            Helping entrepreneurs make smarter decisions.
+          </p>
+          <span class="ns-ai-polaris-card__cta">
+            Explore
+            <span>→</span>
+          </span>
+        </div>
+      </a>
+    </div>
+  </section>
+  
+  <!-- Ask the Innovation Laboratory -->
+  <section class="ns-ai-section--compact">
+    <div class="ns-ai-preview">
+      <div class="ns-ai-preview-icon">⭐</div>
+      <h2 class="ns-ai-preview-title">Ask the Innovation Laboratory</h2>
+      <p class="ns-ai-preview-subtitle">Coming Soon</p>
+      <p class="ns-ai-preview-description">
+        Soon you'll be able to discuss AI strategy, implementation, and competitiveness with an AI companion trained on the North Star Innovation Laboratory knowledge base.
+      </p>
+    </div>
+  </section>
+  
+</div>

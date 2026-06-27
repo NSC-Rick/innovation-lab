@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Get started with the North Star Design System - Installation, setup, and first steps.">
+  <title>Getting Started - North Star Design System</title>
+  
+  <!-- Design System CSS -->
+  <link rel="stylesheet" href="../css/colors.css">
+  <link rel="stylesheet" href="../css/typography.css">
+  <link rel="stylesheet" href="../css/spacing.css">
+  <link rel="stylesheet" href="../css/shadows.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  
+  <!-- Site CSS -->
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/navigation.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  
+  <button class="mobile-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+    <span class="hamburger-icon"><span></span><span></span><span></span></span>
+  </button>
+  
+  <!-- Navigation (same as index.html) -->
+  <nav class="site-nav" role="navigation" aria-label="Main navigation">
+    <div class="site-nav__header">
+      <a href="index.html" class="site-logo">
+        <span class="site-logo__icon">★</span>
+        <span class="site-logo__text">North Star</span>
+      </a>
+      <span class="site-version">v2.0.0</span>
+    </div>
+    
+    <div class="site-nav__search">
+      <input type="search" class="search-input" placeholder="Search..." aria-label="Search documentation" id="site-search">
+      <span class="search-shortcut" aria-hidden="true">⌘K</span>
+    </div>
+    
+    <ul class="site-nav__menu">
+      <li><a href="index.html" class="site-nav__link"><span class="nav-icon">🏠</span>Home</a></li>
+      <li><a href="getting-started.html" class="site-nav__link is-active" aria-current="page"><span class="nav-icon">🚀</span>Getting Started</a></li>
+      <li><a href="principles.html" class="site-nav__link"><span class="nav-icon">💎</span>Design Principles</a></li>
+      <li class="site-nav__section">
+        <button class="site-nav__section-toggle" aria-expanded="false"><span class="nav-icon">🎨</span>Design Tokens<span class="toggle-icon" aria-hidden="true">▶</span></button>
+        <ul class="site-nav__submenu">
+          <li><a href="tokens/colors.html" class="site-nav__link">Colors</a></li>
+          <li><a href="tokens/typography.html" class="site-nav__link">Typography</a></li>
+          <li><a href="tokens/spacing.html" class="site-nav__link">Spacing</a></li>
+          <li><a href="tokens/shadows.html" class="site-nav__link">Shadows</a></li>
+          <li><a href="tokens/motion.html" class="site-nav__link">Motion</a></li>
+        </ul>
+      </li>
+      <li class="site-nav__section">
+        <button class="site-nav__section-toggle" aria-expanded="false"><span class="nav-icon">🧩</span>Components<span class="toggle-icon" aria-hidden="true">▶</span></button>
+        <ul class="site-nav__submenu">
+          <li><a href="components/index.html" class="site-nav__link">All Components</a></li>
+          <li><a href="components/cards.html" class="site-nav__link">Cards</a></li>
+        </ul>
+      </li>
+      <li><a href="playground.html" class="site-nav__link"><span class="nav-icon">🎮</span>Playground</a></li>
+    </ul>
+  </nav>
+  
+  <main id="main-content" class="site-main">
+    <div class="content-container">
+      
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="index.html">Home</a>
+        <span class="breadcrumb-separator">/</span>
+        <span aria-current="page">Getting Started</span>
+      </nav>
+      
+      <header class="page-header">
+        <h1>Getting Started</h1>
+        <p class="page-intro">
+          Everything you need to start building with the North Star Design System.
+        </p>
+      </header>
+      
+      <!-- Quick Start -->
+      <section class="doc-section">
+        <h2>Quick Start</h2>
+        <p>The fastest way to start using NSDS is to include the CSS files in your HTML:</p>
+        
+        <div class="code-block">
+          <pre><code>&lt;!-- Design System CSS --&gt;
+&lt;link rel="stylesheet" href="css/colors.css"&gt;
+&lt;link rel="stylesheet" href="css/typography.css"&gt;
+&lt;link rel="stylesheet" href="css/spacing.css"&gt;
+&lt;link rel="stylesheet" href="css/shadows.css"&gt;
+&lt;link rel="stylesheet" href="css/animations.css"&gt;
+
+&lt;!-- Component CSS --&gt;
+&lt;link rel="stylesheet" href="components/cards/polaris-card.css"&gt;</code></pre>
+          <button class="code-copy-button" aria-label="Copy code">Copy</button>
+        </div>
+      </section>
+      
+      <!-- Installation -->
+      <section class="doc-section">
+        <h2>Installation</h2>
+        
+        <h3>Option 1: Download</h3>
+        <p>Download the latest release from GitHub:</p>
+        <div class="code-block">
+          <pre><code>git clone https://github.com/northstar/design-system.git</code></pre>
+          <button class="code-copy-button" aria-label="Copy code">Copy</button>
+        </div>
+        
+        <h3>Option 2: CDN (Coming Soon)</h3>
+        <p>Link directly to the hosted CSS files:</p>
+        <div class="code-block">
+          <pre><code>&lt;link rel="stylesheet" href="https://cdn.northstar.design/v2.0.0/nsds.min.css"&gt;</code></pre>
+          <button class="code-copy-button" aria-label="Copy code">Copy</button>
+        </div>
+        
+        <h3>Option 3: npm (Coming Soon)</h3>
+        <div class="code-block">
+          <pre><code>npm install @northstar/design-system</code></pre>
+          <button class="code-copy-button" aria-label="Copy code">Copy</button>
+        </div>
+      </section>
+      
+      <!-- File Structure -->
+      <section class="doc-section">
+        <h2>File Structure</h2>
+        <p>Understanding the NSDS file organization:</p>
+        
+        <div class="code-block">
+          <pre><code>NorthStar-Design-System/
+├── css/
+│   ├── colors.css          # Color tokens
+│   ├── typography.css      # Typography tokens
+│   ├── spacing.css         # Spacing tokens
+│   ├── shadows.css         # Shadow tokens
+│   └── animations.css      # Motion tokens
+├── components/
+│   └── cards/
+│       ├── polaris-card.html
+│       ├── polaris-card.css
+│       └── polaris-card.js
+├── docs/                   # Documentation
+├── templates/              # Component templates
+└── site/                   # This documentation site</code></pre>
+        </div>
+      </section>
+      
+      <!-- Design Tokens -->
+      <section class="doc-section">
+        <h2>Using Design Tokens</h2>
+        <p>NSDS uses CSS Custom Properties (variables) for all design values. This ensures consistency and makes theming possible.</p>
+        
+        <h3>Color Tokens</h3>
+        <div class="code-block">
+          <pre><code>.my-component {
+  background-color: var(--ns-color-dark-700);
+  color: var(--ns-color-text-primary);
+  border: 1px solid var(--ns-color-border-default);
+}</code></pre>
+          <button class="code-copy-button" aria-label="Copy code">Copy</button>
+        </div>
+        
+        <h3>Spacing Tokens</h3>
+        <div class="code-block">
+          <pre><code>.my-component {
+  padding: var(--ns-space-md);
+  margin-bottom: var(--ns-space-lg);
+  gap: var(--ns-space-sm);
+}</code></pre>
+          <button class="code-copy-button" aria-label="Copy code">Copy</button>
+        </div>
+        
+        <h3>Typography Tokens</h3>
+        <div class="code-block">
+          <pre><code>.my-heading {
+  font-family: var(--ns-font-primary);
+  font-size: var(--ns-font-size-2xl);
+  font-weight: var(--ns-font-weight-semibold);
+  line-height: var(--ns-line-height-tight);
+}</code></pre>
+          <button class="code-copy-button" aria-label="Copy code">Copy</button>
+        </div>
+        
+        <p class="note">
+          <strong>Important:</strong> Always use design tokens instead of hardcoded values. This ensures consistency and makes future updates easier.
+        </p>
+      </section>
+      
+      <!-- Component Usage -->
+      <section class="doc-section">
+        <h2>Using Components</h2>
+        <p>Components follow the BEM naming convention and include HTML, CSS, and JavaScript.</p>
+        
+        <h3>Example: Polaris Card</h3>
+        <div class="code-block">
+          <pre><code>&lt;a href="#" class="ns-polaris-card"&gt;
+  &lt;div class="ns-polaris-card__image-container"&gt;
+    &lt;img class="ns-polaris-card__image" src="image.jpg" alt="Description"&gt;
+    &lt;div class="ns-polaris-card__overlay"&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="ns-polaris-card__content"&gt;
+    &lt;span class="ns-polaris-card__category"&gt;Category&lt;/span&gt;
+    &lt;h3 class="ns-polaris-card__title"&gt;Card Title&lt;/h3&gt;
+    &lt;p class="ns-polaris-card__description"&gt;Description text&lt;/p&gt;
+    &lt;span class="ns-polaris-card__cta"&gt;Explore →&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/a&gt;</code></pre>
+          <button class="code-copy-button" aria-label="Copy code">Copy</button>
+        </div>
+      </section>
+      
+      <!-- Accessibility -->
+      <section class="doc-section">
+        <h2>Accessibility</h2>
+        <p>NSDS is built with accessibility as a core principle. All components meet WCAG AA standards.</p>
+        
+        <h3>Key Features</h3>
+        <ul>
+          <li><strong>Semantic HTML:</strong> Proper use of HTML5 elements</li>
+          <li><strong>ARIA Support:</strong> Appropriate ARIA labels and roles</li>
+          <li><strong>Keyboard Navigation:</strong> All interactive elements accessible via keyboard</li>
+          <li><strong>Focus Indicators:</strong> Clear, visible focus states (3px gold outline)</li>
+          <li><strong>Color Contrast:</strong> WCAG AA compliant (4.5:1 minimum)</li>
+          <li><strong>Reduced Motion:</strong> Respects <code>prefers-reduced-motion</code></li>
+        </ul>
+        
+        <h3>Testing Accessibility</h3>
+        <p>We recommend testing with:</p>
+        <ul>
+          <li>Keyboard navigation (Tab, Enter, Space, Escape, Arrows)</li>
+          <li>Screen readers (NVDA, JAWS, VoiceOver)</li>
+          <li>Browser DevTools accessibility audits</li>
+          <li>axe DevTools extension</li>
+        </ul>
+      </section>
+      
+      <!-- Browser Support -->
+      <section class="doc-section">
+        <h2>Browser Support</h2>
+        <p>NSDS supports modern browsers:</p>
+        
+        <table>
+          <thead>
+            <tr>
+              <th>Browser</th>
+              <th>Supported Versions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Chrome</td>
+              <td>Latest 2 versions</td>
+            </tr>
+            <tr>
+              <td>Firefox</td>
+              <td>Latest 2 versions</td>
+            </tr>
+            <tr>
+              <td>Safari</td>
+              <td>Latest 2 versions</td>
+            </tr>
+            <tr>
+              <td>Edge</td>
+              <td>Latest 2 versions</td>
+            </tr>
+            <tr>
+              <td>Mobile Safari (iOS)</td>
+              <td>iOS 14+</td>
+            </tr>
+            <tr>
+              <td>Chrome Mobile</td>
+              <td>Latest version</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+      
+      <!-- Squarespace -->
+      <section class="doc-section">
+        <h2>Squarespace Integration</h2>
+        <p>NSDS is designed to work seamlessly in Squarespace Code Blocks.</p>
+        
+        <h3>Setup</h3>
+        <ol>
+          <li>Upload CSS files to Squarespace (Settings → Advanced → Code Injection)</li>
+          <li>Add CSS links in the Header section</li>
+          <li>Use Code Blocks for component HTML</li>
+          <li>Upload JavaScript files if needed</li>
+        </ol>
+        
+        <div class="code-block">
+          <pre><code>&lt;!-- In Squarespace Header Code Injection --&gt;
+&lt;link rel="stylesheet" href="/s/colors.css"&gt;
+&lt;link rel="stylesheet" href="/s/typography.css"&gt;
+&lt;link rel="stylesheet" href="/s/spacing.css"&gt;
+&lt;link rel="stylesheet" href="/s/shadows.css"&gt;
+&lt;link rel="stylesheet" href="/s/animations.css"&gt;</code></pre>
+          <button class="code-copy-button" aria-label="Copy code">Copy</button>
+        </div>
+      </section>
+      
+      <!-- Next Steps -->
+      <section class="doc-section">
+        <h2>Next Steps</h2>
+        <div class="next-steps-grid">
+          <a href="principles.html" class="card">
+            <h3>Design Principles</h3>
+            <p>Learn about the seven principles that guide NSDS</p>
+          </a>
+          <a href="tokens/colors.html" class="card">
+            <h3>Design Tokens</h3>
+            <p>Explore the color, typography, and spacing systems</p>
+          </a>
+          <a href="components/index.html" class="card">
+            <h3>Components</h3>
+            <p>Browse production-ready UI components</p>
+          </a>
+          <a href="playground.html" class="card">
+            <h3>Playground</h3>
+            <p>Experiment with components interactively</p>
+          </a>
+        </div>
+      </section>
+      
+    </div>
+  </main>
+  
+  <script src="js/navigation.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/animations.js"></script>
+  
+  <style>
+    .page-header {
+      margin-bottom: var(--ns-space-3xl);
+    }
+    
+    .page-header h1 {
+      font-size: var(--ns-font-size-4xl);
+      margin-bottom: var(--ns-space-md);
+    }
+    
+    .page-intro {
+      font-size: var(--ns-font-size-lg);
+      color: var(--ns-color-text-tertiary);
+      max-width: 700px;
+    }
+    
+    .doc-section {
+      margin-bottom: var(--ns-space-3xl);
+    }
+    
+    .doc-section h2 {
+      font-size: var(--ns-font-size-2xl);
+      margin-bottom: var(--ns-space-lg);
+      padding-bottom: var(--ns-space-sm);
+      border-bottom: 1px solid var(--ns-color-border-subtle);
+    }
+    
+    .doc-section h3 {
+      font-size: var(--ns-font-size-xl);
+      margin-top: var(--ns-space-xl);
+      margin-bottom: var(--ns-space-md);
+    }
+    
+    .note {
+      padding: var(--ns-space-md);
+      background-color: rgba(212, 175, 55, 0.1);
+      border-left: 3px solid var(--ns-color-gold-500);
+      border-radius: 6px;
+      margin: var(--ns-space-lg) 0;
+    }
+    
+    .next-steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: var(--ns-space-lg);
+      margin-top: var(--ns-space-xl);
+    }
+  </style>
+  
+</body>
+</html>

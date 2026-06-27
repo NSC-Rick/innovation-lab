@@ -1,0 +1,947 @@
+<!-- 
+  NORTH STAR INNOVATION LAB - INNOVATION LABORATORY
+  Squarespace Code Block - Ready to Copy & Paste
+  
+  INSTRUCTIONS:
+  1. Copy this entire file
+  2. In Squarespace, add a Code Block
+  3. Paste this code
+  4. Save and publish
+  
+  Sprint 2.5 - The bridge between Home and Areas of Exploration.
+  This page explains the philosophy and prepares visitors for exploration.
+-->
+
+<style>
+  /* Reset */
+  .ns-lab * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  /* Container */
+  .ns-lab {
+    width: 100%;
+    background-color: rgba(10, 10, 10, 0.15);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    overflow: hidden;
+  }
+  
+  /* Hero Section */
+  .ns-lab-hero {
+    position: relative;
+    width: 100%;
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  
+  .ns-lab-hero__background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+  }
+  
+  .ns-lab-hero__background img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  
+  .ns-lab-hero__overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      180deg,
+      rgba(10, 10, 10, 0.75) 0%,
+      rgba(10, 10, 10, 0.9) 100%
+    );
+    z-index: 1;
+  }
+  
+  .ns-lab-hero__content {
+    position: relative;
+    z-index: 2;
+    max-width: 1000px;
+    padding: 100px 40px;
+    text-align: center;
+  }
+  
+  .ns-lab-hero__title {
+    font-size: clamp(52px, 9vw, 90px);
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    margin-bottom: 32px;
+  }
+  
+  .ns-lab-hero__tagline {
+    font-size: clamp(24px, 4vw, 36px);
+    font-weight: 500;
+    color: #D4AF37;
+    line-height: 1.3;
+    margin-bottom: 40px;
+  }
+  
+  .ns-lab-hero__intro {
+    font-size: clamp(17px, 2.5vw, 22px);
+    color: #b0b0b0;
+    line-height: 1.7;
+    max-width: 800px;
+    margin: 0 auto 48px;
+  }
+  
+  .ns-lab-hero__ctas {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  
+  .ns-lab-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 32px;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+  
+  .ns-lab-btn--primary {
+    background: #D4AF37;
+    color: #0a0a0a;
+  }
+  
+  .ns-lab-btn--primary:hover {
+    background: #e5c158;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(212, 175, 55, 0.3);
+  }
+  
+  .ns-lab-btn--secondary {
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+  }
+  
+  .ns-lab-btn--secondary:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(212, 175, 55, 0.4);
+    transform: translateY(-2px);
+  }
+  
+  /* Section Base */
+  .ns-lab-section {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 120px 40px;
+  }
+  
+  .ns-lab-section--compact {
+    padding: 80px 40px;
+  }
+  
+  .ns-lab-section-header {
+    text-align: center;
+    margin-bottom: 80px;
+  }
+  
+  .ns-lab-section-title {
+    font-size: clamp(40px, 6vw, 56px);
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    margin-bottom: 24px;
+  }
+  
+  .ns-lab-section-subtitle {
+    font-size: clamp(18px, 2.5vw, 24px);
+    color: #a0a0a0;
+    line-height: 1.7;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  
+  /* Philosophy Section */
+  .ns-lab-philosophy {
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  
+  .ns-lab-philosophy__text {
+    font-size: clamp(18px, 2.5vw, 24px);
+    color: #d0d0d0;
+    line-height: 1.8;
+    margin-bottom: 24px;
+  }
+  
+  /* Journey Steps */
+  .ns-lab-journey {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  
+  .ns-lab-journey-step {
+    text-align: center;
+    width: 100%;
+  }
+  
+  .ns-lab-journey-circle {
+    width: 100px;
+    height: 100px;
+    margin: 0 auto 24px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgba(212, 175, 55, 0.2) 0%, rgba(212, 175, 55, 0.05) 100%);
+    border: 2px solid rgba(212, 175, 55, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    color: #D4AF37;
+    transition: all 0.4s ease;
+  }
+  
+  .ns-lab-journey-step:hover .ns-lab-journey-circle {
+    transform: scale(1.1);
+    border-color: rgba(212, 175, 55, 0.6);
+    box-shadow: 0 0 32px rgba(212, 175, 55, 0.3);
+  }
+  
+  .ns-lab-journey-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 12px;
+  }
+  
+  .ns-lab-journey-description {
+    font-size: 18px;
+    color: #a0a0a0;
+    line-height: 1.6;
+  }
+  
+  .ns-lab-journey-arrow {
+    font-size: 32px;
+    color: rgba(212, 175, 55, 0.4);
+  }
+  
+  /* Feature Cards */
+  .ns-lab-features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  
+  .ns-lab-feature-card {
+    background: rgba(26, 26, 26, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 40px 28px;
+    text-align: center;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .ns-lab-feature-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(212, 175, 55, 0.3);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+  }
+  
+  .ns-lab-feature-icon {
+    font-size: 40px;
+    margin-bottom: 20px;
+  }
+  
+  .ns-lab-feature-title {
+    font-size: 22px;
+    font-weight: 600;
+    color: #ffffff;
+    margin-bottom: 12px;
+  }
+  
+  .ns-lab-feature-description {
+    font-size: 15px;
+    color: #a0a0a0;
+    line-height: 1.6;
+  }
+  
+  /* Polaris Cards */
+  .ns-lab-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    max-width: 1200px;
+    margin: 0 auto 48px;
+  }
+  
+  .ns-lab-polaris-card {
+    position: relative;
+    display: block;
+    background-color: #1a1a1a;
+    border-radius: 16px;
+    overflow: hidden;
+    text-decoration: none;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  
+  .ns-lab-polaris-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(212, 175, 55, 0.3);
+    border-color: rgba(212, 175, 55, 0.4);
+  }
+  
+  .ns-lab-polaris-card__image-container {
+    position: relative;
+    width: 100%;
+    padding-top: 66.67%;
+    overflow: hidden;
+    background-color: #242424;
+  }
+  
+  .ns-lab-polaris-card__image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .ns-lab-polaris-card:hover .ns-lab-polaris-card__image {
+    transform: scale(1.08);
+  }
+  
+  .ns-lab-polaris-card__overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.8) 100%);
+  }
+  
+  .ns-lab-polaris-card__content {
+    padding: 28px 24px;
+  }
+  
+  .ns-lab-polaris-card__category {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    color: #D4AF37;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 12px;
+  }
+  
+  .ns-lab-polaris-card__title {
+    font-size: 20px;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.3;
+    margin-bottom: 12px;
+  }
+  
+  .ns-lab-polaris-card__description {
+    font-size: 14px;
+    color: #b0b0b0;
+    line-height: 1.6;
+    margin-bottom: 16px;
+  }
+  
+  .ns-lab-polaris-card__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #D4AF37;
+    transition: gap 0.3s ease;
+  }
+  
+  .ns-lab-polaris-card:hover .ns-lab-polaris-card__cta {
+    gap: 12px;
+  }
+  
+  /* View All Link */
+  .ns-lab-view-all {
+    text-align: center;
+  }
+  
+  .ns-lab-view-all-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 18px;
+    font-weight: 600;
+    color: #D4AF37;
+    text-decoration: none;
+    transition: gap 0.3s ease;
+  }
+  
+  .ns-lab-view-all-link:hover {
+    gap: 14px;
+  }
+  
+  /* Approach Principles */
+  .ns-lab-approach {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 48px;
+    max-width: 700px;
+    margin: 0 auto;
+    position: relative;
+  }
+  
+  .ns-lab-approach::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(180deg, rgba(212, 175, 55, 0.3) 0%, rgba(212, 175, 55, 0.1) 100%);
+    transform: translateX(-50%);
+  }
+  
+  .ns-lab-principle {
+    background: rgba(26, 26, 26, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 32px 40px;
+    text-align: center;
+    width: 100%;
+    max-width: 500px;
+    transition: all 0.4s ease;
+    position: relative;
+    z-index: 1;
+  }
+  
+  .ns-lab-principle:hover {
+    transform: translateY(-4px);
+    border-color: rgba(212, 175, 55, 0.4);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+  }
+  
+  .ns-lab-principle-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: #D4AF37;
+    margin-bottom: 12px;
+  }
+  
+  .ns-lab-principle-description {
+    font-size: 18px;
+    color: #b0b0b0;
+    line-height: 1.6;
+  }
+  
+  .ns-lab-approach-arrow {
+    font-size: 32px;
+    color: rgba(212, 175, 55, 0.4);
+    position: relative;
+    z-index: 2;
+  }
+  
+  /* Featured Experiment */
+  .ns-lab-featured-experiment {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  
+  .ns-lab-experiment-card {
+    background: rgba(26, 26, 26, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    padding: 60px 48px;
+    text-align: center;
+    transition: all 0.4s ease;
+  }
+  
+  .ns-lab-experiment-card:hover {
+    border-color: rgba(212, 175, 55, 0.3);
+    transform: translateY(-4px);
+  }
+  
+  .ns-lab-experiment-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #D4AF37;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 16px;
+  }
+  
+  .ns-lab-experiment-title {
+    font-size: 32px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 16px;
+  }
+  
+  .ns-lab-experiment-status {
+    font-size: 20px;
+    color: #808080;
+  }
+  
+  /* AI Preview */
+  .ns-lab-ai-preview {
+    padding: 100px 40px;
+    background: linear-gradient(180deg, rgba(10, 10, 10, 0.15) 0%, rgba(15, 15, 15, 0.15) 100%);
+  }
+  
+  .ns-lab-ai-content {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  
+  .ns-lab-ai-icon {
+    font-size: 56px;
+    margin-bottom: 28px;
+  }
+  
+  .ns-lab-ai-title {
+    font-size: clamp(36px, 6vw, 48px);
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 16px;
+  }
+  
+  .ns-lab-ai-subtitle {
+    font-size: 24px;
+    color: #D4AF37;
+    margin-bottom: 24px;
+  }
+  
+  .ns-lab-ai-description {
+    font-size: 18px;
+    color: #a0a0a0;
+    line-height: 1.7;
+  }
+  
+  /* Footer Navigation */
+  .ns-lab-footer-nav {
+    padding: 80px 40px;
+    background: rgba(15, 15, 15, 0.15);
+  }
+  
+  .ns-lab-footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  
+  .ns-lab-footer-title {
+    font-size: 32px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 40px;
+  }
+  
+  .ns-lab-footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+  
+  .ns-lab-footer-link {
+    font-size: 18px;
+    font-weight: 600;
+    color: #D4AF37;
+    text-decoration: none;
+    transition: all 0.3s ease;
+  }
+  
+  .ns-lab-footer-link:hover {
+    color: #e5c158;
+    transform: translateY(-2px);
+  }
+  
+  /* Responsive */
+  @media (max-width: 1200px) {
+    .ns-lab-section {
+      padding: 100px 32px;
+    }
+    
+    .ns-lab-features,
+    .ns-lab-cards-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  
+  @media (max-width: 900px) {
+    .ns-lab-hero__content {
+      padding: 80px 24px;
+    }
+    
+    .ns-lab-section {
+      padding: 80px 24px;
+    }
+    
+    .ns-lab-section--compact {
+      padding: 60px 24px;
+    }
+    
+    .ns-lab-features,
+    .ns-lab-cards-grid {
+      grid-template-columns: 1fr;
+    }
+    
+    .ns-lab-hero__ctas {
+      flex-direction: column;
+      align-items: center;
+    }
+    
+    .ns-lab-btn {
+      width: 100%;
+      max-width: 300px;
+      justify-content: center;
+    }
+  }
+  
+  @media (max-width: 600px) {
+    .ns-lab-ai-preview {
+      padding: 60px 20px;
+    }
+    
+    .ns-lab-footer-nav {
+      padding: 60px 20px;
+    }
+    
+    .ns-lab-footer-links {
+      flex-direction: column;
+      gap: 20px;
+    }
+  }
+  
+  /* Reduced Motion */
+  @media (prefers-reduced-motion: reduce) {
+    .ns-lab-polaris-card,
+    .ns-lab-polaris-card__image,
+    .ns-lab-feature-card,
+    .ns-lab-principle,
+    .ns-lab-journey-circle,
+    .ns-lab-btn {
+      transition: none;
+    }
+    
+    .ns-lab-polaris-card:hover,
+    .ns-lab-feature-card:hover,
+    .ns-lab-principle:hover,
+    .ns-lab-btn:hover {
+      transform: none;
+    }
+  }
+</style>
+
+<div class="ns-lab">
+  
+  <!-- Hero Section -->
+  <section class="ns-lab-hero">
+    <div class="ns-lab-hero__background">
+      <img src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=1920&h=1080&fit=crop&q=80" 
+           alt="Innovation Laboratory - Observatory of Ideas">
+    </div>
+    <div class="ns-lab-hero__overlay"></div>
+    <div class="ns-lab-hero__content">
+      <h1 class="ns-lab-hero__title">Innovation Laboratory</h1>
+      <div class="ns-lab-hero__tagline">
+        Ideas worth testing.<br>Lessons worth sharing.
+      </div>
+      <p class="ns-lab-hero__intro">
+        The Innovation Laboratory is where emerging ideas become practical frameworks. We explore innovation, leadership, artificial intelligence, communities, and organizational transformation through research, experimentation, and real-world application.
+      </p>
+      <div class="ns-lab-hero__ctas">
+        <a href="/areas-of-exploration" class="ns-lab-btn ns-lab-btn--primary">
+          Begin Exploring
+          <span>→</span>
+        </a>
+        <a href="/experiments" class="ns-lab-btn ns-lab-btn--secondary">
+          Latest Experiments
+        </a>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Section 1: Why the Innovation Laboratory Exists -->
+  <section class="ns-lab-section">
+    <div class="ns-lab-section-header">
+      <h2 class="ns-lab-section-title">Why the Innovation Laboratory Exists</h2>
+    </div>
+    
+    <div class="ns-lab-philosophy">
+      <p class="ns-lab-philosophy__text">
+        Innovation is not about collecting ideas.
+      </p>
+      <p class="ns-lab-philosophy__text">
+        It is about discovering which ideas deserve to become reality.
+      </p>
+      <p class="ns-lab-philosophy__text">
+        The Innovation Laboratory exists to explore emerging concepts, test assumptions, document lessons learned, and share practical knowledge that helps organizations, communities, and leaders move forward with confidence.
+      </p>
+    </div>
+  </section>
+  
+  <!-- Section 2: How to Explore the Lab -->
+  <section class="ns-lab-section ns-lab-section--compact">
+    <div class="ns-lab-section-header">
+      <h2 class="ns-lab-section-title">How to Explore the Lab</h2>
+    </div>
+    
+    <div class="ns-lab-journey">
+      <div class="ns-lab-journey-step">
+        <div class="ns-lab-journey-circle">🔍</div>
+        <h3 class="ns-lab-journey-title">Explore</h3>
+        <p class="ns-lab-journey-description">Discover ideas worth investigating.</p>
+      </div>
+      
+      <div class="ns-lab-journey-arrow">↓</div>
+      
+      <div class="ns-lab-journey-step">
+        <div class="ns-lab-journey-circle">📚</div>
+        <h3 class="ns-lab-journey-title">Learn</h3>
+        <p class="ns-lab-journey-description">Understand frameworks, research, and practical applications.</p>
+      </div>
+      
+      <div class="ns-lab-journey-arrow">↓</div>
+      
+      <div class="ns-lab-journey-step">
+        <div class="ns-lab-journey-circle">⚡</div>
+        <h3 class="ns-lab-journey-title">Apply</h3>
+        <p class="ns-lab-journey-description">Turn insight into measurable action.</p>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Section 3: What You'll Discover -->
+  <section class="ns-lab-section">
+    <div class="ns-lab-section-header">
+      <h2 class="ns-lab-section-title">What You'll Discover</h2>
+    </div>
+    
+    <div class="ns-lab-features">
+      <div class="ns-lab-feature-card">
+        <div class="ns-lab-feature-icon">🎯</div>
+        <h3 class="ns-lab-feature-title">Frameworks</h3>
+        <p class="ns-lab-feature-description">
+          Practical models that accelerate decision-making and execution.
+        </p>
+      </div>
+      
+      <div class="ns-lab-feature-card">
+        <div class="ns-lab-feature-icon">🧪</div>
+        <h3 class="ns-lab-feature-title">Experiments</h3>
+        <p class="ns-lab-feature-description">
+          Real-world tests exploring emerging ideas and technologies.
+        </p>
+      </div>
+      
+      <div class="ns-lab-feature-card">
+        <div class="ns-lab-feature-icon">📊</div>
+        <h3 class="ns-lab-feature-title">Research</h3>
+        <p class="ns-lab-feature-description">
+          Evidence-based insights from innovation, leadership, and AI.
+        </p>
+      </div>
+      
+      <div class="ns-lab-feature-card">
+        <div class="ns-lab-feature-icon">🛠️</div>
+        <h3 class="ns-lab-feature-title">Practical Tools</h3>
+        <p class="ns-lab-feature-description">
+          Resources you can use immediately in your organization.
+        </p>
+      </div>
+      
+      <div class="ns-lab-feature-card">
+        <div class="ns-lab-feature-icon">📖</div>
+        <h3 class="ns-lab-feature-title">Case Studies</h3>
+        <p class="ns-lab-feature-description">
+          Stories of transformation from real organizations and communities.
+        </p>
+      </div>
+      
+      <div class="ns-lab-feature-card">
+        <div class="ns-lab-feature-icon">💡</div>
+        <h3 class="ns-lab-feature-title">Thought Leadership</h3>
+        <p class="ns-lab-feature-description">
+          Perspectives on the future of innovation and organizational change.
+        </p>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Section 4: Current Areas of Exploration -->
+  <section class="ns-lab-section">
+    <div class="ns-lab-section-header">
+      <h2 class="ns-lab-section-title">Current Areas of Exploration</h2>
+    </div>
+    
+    <div class="ns-lab-cards-grid">
+      <a href="/innovation-velocity" class="ns-lab-polaris-card">
+        <div class="ns-lab-polaris-card__image-container">
+          <img class="ns-lab-polaris-card__image" 
+               src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800&h=600&fit=crop&q=80" 
+               alt="Innovation velocity">
+          <div class="ns-lab-polaris-card__overlay"></div>
+        </div>
+        <div class="ns-lab-polaris-card__content">
+          <span class="ns-lab-polaris-card__category">FRAMEWORK</span>
+          <h3 class="ns-lab-polaris-card__title">Innovation Velocity</h3>
+          <p class="ns-lab-polaris-card__description">
+            Accelerating the journey from ideas to measurable impact.
+          </p>
+          <span class="ns-lab-polaris-card__cta">
+            Explore
+            <span>→</span>
+          </span>
+        </div>
+      </a>
+      
+      <a href="/community-intelligence" class="ns-lab-polaris-card">
+        <div class="ns-lab-polaris-card__image-container">
+          <img class="ns-lab-polaris-card__image" 
+               src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=800&h=600&fit=crop&q=80" 
+               alt="Community intelligence">
+          <div class="ns-lab-polaris-card__overlay"></div>
+        </div>
+        <div class="ns-lab-polaris-card__content">
+          <span class="ns-lab-polaris-card__category">COMMUNITY</span>
+          <h3 class="ns-lab-polaris-card__title">Community Intelligence</h3>
+          <p class="ns-lab-polaris-card__description">
+            Connecting people, knowledge, and organizations to strengthen communities.
+          </p>
+          <span class="ns-lab-polaris-card__cta">
+            Explore
+            <span>→</span>
+          </span>
+        </div>
+      </a>
+      
+      <a href="/business-competitiveness-ai" class="ns-lab-polaris-card">
+        <div class="ns-lab-polaris-card__image-container">
+          <img class="ns-lab-polaris-card__image" 
+               src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&h=600&fit=crop&q=80" 
+               alt="Business competitiveness with AI">
+          <div class="ns-lab-polaris-card__overlay"></div>
+        </div>
+        <div class="ns-lab-polaris-card__content">
+          <span class="ns-lab-polaris-card__category">AI</span>
+          <h3 class="ns-lab-polaris-card__title">Business Competitiveness with AI</h3>
+          <p class="ns-lab-polaris-card__description">
+            Using artificial intelligence to strengthen organizations and competitive advantage.
+          </p>
+          <span class="ns-lab-polaris-card__cta">
+            Explore
+            <span>→</span>
+          </span>
+        </div>
+      </a>
+    </div>
+    
+    <div class="ns-lab-view-all">
+      <a href="/areas-of-exploration" class="ns-lab-view-all-link">
+        View All Areas of Exploration
+        <span>→</span>
+      </a>
+    </div>
+  </section>
+  
+  <!-- Section 5: Our Approach -->
+  <section class="ns-lab-section">
+    <div class="ns-lab-section-header">
+      <h2 class="ns-lab-section-title">Our Approach</h2>
+    </div>
+    
+    <div class="ns-lab-approach">
+      <div class="ns-lab-principle">
+        <h3 class="ns-lab-principle-title">Explore</h3>
+        <p class="ns-lab-principle-description">Question assumptions.</p>
+      </div>
+      
+      <div class="ns-lab-approach-arrow">↓</div>
+      
+      <div class="ns-lab-principle">
+        <h3 class="ns-lab-principle-title">Experiment</h3>
+        <p class="ns-lab-principle-description">Test ideas quickly.</p>
+      </div>
+      
+      <div class="ns-lab-approach-arrow">↓</div>
+      
+      <div class="ns-lab-principle">
+        <h3 class="ns-lab-principle-title">Learn</h3>
+        <p class="ns-lab-principle-description">Capture meaningful insights.</p>
+      </div>
+      
+      <div class="ns-lab-approach-arrow">↓</div>
+      
+      <div class="ns-lab-principle">
+        <h3 class="ns-lab-principle-title">Share</h3>
+        <p class="ns-lab-principle-description">Help others move faster.</p>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Section 6: Featured Experiment -->
+  <section class="ns-lab-section ns-lab-section--compact">
+    <div class="ns-lab-featured-experiment">
+      <div class="ns-lab-experiment-card">
+        <div class="ns-lab-experiment-label">Current Experiment</div>
+        <h3 class="ns-lab-experiment-title">Featured Experiment</h3>
+        <p class="ns-lab-experiment-status">Coming Soon</p>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Section 7: Ask the Innovation Lab -->
+  <section class="ns-lab-ai-preview">
+    <div class="ns-lab-ai-content">
+      <div class="ns-lab-ai-icon">★</div>
+      <h2 class="ns-lab-ai-title">Ask the Innovation Lab</h2>
+      <div class="ns-lab-ai-subtitle">Coming Soon</div>
+      <p class="ns-lab-ai-description">
+        Soon you'll be able to explore the Innovation Laboratory through an AI knowledge companion trained on our research, experiments, frameworks, and insights.
+      </p>
+    </div>
+  </section>
+  
+  <!-- Footer Navigation -->
+  <section class="ns-lab-footer-nav">
+    <div class="ns-lab-footer-content">
+      <h3 class="ns-lab-footer-title">Continue Exploring</h3>
+      <div class="ns-lab-footer-links">
+        <a href="/areas-of-exploration" class="ns-lab-footer-link">Areas of Exploration</a>
+        <a href="/latest-insights" class="ns-lab-footer-link">Latest Insights</a>
+        <a href="/experiments" class="ns-lab-footer-link">Experiments</a>
+        <a href="/research-and-insights" class="ns-lab-footer-link">Research & Insights</a>
+      </div>
+    </div>
+  </section>
+  
+</div>

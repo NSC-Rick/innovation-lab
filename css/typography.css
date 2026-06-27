@@ -1,0 +1,403 @@
+/**
+ * North Star Design System - Typography System
+ * 
+ * WHY THIS EXISTS:
+ * Typography is the voice of the design system. It communicates hierarchy, tone, and
+ * personality. Our typography creates a premium, intelligent feel while maintaining
+ * excellent readability on dark backgrounds. Every size, weight, and spacing decision
+ * supports calm, focused reading experiences.
+ * 
+ * PHILOSOPHY:
+ * - Clarity over decoration - every character must be readable
+ * - Generous spacing creates breathing room and calm
+ * - Hierarchy guides the eye naturally through content
+ * - Premium doesn't mean ornate - it means refined and purposeful
+ * - Typography should feel timeless, not trendy
+ * 
+ * FONT CHOICE RATIONALE:
+ * We use system fonts for performance, reliability, and native feel. System fonts
+ * are optimized for their platforms and load instantly. The stack prioritizes modern,
+ * clean sans-serifs that work beautifully at all sizes on dark backgrounds.
+ */
+
+/* ============================================
+ * FONT FAMILIES
+ * ============================================ */
+
+:root {
+  
+  /* Primary Font Stack - For UI, headings, and most content
+   * WHY: Modern, clean, highly readable across all platforms
+   * -apple-system: Native iOS/macOS font (San Francisco)
+   * BlinkMacSystemFont: Chrome on macOS
+   * Segoe UI: Windows native font
+   * Roboto: Android native font
+   * Helvetica Neue, Arial: Fallbacks
+   */
+  --ns-font-primary: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 
+                     'Helvetica Neue', Arial, sans-serif;
+  
+  /* Monospace Font Stack - For code, technical content
+   * WHY: Clear distinction for technical content
+   */
+  --ns-font-mono: 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', 
+                  Consolas, 'Courier New', monospace;
+  
+  /* Display Font - For large, impactful headings (optional future enhancement)
+   * Currently uses primary stack, can be customized with premium font
+   */
+  --ns-font-display: var(--ns-font-primary);
+  
+}
+
+/* ============================================
+ * FONT WEIGHTS
+ * ============================================
+ * WHY: Limited weight options create consistency and prevent decision fatigue.
+ * We use a focused set that covers all needs without overwhelming choice.
+ */
+
+:root {
+  --ns-font-weight-light: 300;      /* Rare use - large display text */
+  --ns-font-weight-normal: 400;     /* Body text, default */
+  --ns-font-weight-medium: 500;     /* Subtle emphasis, labels */
+  --ns-font-weight-semibold: 600;   /* Headings, strong emphasis */
+  --ns-font-weight-bold: 700;       /* Maximum emphasis */
+}
+
+/* ============================================
+ * TYPE SCALE
+ * ============================================
+ * WHY: A modular scale creates visual harmony. We use a 1.25 ratio (major third)
+ * which provides clear hierarchy without excessive jumps. Sizes are optimized
+ * for dark backgrounds where text can appear slightly smaller.
+ */
+
+:root {
+  /* Base size - 16px is optimal for body text readability */
+  --ns-font-size-base: 16px;
+  
+  /* Scale (1.25 ratio - major third) */
+  --ns-font-size-xs: 0.75rem;      /* 12px - Fine print, metadata */
+  --ns-font-size-sm: 0.875rem;     /* 14px - Small text, captions */
+  --ns-font-size-md: 1rem;         /* 16px - Body text */
+  --ns-font-size-lg: 1.125rem;     /* 18px - Large body, intro text */
+  --ns-font-size-xl: 1.25rem;      /* 20px - Small headings */
+  --ns-font-size-2xl: 1.5rem;      /* 24px - H3 */
+  --ns-font-size-3xl: 1.875rem;    /* 30px - H2 */
+  --ns-font-size-4xl: 2.25rem;     /* 36px - H1 */
+  --ns-font-size-5xl: 3rem;        /* 48px - Display headings */
+  --ns-font-size-6xl: 3.75rem;     /* 60px - Hero headings */
+  --ns-font-size-7xl: 4.5rem;      /* 72px - Maximum impact */
+}
+
+/* ============================================
+ * LINE HEIGHTS
+ * ============================================
+ * WHY: Line height affects readability and visual rhythm. Larger text needs
+ * tighter line height, body text needs generous spacing for comfortable reading.
+ */
+
+:root {
+  --ns-line-height-none: 1;         /* Tight - large display text */
+  --ns-line-height-tight: 1.25;     /* Headings */
+  --ns-line-height-snug: 1.375;     /* Subheadings */
+  --ns-line-height-normal: 1.5;     /* Body text - optimal readability */
+  --ns-line-height-relaxed: 1.625;  /* Comfortable reading */
+  --ns-line-height-loose: 2;        /* Maximum spacing */
+}
+
+/* ============================================
+ * LETTER SPACING
+ * ============================================
+ * WHY: Subtle letter spacing adjustments improve readability and create
+ * premium feel. Tighter for large text, slightly looser for small text.
+ */
+
+:root {
+  --ns-letter-spacing-tighter: -0.05em;  /* Large headings */
+  --ns-letter-spacing-tight: -0.025em;   /* Headings */
+  --ns-letter-spacing-normal: 0;         /* Body text */
+  --ns-letter-spacing-wide: 0.025em;     /* Slight spacing */
+  --ns-letter-spacing-wider: 0.05em;     /* Labels, small caps */
+  --ns-letter-spacing-widest: 0.1em;     /* Maximum spacing */
+}
+
+/* ============================================
+ * BASE TYPOGRAPHY STYLES
+ * ============================================ */
+
+body {
+  font-family: var(--ns-font-primary);
+  font-size: var(--ns-font-size-md);
+  font-weight: var(--ns-font-weight-normal);
+  line-height: var(--ns-line-height-normal);
+  color: var(--ns-color-text-secondary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* ============================================
+ * HEADING STYLES
+ * ============================================
+ * WHY: Headings create hierarchy and guide attention. Each level has a
+ * specific purpose and optimized sizing for its role.
+ */
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--ns-font-primary);
+  font-weight: var(--ns-font-weight-semibold);
+  color: var(--ns-color-text-primary);
+  margin: 0;
+  line-height: var(--ns-line-height-tight);
+}
+
+h1 {
+  font-size: var(--ns-font-size-4xl);      /* 36px */
+  letter-spacing: var(--ns-letter-spacing-tight);
+  line-height: var(--ns-line-height-tight);
+}
+
+h2 {
+  font-size: var(--ns-font-size-3xl);      /* 30px */
+  letter-spacing: var(--ns-letter-spacing-tight);
+}
+
+h3 {
+  font-size: var(--ns-font-size-2xl);      /* 24px */
+  letter-spacing: var(--ns-letter-spacing-normal);
+}
+
+h4 {
+  font-size: var(--ns-font-size-xl);       /* 20px */
+  font-weight: var(--ns-font-weight-semibold);
+}
+
+h5 {
+  font-size: var(--ns-font-size-lg);       /* 18px */
+  font-weight: var(--ns-font-weight-medium);
+}
+
+h6 {
+  font-size: var(--ns-font-size-md);       /* 16px */
+  font-weight: var(--ns-font-weight-medium);
+  text-transform: uppercase;
+  letter-spacing: var(--ns-letter-spacing-wider);
+}
+
+/* ============================================
+ * BODY TEXT STYLES
+ * ============================================ */
+
+p {
+  margin: 0 0 1em 0;
+  line-height: var(--ns-line-height-normal);
+}
+
+/* Lead paragraph - introductory text */
+.ns-text-lead {
+  font-size: var(--ns-font-size-lg);
+  line-height: var(--ns-line-height-relaxed);
+  color: var(--ns-color-text-secondary);
+}
+
+/* Small text - captions, metadata */
+.ns-text-small {
+  font-size: var(--ns-font-size-sm);
+  line-height: var(--ns-line-height-normal);
+}
+
+/* Extra small text - fine print */
+.ns-text-xs {
+  font-size: var(--ns-font-size-xs);
+  line-height: var(--ns-line-height-normal);
+}
+
+/* ============================================
+ * DISPLAY TEXT STYLES
+ * ============================================
+ * WHY: Display text is for hero sections and maximum impact.
+ * Optimized for large sizes with tighter spacing.
+ */
+
+.ns-display-1 {
+  font-size: var(--ns-font-size-7xl);      /* 72px */
+  font-weight: var(--ns-font-weight-bold);
+  line-height: var(--ns-line-height-none);
+  letter-spacing: var(--ns-letter-spacing-tighter);
+  color: var(--ns-color-text-primary);
+}
+
+.ns-display-2 {
+  font-size: var(--ns-font-size-6xl);      /* 60px */
+  font-weight: var(--ns-font-weight-bold);
+  line-height: var(--ns-line-height-none);
+  letter-spacing: var(--ns-letter-spacing-tighter);
+  color: var(--ns-color-text-primary);
+}
+
+.ns-display-3 {
+  font-size: var(--ns-font-size-5xl);      /* 48px */
+  font-weight: var(--ns-font-weight-semibold);
+  line-height: var(--ns-line-height-tight);
+  letter-spacing: var(--ns-letter-spacing-tight);
+  color: var(--ns-color-text-primary);
+}
+
+/* ============================================
+ * SPECIAL TEXT STYLES
+ * ============================================ */
+
+/* Labels - for form labels, metadata */
+.ns-label {
+  font-size: var(--ns-font-size-sm);
+  font-weight: var(--ns-font-weight-medium);
+  text-transform: uppercase;
+  letter-spacing: var(--ns-letter-spacing-wider);
+  color: var(--ns-color-text-tertiary);
+}
+
+/* Caption - for image captions, footnotes */
+.ns-caption {
+  font-size: var(--ns-font-size-sm);
+  line-height: var(--ns-line-height-normal);
+  color: var(--ns-color-text-tertiary);
+}
+
+/* Monospace - for code, technical content */
+.ns-mono {
+  font-family: var(--ns-font-mono);
+  font-size: 0.9em;
+}
+
+/* Emphasis */
+strong, b {
+  font-weight: var(--ns-font-weight-semibold);
+  color: var(--ns-color-text-primary);
+}
+
+em, i {
+  font-style: italic;
+}
+
+/* Links */
+a {
+  color: var(--ns-color-gold-500);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  color: var(--ns-color-gold-400);
+}
+
+a:focus-visible {
+  outline: 2px solid var(--ns-color-gold-500);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* ============================================
+ * UTILITY CLASSES
+ * ============================================ */
+
+/* Font Weights */
+.ns-font-light { font-weight: var(--ns-font-weight-light); }
+.ns-font-normal { font-weight: var(--ns-font-weight-normal); }
+.ns-font-medium { font-weight: var(--ns-font-weight-medium); }
+.ns-font-semibold { font-weight: var(--ns-font-weight-semibold); }
+.ns-font-bold { font-weight: var(--ns-font-weight-bold); }
+
+/* Font Sizes */
+.ns-text-xs { font-size: var(--ns-font-size-xs); }
+.ns-text-sm { font-size: var(--ns-font-size-sm); }
+.ns-text-md { font-size: var(--ns-font-size-md); }
+.ns-text-lg { font-size: var(--ns-font-size-lg); }
+.ns-text-xl { font-size: var(--ns-font-size-xl); }
+.ns-text-2xl { font-size: var(--ns-font-size-2xl); }
+.ns-text-3xl { font-size: var(--ns-font-size-3xl); }
+.ns-text-4xl { font-size: var(--ns-font-size-4xl); }
+
+/* Line Heights */
+.ns-leading-none { line-height: var(--ns-line-height-none); }
+.ns-leading-tight { line-height: var(--ns-line-height-tight); }
+.ns-leading-snug { line-height: var(--ns-line-height-snug); }
+.ns-leading-normal { line-height: var(--ns-line-height-normal); }
+.ns-leading-relaxed { line-height: var(--ns-line-height-relaxed); }
+.ns-leading-loose { line-height: var(--ns-line-height-loose); }
+
+/* Letter Spacing */
+.ns-tracking-tighter { letter-spacing: var(--ns-letter-spacing-tighter); }
+.ns-tracking-tight { letter-spacing: var(--ns-letter-spacing-tight); }
+.ns-tracking-normal { letter-spacing: var(--ns-letter-spacing-normal); }
+.ns-tracking-wide { letter-spacing: var(--ns-letter-spacing-wide); }
+.ns-tracking-wider { letter-spacing: var(--ns-letter-spacing-wider); }
+.ns-tracking-widest { letter-spacing: var(--ns-letter-spacing-widest); }
+
+/* Text Transform */
+.ns-uppercase { text-transform: uppercase; }
+.ns-lowercase { text-transform: lowercase; }
+.ns-capitalize { text-transform: capitalize; }
+.ns-normal-case { text-transform: none; }
+
+/* Text Alignment */
+.ns-text-left { text-align: left; }
+.ns-text-center { text-align: center; }
+.ns-text-right { text-align: right; }
+.ns-text-justify { text-align: justify; }
+
+/* ============================================
+ * RESPONSIVE TYPOGRAPHY
+ * ============================================
+ * WHY: Text scales down on smaller screens to maximize content area
+ * while maintaining readability and hierarchy.
+ */
+
+@media (max-width: 768px) {
+  :root {
+    --ns-font-size-4xl: 2rem;        /* 32px */
+    --ns-font-size-5xl: 2.5rem;      /* 40px */
+    --ns-font-size-6xl: 3rem;        /* 48px */
+    --ns-font-size-7xl: 3.5rem;      /* 56px */
+  }
+  
+  h1 { font-size: var(--ns-font-size-3xl); }
+  h2 { font-size: var(--ns-font-size-2xl); }
+  h3 { font-size: var(--ns-font-size-xl); }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --ns-font-size-4xl: 1.75rem;     /* 28px */
+    --ns-font-size-5xl: 2.25rem;     /* 36px */
+    --ns-font-size-6xl: 2.5rem;      /* 40px */
+    --ns-font-size-7xl: 3rem;        /* 48px */
+  }
+  
+  h1 { font-size: var(--ns-font-size-2xl); }
+  h2 { font-size: var(--ns-font-size-xl); }
+  h3 { font-size: var(--ns-font-size-lg); }
+}
+
+/* ============================================
+ * ACCESSIBILITY
+ * ============================================
+ * WHY: Typography must be accessible to all users, including those
+ * with visual impairments or reading difficulties.
+ */
+
+/* Ensure sufficient contrast - handled by color system */
+/* Minimum 4.5:1 for normal text, 3:1 for large text (18px+) */
+
+/* Respect user preferences for reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+
+/* Support for user font size preferences */
+@media (prefers-reduced-data: reduce) {
+  /* Use system fonts only, no web fonts */
+}

@@ -1,0 +1,335 @@
+/**
+ * North Star Design System - [Component Name]
+ * 
+ * TEMPLATE INSTRUCTIONS:
+ * 1. Replace [component-name] with actual component name
+ * 2. Use ONLY design tokens - NO hardcoded values
+ * 3. Follow BEM naming: .ns-[component]__[element]--[modifier]
+ * 4. Include all states (hover, focus, active, disabled)
+ * 5. Make responsive with mobile-first approach
+ * 6. Support prefers-reduced-motion
+ * 7. Delete this comment block when creating real component
+ * 
+ * DESIGN TOKEN COMPLIANCE:
+ * ☐ All colors use --ns-color-* tokens
+ * ☐ All spacing uses --ns-space-* tokens
+ * ☐ All typography uses --ns-font-* tokens
+ * ☐ All shadows use --ns-shadow-* tokens
+ * ☐ All animations use --ns-duration-* and --ns-ease-* tokens
+ * ☐ No magic numbers or hardcoded values
+ */
+
+/* ============================================
+ * BASE COMPONENT
+ * ============================================ */
+
+.ns-[component-name] {
+  /* Layout */
+  display: block; /* or flex, grid, etc. */
+  position: relative;
+  
+  /* Spacing - use tokens only */
+  padding: var(--ns-space-md);
+  margin: 0;
+  
+  /* Colors - use tokens only */
+  background-color: var(--ns-color-dark-700);
+  color: var(--ns-color-text-secondary);
+  
+  /* Borders */
+  border-radius: 16px; /* or use token if defined */
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  
+  /* Shadows - use tokens only */
+  box-shadow: var(--ns-shadow-md);
+  
+  /* Transitions - use tokens only */
+  transition: 
+    box-shadow var(--ns-duration-normal) var(--ns-ease-smooth),
+    transform var(--ns-duration-normal) var(--ns-ease-smooth);
+  
+  /* Accessibility */
+  outline: none; /* Custom focus state below */
+}
+
+/* ============================================
+ * COMPONENT ELEMENTS (BEM)
+ * ============================================ */
+
+.ns-[component-name]__header {
+  margin-bottom: var(--ns-space-md);
+}
+
+.ns-[component-name]__title {
+  /* Typography - use tokens only */
+  font-family: var(--ns-font-primary);
+  font-size: var(--ns-font-size-xl);
+  font-weight: var(--ns-font-weight-semibold);
+  line-height: var(--ns-line-height-tight);
+  color: var(--ns-color-text-primary);
+  margin: 0 0 var(--ns-space-xs) 0;
+}
+
+.ns-[component-name]__description {
+  font-size: var(--ns-font-size-sm);
+  color: var(--ns-color-text-tertiary);
+  margin: 0;
+}
+
+.ns-[component-name]__body {
+  /* Body styles */
+}
+
+.ns-[component-name]__content {
+  /* Content styles */
+}
+
+.ns-[component-name]__action {
+  /* Button/action styles - use tokens only */
+  padding: var(--ns-space-sm) var(--ns-space-md);
+  background-color: var(--ns-color-gold-500);
+  color: var(--ns-color-dark-900);
+  border: none;
+  border-radius: 8px;
+  font-family: var(--ns-font-primary);
+  font-size: var(--ns-font-size-md);
+  font-weight: var(--ns-font-weight-medium);
+  cursor: pointer;
+  transition: 
+    background-color var(--ns-duration-fast) var(--ns-ease-smooth),
+    transform var(--ns-duration-fast) var(--ns-ease-smooth);
+}
+
+.ns-[component-name]__footer {
+  margin-top: var(--ns-space-md);
+  padding-top: var(--ns-space-md);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* ============================================
+ * INTERACTIVE STATES
+ * ============================================ */
+
+/* Hover State */
+.ns-[component-name]:hover {
+  box-shadow: var(--ns-shadow-lg);
+  transform: translateY(-2px);
+}
+
+.ns-[component-name]__action:hover {
+  background-color: var(--ns-color-gold-400);
+  transform: translateY(-1px);
+}
+
+/* Focus State - CRITICAL for accessibility */
+.ns-[component-name]:focus-visible {
+  outline: 3px solid var(--ns-color-gold-500);
+  outline-offset: 2px;
+}
+
+.ns-[component-name]__action:focus-visible {
+  outline: 3px solid var(--ns-color-gold-500);
+  outline-offset: 2px;
+}
+
+/* Active/Pressed State */
+.ns-[component-name]__action:active {
+  background-color: var(--ns-color-gold-600);
+  transform: translateY(0);
+}
+
+/* Disabled State */
+.ns-[component-name].is-disabled,
+.ns-[component-name]:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.ns-[component-name]__action:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Loading State */
+.ns-[component-name].is-loading {
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.ns-[component-name].is-loading::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--ns-color-gold-500);
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: ns-spin 0.8s linear infinite;
+}
+
+/* Error State */
+.ns-[component-name].is-error {
+  border-color: var(--ns-color-error);
+}
+
+/* Success State */
+.ns-[component-name].is-success {
+  border-color: var(--ns-color-success);
+}
+
+/* ============================================
+ * VARIANTS (BEM Modifiers)
+ * ============================================ */
+
+/* Variant Example: Compact */
+.ns-[component-name]--compact {
+  padding: var(--ns-space-sm);
+}
+
+.ns-[component-name]--compact .ns-[component-name]__title {
+  font-size: var(--ns-font-size-lg);
+}
+
+/* Variant Example: Featured */
+.ns-[component-name]--featured {
+  background: linear-gradient(
+    135deg,
+    var(--ns-color-dark-700) 0%,
+    var(--ns-color-dark-600) 100%
+  );
+  box-shadow: var(--ns-shadow-xl);
+}
+
+/* Variant Example: Minimal */
+.ns-[component-name]--minimal {
+  background-color: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+/* ============================================
+ * RESPONSIVE DESIGN (Mobile-First)
+ * ============================================ */
+
+/* Mobile (default - 320px+) */
+/* Base styles above are mobile-first */
+
+/* Tablet (768px+) */
+@media (min-width: 768px) {
+  .ns-[component-name] {
+    padding: var(--ns-space-lg);
+  }
+  
+  .ns-[component-name]__title {
+    font-size: var(--ns-font-size-2xl);
+  }
+}
+
+/* Desktop (1024px+) */
+@media (min-width: 1024px) {
+  .ns-[component-name] {
+    padding: var(--ns-space-xl);
+  }
+  
+  /* Hover effects only on devices that support hover */
+  @media (hover: hover) {
+    .ns-[component-name]:hover {
+      /* Enhanced hover effects for desktop */
+    }
+  }
+}
+
+/* Large Desktop (1440px+) */
+@media (min-width: 1440px) {
+  .ns-[component-name] {
+    /* Large screen optimizations */
+  }
+}
+
+/* ============================================
+ * ACCESSIBILITY
+ * ============================================ */
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  .ns-[component-name],
+  .ns-[component-name] *,
+  .ns-[component-name]::before,
+  .ns-[component-name]::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  
+  .ns-[component-name]:hover {
+    transform: none;
+  }
+}
+
+/* High Contrast Mode Support */
+@media (prefers-contrast: high) {
+  .ns-[component-name] {
+    border-width: 2px;
+  }
+}
+
+/* Dark Mode (if component needs light mode variant) */
+@media (prefers-color-scheme: light) {
+  /* Light mode overrides if needed */
+  /* NSDS is dark-first, but provide light mode if necessary */
+}
+
+/* ============================================
+ * PRINT STYLES
+ * ============================================ */
+
+@media print {
+  .ns-[component-name] {
+    box-shadow: none;
+    border: 1px solid #000;
+  }
+  
+  .ns-[component-name]__action {
+    display: none; /* Hide interactive elements in print */
+  }
+}
+
+/* ============================================
+ * UTILITY CLASSES (if component-specific)
+ * ============================================ */
+
+/* Only add utility classes if they're specific to this component */
+/* Global utilities should be in separate utility CSS file */
+
+/* ============================================
+ * NOTES FOR DEVELOPERS
+ * ============================================
+ * 
+ * TOKEN USAGE:
+ * - Always use design tokens, never hardcoded values
+ * - If a token doesn't exist, propose adding it to the design system
+ * - Document any new tokens needed in tokens.md
+ * 
+ * ACCESSIBILITY:
+ * - Test with keyboard only (Tab, Enter, Space, Arrow keys)
+ * - Test with screen reader (NVDA, JAWS, VoiceOver)
+ * - Verify color contrast meets WCAG AA (4.5:1 for text)
+ * - Ensure focus states are clearly visible
+ * - Support prefers-reduced-motion
+ * 
+ * PERFORMANCE:
+ * - Avoid expensive properties (filter, backdrop-filter on large areas)
+ * - Use transform and opacity for animations (GPU accelerated)
+ * - Minimize repaints and reflows
+ * - Consider will-change for animated elements
+ * 
+ * BROWSER SUPPORT:
+ * - Test in Chrome, Firefox, Safari, Edge (latest 2 versions)
+ * - Test on iOS Safari and Chrome Mobile
+ * - Use autoprefixer for vendor prefixes
+ * - Provide fallbacks for modern CSS features
+ */

@@ -1,0 +1,152 @@
+/**
+ * North Star Design System - Spacing Scale
+ * 
+ * WHY THIS EXISTS:
+ * Consistent spacing creates visual rhythm and hierarchy. A mathematical spacing scale
+ * ensures components feel cohesive and intentional. We use an 8px base unit because
+ * it divides evenly across most screen sizes and aligns with common design tools.
+ * 
+ * PHILOSOPHY:
+ * - Generous spacing creates calm, premium experiences
+ * - Consistent rhythm builds trust and predictability
+ * - Vertical rhythm guides the eye naturally
+ * - Breathing room allows content to be appreciated
+ * 
+ * USAGE:
+ * Use these variables for margins, padding, and gaps throughout the system.
+ * Prefer larger spacing values to create the calm, premium aesthetic.
+ */
+
+:root {
+  
+  /* Base Unit: 8px
+   * All spacing derives from this foundational unit
+   */
+  --ns-space-unit: 8px;
+  
+  /* Micro Spacing (for fine-tuned adjustments) */
+  --ns-space-1: 4px;      /* 0.5 units - Tight spacing, icon gaps */
+  --ns-space-2: 8px;      /* 1 unit - Minimal spacing */
+  --ns-space-3: 12px;     /* 1.5 units - Small gaps */
+  
+  /* Standard Spacing (most common usage) */
+  --ns-space-4: 16px;     /* 2 units - Default element spacing */
+  --ns-space-5: 20px;     /* 2.5 units - Comfortable spacing */
+  --ns-space-6: 24px;     /* 3 units - Medium spacing */
+  --ns-space-8: 32px;     /* 4 units - Large spacing */
+  
+  /* Macro Spacing (for sections and layouts) */
+  --ns-space-10: 40px;    /* 5 units - Section padding */
+  --ns-space-12: 48px;    /* 6 units - Large section spacing */
+  --ns-space-16: 64px;    /* 8 units - Major section breaks */
+  --ns-space-20: 80px;    /* 10 units - Hero spacing */
+  --ns-space-24: 96px;    /* 12 units - Extra large spacing */
+  --ns-space-32: 128px;   /* 16 units - Dramatic spacing */
+  
+  /* Semantic Spacing (named by purpose) */
+  --ns-space-xs: var(--ns-space-2);     /* 8px */
+  --ns-space-sm: var(--ns-space-4);     /* 16px */
+  --ns-space-md: var(--ns-space-6);     /* 24px */
+  --ns-space-lg: var(--ns-space-8);     /* 32px */
+  --ns-space-xl: var(--ns-space-12);    /* 48px */
+  --ns-space-2xl: var(--ns-space-16);   /* 64px */
+  --ns-space-3xl: var(--ns-space-24);   /* 96px */
+  
+  /* Component-Specific Spacing */
+  --ns-space-card-padding: var(--ns-space-6);        /* 24px */
+  --ns-space-card-gap: var(--ns-space-8);            /* 32px */
+  --ns-space-section-padding-y: var(--ns-space-16);  /* 64px */
+  --ns-space-section-padding-x: var(--ns-space-6);   /* 24px */
+  --ns-space-container-padding: var(--ns-space-6);   /* 24px */
+  
+  /* Layout Spacing */
+  --ns-space-gutter: var(--ns-space-6);              /* 24px - Grid gutter */
+  --ns-space-stack: var(--ns-space-4);               /* 16px - Vertical stacking */
+  --ns-space-inline: var(--ns-space-3);              /* 12px - Horizontal inline */
+  
+}
+
+/* Responsive Spacing Adjustments
+ * Spacing scales down on smaller screens to maximize content area
+ * while maintaining visual hierarchy
+ */
+
+@media (max-width: 768px) {
+  :root {
+    --ns-space-section-padding-y: var(--ns-space-12);  /* 48px */
+    --ns-space-section-padding-x: var(--ns-space-5);   /* 20px */
+    --ns-space-container-padding: var(--ns-space-5);   /* 20px */
+    --ns-space-card-padding: var(--ns-space-5);        /* 20px */
+    --ns-space-card-gap: var(--ns-space-6);            /* 24px */
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --ns-space-section-padding-y: var(--ns-space-10);  /* 40px */
+    --ns-space-section-padding-x: var(--ns-space-4);   /* 16px */
+    --ns-space-container-padding: var(--ns-space-4);   /* 16px */
+    --ns-space-card-padding: var(--ns-space-4);        /* 16px */
+    --ns-space-card-gap: var(--ns-space-5);            /* 20px */
+  }
+}
+
+/* Utility Classes for Spacing
+ * Use these classes to apply spacing without writing custom CSS
+ */
+
+/* Margin Utilities */
+.ns-m-0 { margin: 0; }
+.ns-m-1 { margin: var(--ns-space-1); }
+.ns-m-2 { margin: var(--ns-space-2); }
+.ns-m-3 { margin: var(--ns-space-3); }
+.ns-m-4 { margin: var(--ns-space-4); }
+.ns-m-6 { margin: var(--ns-space-6); }
+.ns-m-8 { margin: var(--ns-space-8); }
+
+/* Margin Top */
+.ns-mt-0 { margin-top: 0; }
+.ns-mt-2 { margin-top: var(--ns-space-2); }
+.ns-mt-4 { margin-top: var(--ns-space-4); }
+.ns-mt-6 { margin-top: var(--ns-space-6); }
+.ns-mt-8 { margin-top: var(--ns-space-8); }
+.ns-mt-12 { margin-top: var(--ns-space-12); }
+.ns-mt-16 { margin-top: var(--ns-space-16); }
+
+/* Margin Bottom */
+.ns-mb-0 { margin-bottom: 0; }
+.ns-mb-2 { margin-bottom: var(--ns-space-2); }
+.ns-mb-4 { margin-bottom: var(--ns-space-4); }
+.ns-mb-6 { margin-bottom: var(--ns-space-6); }
+.ns-mb-8 { margin-bottom: var(--ns-space-8); }
+.ns-mb-12 { margin-bottom: var(--ns-space-12); }
+.ns-mb-16 { margin-bottom: var(--ns-space-16); }
+
+/* Padding Utilities */
+.ns-p-0 { padding: 0; }
+.ns-p-2 { padding: var(--ns-space-2); }
+.ns-p-4 { padding: var(--ns-space-4); }
+.ns-p-6 { padding: var(--ns-space-6); }
+.ns-p-8 { padding: var(--ns-space-8); }
+
+/* Padding Top */
+.ns-pt-4 { padding-top: var(--ns-space-4); }
+.ns-pt-6 { padding-top: var(--ns-space-6); }
+.ns-pt-8 { padding-top: var(--ns-space-8); }
+.ns-pt-12 { padding-top: var(--ns-space-12); }
+.ns-pt-16 { padding-top: var(--ns-space-16); }
+
+/* Padding Bottom */
+.ns-pb-4 { padding-bottom: var(--ns-space-4); }
+.ns-pb-6 { padding-bottom: var(--ns-space-6); }
+.ns-pb-8 { padding-bottom: var(--ns-space-8); }
+.ns-pb-12 { padding-bottom: var(--ns-space-12); }
+.ns-pb-16 { padding-bottom: var(--ns-space-16); }
+
+/* Gap Utilities (for Flexbox/Grid) */
+.ns-gap-2 { gap: var(--ns-space-2); }
+.ns-gap-3 { gap: var(--ns-space-3); }
+.ns-gap-4 { gap: var(--ns-space-4); }
+.ns-gap-6 { gap: var(--ns-space-6); }
+.ns-gap-8 { gap: var(--ns-space-8); }
+.ns-gap-12 { gap: var(--ns-space-12); }

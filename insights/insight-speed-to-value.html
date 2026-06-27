@@ -1,0 +1,1138 @@
+<!-- 
+  NORTH STAR INNOVATION LAB - INSIGHT 001
+  Speed to Value: Why Innovation Velocity Matters More Than Ever
+  
+  INSTRUCTIONS:
+  1. Copy this entire file
+  2. In Squarespace, add a Code Block
+  3. Paste this code
+  4. Save and publish
+  
+  Insight 001 - Premium Editorial Reading Experience
+-->
+
+<style>
+  /* Reset */
+  .ns-insight * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  /* Container */
+  .ns-insight {
+    width: 100%;
+    background-color: rgba(10, 10, 10, 0.15);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    overflow: hidden;
+  }
+  
+  /* Reading Progress Bar */
+  .ns-insight-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0%;
+    height: 3px;
+    background: linear-gradient(90deg, #D4AF37 0%, #e5c158 100%);
+    z-index: 1000;
+    transition: width 0.1s ease;
+  }
+  
+  /* Hero Section */
+  .ns-insight-hero {
+    position: relative;
+    width: 100%;
+    min-height: 70vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  
+  .ns-insight-hero__background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+  }
+  
+  .ns-insight-hero__background img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  
+  .ns-insight-hero__overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      180deg,
+      rgba(10, 10, 10, 0.6) 0%,
+      rgba(10, 10, 10, 0.85) 100%
+    );
+    z-index: 1;
+  }
+  
+  .ns-insight-hero__content {
+    position: relative;
+    z-index: 2;
+    max-width: 900px;
+    padding: 80px 40px;
+    text-align: center;
+  }
+  
+  /* Breadcrumb */
+  .ns-insight-breadcrumb {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 32px;
+    font-size: 13px;
+    color: #808080;
+  }
+  
+  .ns-insight-breadcrumb a {
+    color: #808080;
+    text-decoration: none;
+    transition: color 0.3s ease;
+  }
+  
+  .ns-insight-breadcrumb a:hover {
+    color: #D4AF37;
+  }
+  
+  .ns-insight-breadcrumb-separator {
+    color: #404040;
+  }
+  
+  .ns-insight-breadcrumb-current {
+    color: #D4AF37;
+    font-weight: 600;
+  }
+  
+  /* Hero Title */
+  .ns-insight-hero__title {
+    font-size: clamp(42px, 7vw, 64px);
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    margin-bottom: 20px;
+  }
+  
+  .ns-insight-hero__subtitle {
+    font-size: clamp(18px, 2.5vw, 24px);
+    font-weight: 500;
+    color: #D4AF37;
+    line-height: 1.4;
+    margin-bottom: 40px;
+  }
+  
+  /* Hero Metadata */
+  .ns-insight-hero__meta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 32px;
+    font-size: 14px;
+    color: #a0a0a0;
+  }
+  
+  .ns-insight-hero__meta-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  
+  .ns-insight-hero__meta-separator {
+    width: 4px;
+    height: 4px;
+    background: #404040;
+    border-radius: 50%;
+  }
+  
+  /* Author */
+  .ns-insight-hero__author {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+  
+  .ns-insight-hero__author-name {
+    font-size: 16px;
+    font-weight: 600;
+    color: #ffffff;
+  }
+  
+  .ns-insight-hero__author-title {
+    font-size: 13px;
+    color: #808080;
+  }
+  
+  /* Reading Container */
+  .ns-insight-reading {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 80px 40px;
+  }
+  
+  /* Drop Cap */
+  .ns-insight-reading p:first-of-type::first-letter {
+    font-size: 72px;
+    font-weight: 700;
+    line-height: 0.8;
+    float: left;
+    margin: 8px 12px 0 0;
+    color: #D4AF37;
+  }
+  
+  /* Typography */
+  .ns-insight-reading h2 {
+    font-size: clamp(28px, 4vw, 36px);
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    margin: 60px 0 24px;
+  }
+  
+  .ns-insight-reading h3 {
+    font-size: clamp(22px, 3vw, 28px);
+    font-weight: 600;
+    color: #ffffff;
+    line-height: 1.3;
+    margin: 48px 0 20px;
+  }
+  
+  .ns-insight-reading h4 {
+    font-size: 20px;
+    font-weight: 600;
+    color: #D4AF37;
+    line-height: 1.4;
+    margin: 36px 0 16px;
+  }
+  
+  .ns-insight-reading p {
+    font-size: 18px;
+    color: #c0c0c0;
+    line-height: 1.8;
+    margin-bottom: 24px;
+  }
+  
+  .ns-insight-reading ul,
+  .ns-insight-reading ol {
+    font-size: 18px;
+    color: #c0c0c0;
+    line-height: 1.8;
+    margin: 24px 0 24px 32px;
+  }
+  
+  .ns-insight-reading li {
+    margin-bottom: 12px;
+  }
+  
+  /* Blockquote */
+  .ns-insight-reading blockquote {
+    border-left: 4px solid #D4AF37;
+    padding: 24px 32px;
+    margin: 40px 0;
+    background: rgba(26, 26, 26, 0.4);
+    border-radius: 8px;
+  }
+  
+  .ns-insight-reading blockquote p {
+    font-size: 22px;
+    font-style: italic;
+    color: #D4AF37;
+    line-height: 1.6;
+    margin: 0;
+  }
+  
+  /* Pull Quote */
+  .ns-insight-pullquote {
+    text-align: center;
+    padding: 48px 40px;
+    margin: 60px 0;
+    background: rgba(26, 26, 26, 0.3);
+    border-top: 2px solid #D4AF37;
+    border-bottom: 2px solid #D4AF37;
+  }
+  
+  .ns-insight-pullquote__text {
+    font-size: clamp(24px, 3vw, 32px);
+    font-weight: 600;
+    color: #ffffff;
+    line-height: 1.4;
+    font-style: italic;
+  }
+  
+  /* Callout Box */
+  .ns-insight-callout {
+    background: rgba(212, 175, 55, 0.08);
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    border-radius: 12px;
+    padding: 32px;
+    margin: 40px 0;
+  }
+  
+  .ns-insight-callout__title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #D4AF37;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 16px;
+  }
+  
+  .ns-insight-callout__content {
+    font-size: 17px;
+    color: #c0c0c0;
+    line-height: 1.7;
+  }
+  
+  /* Framework Flow */
+  .ns-insight-framework {
+    background: rgba(26, 26, 26, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 48px 40px;
+    margin: 60px 0;
+  }
+  
+  .ns-insight-framework__title {
+    font-size: 20px;
+    font-weight: 700;
+    color: #D4AF37;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    text-align: center;
+    margin-bottom: 40px;
+  }
+  
+  .ns-insight-framework__flow {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+  
+  .ns-insight-framework__step {
+    background: rgba(212, 175, 55, 0.1);
+    border: 2px solid #D4AF37;
+    border-radius: 12px;
+    padding: 20px 40px;
+    font-size: 20px;
+    font-weight: 600;
+    color: #ffffff;
+    text-align: center;
+    min-width: 280px;
+  }
+  
+  .ns-insight-framework__arrow {
+    font-size: 28px;
+    color: #D4AF37;
+  }
+  
+  /* Key Takeaways */
+  .ns-insight-takeaways {
+    max-width: 900px;
+    margin: 80px auto;
+    padding: 0 40px;
+  }
+  
+  .ns-insight-takeaways__title {
+    font-size: clamp(32px, 5vw, 42px);
+    font-weight: 700;
+    color: #ffffff;
+    text-align: center;
+    margin-bottom: 48px;
+  }
+  
+  .ns-insight-takeaways__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+  }
+  
+  .ns-insight-takeaway-card {
+    background: rgba(26, 26, 26, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-left: 4px solid #D4AF37;
+    border-radius: 12px;
+    padding: 28px 24px;
+    transition: all 0.3s ease;
+  }
+  
+  .ns-insight-takeaway-card:hover {
+    border-left-color: #e5c158;
+    transform: translateX(4px);
+    background: rgba(26, 26, 26, 0.8);
+  }
+  
+  .ns-insight-takeaway-card__number {
+    font-size: 14px;
+    font-weight: 700;
+    color: #D4AF37;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 12px;
+  }
+  
+  .ns-insight-takeaway-card__text {
+    font-size: 17px;
+    color: #c0c0c0;
+    line-height: 1.6;
+  }
+  
+  /* Continue Exploring */
+  .ns-insight-explore {
+    max-width: 1200px;
+    margin: 80px auto;
+    padding: 0 40px;
+  }
+  
+  .ns-insight-explore__title {
+    font-size: clamp(32px, 5vw, 42px);
+    font-weight: 700;
+    color: #ffffff;
+    text-align: center;
+    margin-bottom: 48px;
+  }
+  
+  .ns-insight-explore__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 32px;
+  }
+  
+  /* Polaris Card (embedded) */
+  .ns-insight-polaris-card {
+    background: rgba(26, 26, 26, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    overflow: hidden;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    display: block;
+  }
+  
+  .ns-insight-polaris-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(212, 175, 55, 0.4);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+  }
+  
+  .ns-insight-polaris-card__image-container {
+    position: relative;
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+  }
+  
+  .ns-insight-polaris-card__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+  
+  .ns-insight-polaris-card:hover .ns-insight-polaris-card__image {
+    transform: scale(1.05);
+  }
+  
+  .ns-insight-polaris-card__overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      180deg,
+      rgba(10, 10, 10, 0) 0%,
+      rgba(10, 10, 10, 0.6) 100%
+    );
+  }
+  
+  .ns-insight-polaris-card__content {
+    padding: 24px 20px;
+  }
+  
+  .ns-insight-polaris-card__category {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    color: #D4AF37;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 10px;
+  }
+  
+  .ns-insight-polaris-card__title {
+    font-size: 20px;
+    font-weight: 600;
+    color: #ffffff;
+    line-height: 1.3;
+    margin-bottom: 10px;
+  }
+  
+  .ns-insight-polaris-card__description {
+    font-size: 14px;
+    color: #a0a0a0;
+    line-height: 1.6;
+    margin-bottom: 14px;
+  }
+  
+  .ns-insight-polaris-card__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #D4AF37;
+    transition: gap 0.3s ease;
+  }
+  
+  .ns-insight-polaris-card:hover .ns-insight-polaris-card__cta {
+    gap: 10px;
+  }
+  
+  /* Downloads */
+  .ns-insight-downloads {
+    max-width: 900px;
+    margin: 80px auto;
+    padding: 0 40px;
+  }
+  
+  .ns-insight-downloads__title {
+    font-size: clamp(32px, 5vw, 42px);
+    font-weight: 700;
+    color: #ffffff;
+    text-align: center;
+    margin-bottom: 48px;
+  }
+  
+  .ns-insight-downloads__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 24px;
+  }
+  
+  .ns-insight-download-card {
+    background: rgba(26, 26, 26, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 28px 24px;
+    text-align: center;
+    text-decoration: none;
+    display: block;
+    transition: all 0.3s ease;
+  }
+  
+  .ns-insight-download-card:hover {
+    border-color: rgba(212, 175, 55, 0.4);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  }
+  
+  .ns-insight-download-card__icon {
+    font-size: 36px;
+    margin-bottom: 16px;
+  }
+  
+  .ns-insight-download-card__title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #ffffff;
+    margin-bottom: 8px;
+  }
+  
+  .ns-insight-download-card__badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    color: #D4AF37;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 4px 10px;
+    background: rgba(212, 175, 55, 0.1);
+    border-radius: 4px;
+  }
+  
+  /* AI Discussion */
+  .ns-insight-ai {
+    max-width: 800px;
+    margin: 80px auto;
+    padding: 0 40px;
+  }
+  
+  .ns-insight-ai__container {
+    background: rgba(26, 26, 26, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    padding: 56px 48px;
+    text-align: center;
+  }
+  
+  .ns-insight-ai__icon {
+    font-size: 52px;
+    margin-bottom: 20px;
+  }
+  
+  .ns-insight-ai__title {
+    font-size: 28px;
+    font-weight: 600;
+    color: #ffffff;
+    margin-bottom: 12px;
+  }
+  
+  .ns-insight-ai__subtitle {
+    font-size: 14px;
+    font-weight: 600;
+    color: #D4AF37;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 16px;
+  }
+  
+  .ns-insight-ai__description {
+    font-size: 17px;
+    color: #a0a0a0;
+    line-height: 1.7;
+  }
+  
+  /* Footer */
+  .ns-insight-footer {
+    max-width: 720px;
+    margin: 80px auto 40px;
+    padding: 40px 40px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  
+  .ns-insight-footer__title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #808080;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 16px;
+  }
+  
+  .ns-insight-footer__links {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  
+  .ns-insight-footer__link {
+    font-size: 16px;
+    color: #a0a0a0;
+    text-decoration: none;
+    transition: color 0.3s ease;
+  }
+  
+  .ns-insight-footer__link:hover {
+    color: #D4AF37;
+  }
+  
+  /* Responsive */
+  @media (max-width: 768px) {
+    .ns-insight-hero {
+      min-height: 60vh;
+    }
+    
+    .ns-insight-hero__content {
+      padding: 60px 24px;
+    }
+    
+    .ns-insight-reading {
+      padding: 60px 24px;
+    }
+    
+    .ns-insight-reading p:first-of-type::first-letter {
+      font-size: 56px;
+    }
+    
+    .ns-insight-framework {
+      padding: 32px 24px;
+    }
+    
+    .ns-insight-framework__step {
+      min-width: auto;
+      padding: 16px 24px;
+    }
+    
+    .ns-insight-takeaways,
+    .ns-insight-explore,
+    .ns-insight-downloads,
+    .ns-insight-ai,
+    .ns-insight-footer {
+      padding: 0 24px;
+    }
+    
+    .ns-insight-ai__container {
+      padding: 40px 28px;
+    }
+    
+    .ns-insight-explore__grid,
+    .ns-insight-downloads__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  
+  /* Reduced Motion */
+  @media (prefers-reduced-motion: reduce) {
+    .ns-insight-progress,
+    .ns-insight-takeaway-card,
+    .ns-insight-polaris-card,
+    .ns-insight-polaris-card__image,
+    .ns-insight-download-card {
+      transition: none;
+    }
+    
+    .ns-insight-takeaway-card:hover,
+    .ns-insight-polaris-card:hover,
+    .ns-insight-download-card:hover {
+      transform: none;
+    }
+    
+    .ns-insight-polaris-card:hover .ns-insight-polaris-card__image {
+      transform: none;
+    }
+  }
+</style>
+
+<div class="ns-insight">
+  
+  <!-- Reading Progress Bar -->
+  <div class="ns-insight-progress" id="readingProgress"></div>
+  
+  <!-- Hero Section -->
+  <section class="ns-insight-hero">
+    <div class="ns-insight-hero__background">
+      <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1920&h=1080&fit=crop&q=80" 
+           alt="Speed to Value - Innovation Velocity">
+    </div>
+    <div class="ns-insight-hero__overlay"></div>
+    <div class="ns-insight-hero__content">
+      
+      <!-- Breadcrumb -->
+      <nav class="ns-insight-breadcrumb">
+        <a href="/innovation-laboratory">Innovation Laboratory</a>
+        <span class="ns-insight-breadcrumb-separator">›</span>
+        <a href="/innovation-velocity">Innovation Velocity</a>
+        <span class="ns-insight-breadcrumb-separator">›</span>
+        <span class="ns-insight-breadcrumb-current">Insight 001</span>
+      </nav>
+      
+      <!-- Title -->
+      <h1 class="ns-insight-hero__title">Speed to Value</h1>
+      <p class="ns-insight-hero__subtitle">Why Innovation Velocity Matters More Than Ever</p>
+      
+      <!-- Metadata -->
+      <div class="ns-insight-hero__meta">
+        <span class="ns-insight-hero__meta-item">10 minute read</span>
+        <span class="ns-insight-hero__meta-separator"></span>
+        <span class="ns-insight-hero__meta-item">Innovation Velocity</span>
+        <span class="ns-insight-hero__meta-separator"></span>
+        <span class="ns-insight-hero__meta-item">Published June 2026</span>
+        <span class="ns-insight-hero__meta-separator"></span>
+        <span class="ns-insight-hero__meta-item">Intermediate</span>
+      </div>
+      
+      <!-- Author -->
+      <div class="ns-insight-hero__author">
+        <span class="ns-insight-hero__author-name">Rick Daniell</span>
+        <span class="ns-insight-hero__author-title">North Star Innovation Laboratory</span>
+      </div>
+      
+    </div>
+  </section>
+  
+  <!-- Reading Content -->
+  <article class="ns-insight-reading">
+    
+    <blockquote>
+      <p>Ideas have very little value on their own. Their value emerges only when they become meaningful outcomes.</p>
+    </blockquote>
+    
+    <p>
+      Every organization has ideas. Some have thousands. Innovation workshops generate them. Employees suggest them. Customers ask for them. Leaders encourage them. Artificial intelligence now produces them at an unprecedented pace.
+    </p>
+    
+    <p>
+      Ideas are no longer the scarce resource. Execution is.
+    </p>
+    
+    <p>
+      The organizations that will lead over the next decade will not necessarily have better ideas. They will simply become better at transforming ideas into measurable value.
+    </p>
+    
+    <p>
+      That capability is what I call Innovation Velocity.
+    </p>
+    
+    <div class="ns-insight-pullquote">
+      <p class="ns-insight-pullquote__text">
+        "Innovation Velocity is not the speed at which ideas are created. It is the speed at which organizations move from curiosity to measurable impact."
+      </p>
+    </div>
+    
+    <p>
+      It measures the distance between inspiration and implementation. Between possibility and performance. Between imagination and value.
+    </p>
+    
+    <h2>The Innovation Gap</h2>
+    
+    <p>
+      One of the most interesting observations I've made throughout my career is that organizations rarely fail because they lack intelligence. They fail because they lose momentum.
+    </p>
+    
+    <p>
+      An idea is discussed. A committee is formed. Meetings are scheduled. More information is gathered. Approvals are requested. Budgets are reviewed. Priorities shift. Months pass.
+    </p>
+    
+    <p>
+      Eventually the organization concludes that innovation is difficult.
+    </p>
+    
+    <p>
+      In reality, innovation was never the problem. The organization simply allowed the distance between idea and value to become too great. Innovation slowed. Learning slowed. Confidence slowed. Momentum disappeared.
+    </p>
+    
+    <h2>Speed Creates Learning</h2>
+    
+    <p>
+      There is a common misconception that moving quickly creates unnecessary risk. In practice, I have often observed the opposite.
+    </p>
+    
+    <p>
+      Organizations that learn quickly tend to reduce risk because they discover mistakes sooner. Small experiments reveal valuable information. Rapid feedback improves decisions. Early successes build confidence.
+    </p>
+    
+    <div class="ns-insight-callout">
+      <div class="ns-insight-callout__title">Key Insight</div>
+      <div class="ns-insight-callout__content">
+        Innovation Velocity is not reckless speed. It is disciplined learning. Every experiment produces information. Every lesson improves the next decision. Every iteration shortens the journey toward value.
+      </div>
+    </div>
+    
+    <h2>Artificial Intelligence Changed the Equation</h2>
+    
+    <p>
+      Artificial intelligence has fundamentally altered the economics of innovation. Generating ideas has become almost effortless. Research that once required weeks now takes hours. Prototypes that once required months can often be created in days.
+    </p>
+    
+    <p>
+      Communication, planning, analysis, and content creation have all accelerated dramatically.
+    </p>
+    
+    <p>
+      This creates a new challenge. If ideas become abundant, then execution becomes the competitive advantage. Organizations that continue operating with traditional decision cycles will increasingly struggle to keep pace with organizations capable of learning continuously.
+    </p>
+    
+    <p>
+      Artificial intelligence increases Innovation Velocity only when organizations redesign the way they make decisions. Technology alone is never enough.
+    </p>
+    
+    <h2>Speed to Value</h2>
+    
+    <p>
+      This leads to a simple question: How long does it take for a good idea to create meaningful value?
+    </p>
+    
+    <p>
+      That period of time is what I describe as Speed to Value.
+    </p>
+    
+    <p>
+      Every unnecessary approval... Every delayed decision... Every unclear priority... Every communication breakdown... Every abandoned experiment... Increases the distance between an idea and the value it could have created.
+    </p>
+    
+    <p>
+      Reducing that distance should become one of leadership's highest priorities. Not because faster is always better. Because faster learning creates better organizations.
+    </p>
+    
+    <div class="ns-insight-framework">
+      <div class="ns-insight-framework__title">Innovation Velocity Framework</div>
+      <div class="ns-insight-framework__flow">
+        <div class="ns-insight-framework__step">Idea</div>
+        <div class="ns-insight-framework__arrow">↓</div>
+        <div class="ns-insight-framework__step">Experiment</div>
+        <div class="ns-insight-framework__arrow">↓</div>
+        <div class="ns-insight-framework__step">Learning</div>
+        <div class="ns-insight-framework__arrow">↓</div>
+        <div class="ns-insight-framework__step">Value</div>
+      </div>
+    </div>
+    
+    <h2>Measuring Innovation Velocity</h2>
+    
+    <p>
+      Innovation Velocity should not be measured by the number of ideas generated. It should be measured by indicators such as:
+    </p>
+    
+    <ul>
+      <li>Time from idea to first experiment</li>
+      <li>Time from experiment to learning</li>
+      <li>Time from learning to implementation</li>
+      <li>Time from implementation to measurable business value</li>
+    </ul>
+    
+    <p>
+      Organizations that monitor these measures begin focusing on outcomes rather than activity. That shift changes behavior.
+    </p>
+    
+    <h2>The Human Side of Innovation</h2>
+    
+    <p>
+      Innovation has never been purely technical. People determine whether ideas succeed.
+    </p>
+    
+    <p>
+      Leaders create clarity. Managers reinforce new behaviors. Teams decide whether to experiment. Customers ultimately decide whether innovation creates value.
+    </p>
+    
+    <div class="ns-insight-pullquote">
+      <p class="ns-insight-pullquote__text">
+        "Innovation Velocity is deeply connected to Change Leadership, Adoption Engineering, Community Intelligence, and Business Competitiveness with AI. These disciplines reinforce one another."
+      </p>
+    </div>
+    
+    <p>
+      Together they create environments where innovation becomes repeatable rather than accidental.
+    </p>
+    
+    <h2>Looking Forward</h2>
+    
+    <p>
+      The organizations that thrive over the next decade will not necessarily spend the most money on innovation. They will simply learn faster.
+    </p>
+    
+    <p>
+      They will test ideas earlier. They will remove unnecessary friction. They will shorten the distance between possibility and measurable value.
+    </p>
+    
+    <p>
+      Innovation Velocity is ultimately not about moving faster. It is about helping people learn, adapt, and create value with greater confidence.
+    </p>
+    
+    <p>
+      Ideas matter. Execution matters more. Learning matters most.
+    </p>
+    
+  </article>
+  
+  <!-- Key Takeaways -->
+  <section class="ns-insight-takeaways">
+    <h2 class="ns-insight-takeaways__title">Key Takeaways</h2>
+    <div class="ns-insight-takeaways__grid">
+      
+      <div class="ns-insight-takeaway-card">
+        <div class="ns-insight-takeaway-card__number">Takeaway 1</div>
+        <p class="ns-insight-takeaway-card__text">
+          Innovation Velocity measures the distance between an idea and measurable value.
+        </p>
+      </div>
+      
+      <div class="ns-insight-takeaway-card">
+        <div class="ns-insight-takeaway-card__number">Takeaway 2</div>
+        <p class="ns-insight-takeaway-card__text">
+          Speed without learning is simply activity; disciplined experimentation creates lasting progress.
+        </p>
+      </div>
+      
+      <div class="ns-insight-takeaway-card">
+        <div class="ns-insight-takeaway-card__number">Takeaway 3</div>
+        <p class="ns-insight-takeaway-card__text">
+          Artificial intelligence accelerates idea generation, but leadership and adoption determine whether those ideas create competitive advantage.
+        </p>
+      </div>
+      
+      <div class="ns-insight-takeaway-card">
+        <div class="ns-insight-takeaway-card__number">Takeaway 4</div>
+        <p class="ns-insight-takeaway-card__text">
+          Organizations that reduce the time between learning and action build a sustainable advantage.
+        </p>
+      </div>
+      
+      <div class="ns-insight-takeaway-card">
+        <div class="ns-insight-takeaway-card__number">Takeaway 5</div>
+        <p class="ns-insight-takeaway-card__text">
+          The future belongs to organizations that continuously learn faster than their competitors.
+        </p>
+      </div>
+      
+    </div>
+  </section>
+  
+  <!-- Continue Exploring -->
+  <section class="ns-insight-explore">
+    <h2 class="ns-insight-explore__title">Continue Exploring</h2>
+    <div class="ns-insight-explore__grid">
+      
+      <a href="/adoption-engineering" class="ns-insight-polaris-card">
+        <div class="ns-insight-polaris-card__image-container">
+          <img class="ns-insight-polaris-card__image" 
+               src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&h=600&fit=crop&q=80" 
+               alt="Adoption Engineering"
+               loading="lazy">
+          <div class="ns-insight-polaris-card__overlay"></div>
+        </div>
+        <div class="ns-insight-polaris-card__content">
+          <span class="ns-insight-polaris-card__category">CHANGE</span>
+          <h3 class="ns-insight-polaris-card__title">Adoption Engineering</h3>
+          <p class="ns-insight-polaris-card__description">
+            Designing change that people actually embrace.
+          </p>
+          <span class="ns-insight-polaris-card__cta">
+            Explore
+            <span>→</span>
+          </span>
+        </div>
+      </a>
+      
+      <a href="/change-leadership" class="ns-insight-polaris-card">
+        <div class="ns-insight-polaris-card__image-container">
+          <img class="ns-insight-polaris-card__image" 
+               src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=800&h=600&fit=crop&q=80" 
+               alt="Change Leadership"
+               loading="lazy">
+          <div class="ns-insight-polaris-card__overlay"></div>
+        </div>
+        <div class="ns-insight-polaris-card__content">
+          <span class="ns-insight-polaris-card__category">LEADERSHIP</span>
+          <h3 class="ns-insight-polaris-card__title">Change Leadership</h3>
+          <p class="ns-insight-polaris-card__description">
+            Leading people confidently through transformation.
+          </p>
+          <span class="ns-insight-polaris-card__cta">
+            Explore
+            <span>→</span>
+          </span>
+        </div>
+      </a>
+      
+      <a href="/business-competitiveness-ai" class="ns-insight-polaris-card">
+        <div class="ns-insight-polaris-card__image-container">
+          <img class="ns-insight-polaris-card__image" 
+               src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&h=600&fit=crop&q=80" 
+               alt="Business Competitiveness with AI"
+               loading="lazy">
+          <div class="ns-insight-polaris-card__overlay"></div>
+        </div>
+        <div class="ns-insight-polaris-card__content">
+          <span class="ns-insight-polaris-card__category">AI</span>
+          <h3 class="ns-insight-polaris-card__title">Business Competitiveness with AI</h3>
+          <p class="ns-insight-polaris-card__description">
+            Using AI to strengthen organizations and competitive advantage.
+          </p>
+          <span class="ns-insight-polaris-card__cta">
+            Explore
+            <span>→</span>
+          </span>
+        </div>
+      </a>
+      
+      <a href="/community-intelligence" class="ns-insight-polaris-card">
+        <div class="ns-insight-polaris-card__image-container">
+          <img class="ns-insight-polaris-card__image" 
+               src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=800&h=600&fit=crop&q=80" 
+               alt="Community Intelligence"
+               loading="lazy">
+          <div class="ns-insight-polaris-card__overlay"></div>
+        </div>
+        <div class="ns-insight-polaris-card__content">
+          <span class="ns-insight-polaris-card__category">COMMUNITY</span>
+          <h3 class="ns-insight-polaris-card__title">Community Intelligence</h3>
+          <p class="ns-insight-polaris-card__description">
+            Connecting people, knowledge, and organizations to strengthen communities.
+          </p>
+          <span class="ns-insight-polaris-card__cta">
+            Explore
+            <span>→</span>
+          </span>
+        </div>
+      </a>
+      
+    </div>
+  </section>
+  
+  <!-- Downloads -->
+  <section class="ns-insight-downloads">
+    <h2 class="ns-insight-downloads__title">Downloads</h2>
+    <div class="ns-insight-downloads__grid">
+      
+      <a href="#" class="ns-insight-download-card">
+        <div class="ns-insight-download-card__icon">📄</div>
+        <h3 class="ns-insight-download-card__title">Innovation Velocity White Paper</h3>
+        <span class="ns-insight-download-card__badge">Coming Soon</span>
+      </a>
+      
+      <a href="#" class="ns-insight-download-card">
+        <div class="ns-insight-download-card__icon">🗺️</div>
+        <h3 class="ns-insight-download-card__title">Innovation Velocity Framework</h3>
+        <span class="ns-insight-download-card__badge">Coming Soon</span>
+      </a>
+      
+      <a href="#" class="ns-insight-download-card">
+        <div class="ns-insight-download-card__icon">📋</div>
+        <h3 class="ns-insight-download-card__title">Innovation Velocity Assessment</h3>
+        <span class="ns-insight-download-card__badge">Coming Soon</span>
+      </a>
+      
+    </div>
+  </section>
+  
+  <!-- AI Discussion -->
+  <section class="ns-insight-ai">
+    <div class="ns-insight-ai__container">
+      <div class="ns-insight-ai__icon">⭐</div>
+      <h2 class="ns-insight-ai__title">Discuss this Insight</h2>
+      <p class="ns-insight-ai__subtitle">Coming Soon</p>
+      <p class="ns-insight-ai__description">
+        Soon you'll be able to discuss this Insight with the Innovation Laboratory AI companion.
+      </p>
+    </div>
+  </section>
+  
+  <!-- Footer -->
+  <footer class="ns-insight-footer">
+    <div class="ns-insight-footer__title">Return to:</div>
+    <div class="ns-insight-footer__links">
+      <a href="/innovation-velocity" class="ns-insight-footer__link">Innovation Velocity</a>
+      <a href="/areas-of-exploration" class="ns-insight-footer__link">Areas of Exploration</a>
+      <a href="/innovation-laboratory" class="ns-insight-footer__link">Innovation Laboratory</a>
+    </div>
+  </footer>
+  
+</div>
+
+<!-- Reading Progress Script -->
+<script>
+  (function() {
+    const progressBar = document.getElementById('readingProgress');
+    if (!progressBar) return;
+    
+    function updateProgress() {
+      const windowHeight = window.innerHeight;
+      const documentHeight = document.documentElement.scrollHeight - windowHeight;
+      const scrolled = window.scrollY;
+      const progress = (scrolled / documentHeight) * 100;
+      progressBar.style.width = progress + '%';
+    }
+    
+    window.addEventListener('scroll', updateProgress);
+    window.addEventListener('resize', updateProgress);
+    updateProgress();
+  })();
+</script>

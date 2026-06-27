@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>North Star Innovation Laboratory - Landing Page Preview</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #0a0a0a;
+    }
+  </style>
+</head>
+<body>
+
+<!-- PASTE LANDING PAGE CODE BELOW -->
+<!-- 
+  NORTH STAR INNOVATION LAB - LANDING PAGE
+  Squarespace Code Block - Ready to Copy & Paste
+  
+  INSTRUCTIONS:
+  1. Copy this entire file
+  2. In Squarespace, add a Code Block
+  3. Paste this code
+  4. Replace placeholder images with custom North Star artwork:
+     - Innovation Velocity: Conceptual visualization of acceleration/momentum
+     - Community Intelligence: Network/connection visualization
+     - AI in Practice: Abstract AI/technology visualization
+     (Current images are temporary placeholders)
+  5. Update URLs to match your Squarespace structure
+  6. Save and publish
+  
+  Sprint 2.1 - Experience refinement complete.
+  The cinematic entrance to the Innovation Lab.
+-->
+
+<style>
+  /* Reset for Code Block */
+  .ns-landing * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  /* Landing Container */
+  .ns-landing {
+    width: 100%;
+    background-color: #0a0a0a;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    overflow: hidden;
+  }
+  
+  /* ============================================
+     HERO SECTION
+     ============================================ */
+  
+  .ns-hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 120px 40px 80px;
+    overflow: hidden;
+  }
+  
+  /* Hero Background */
+  .ns-hero__background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 0;
+  }
+  
+  .ns-hero__background::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(
+      ellipse at center,
+      rgba(212, 175, 55, 0.08) 0%,
+      transparent 60%
+    );
+    pointer-events: none;
+  }
+  
+  .ns-hero__background::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(10, 10, 10, 0.3) 0%,
+      rgba(10, 10, 10, 0.8) 70%,
+      rgba(10, 10, 10, 1) 100%
+    );
+  }
+  
+  /* Hero Content */
+  .ns-hero__content {
+    position: relative;
+    z-index: 1;
+    max-width: 900px;
+    text-align: center;
+    animation: heroFadeIn 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  @keyframes heroFadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(40px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  /* Hero Badge */
+  .ns-hero__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 20px;
+    background-color: rgba(212, 175, 55, 0.1);
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    border-radius: 24px;
+    color: #D4AF37;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    margin-bottom: 32px;
+    animation: heroFadeIn 1.2s cubic-bezier(0.4, 0, 0.2, 1) 0.1s backwards;
+  }
+  
+  .badge-icon {
+    font-size: 16px;
+  }
+  
+  /* Hero Title */
+  .ns-hero__title {
+    font-size: clamp(40px, 7vw, 72px);
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    margin-bottom: 24px;
+    animation: heroFadeIn 1.2s cubic-bezier(0.4, 0, 0.2, 1) 0.2s backwards;
+  }
+  
+  /* Hero Tagline */
+  .ns-hero__tagline {
+    font-size: clamp(20px, 3vw, 28px);
+    font-weight: 500;
+    color: #D4AF37;
+    line-height: 1.4;
+    margin-bottom: 24px;
+    animation: heroFadeIn 1.2s cubic-bezier(0.4, 0, 0.2, 1) 0.3s backwards;
+  }
+  
+  /* Hero Description */
+  .ns-hero__description {
+    font-size: clamp(16px, 2vw, 18px);
+    color: #b0b0b0;
+    line-height: 1.7;
+    max-width: 700px;
+    margin: 0 auto 48px;
+    animation: heroFadeIn 1.2s cubic-bezier(0.4, 0, 0.2, 1) 0.4s backwards;
+  }
+  
+  /* Hero Actions */
+  .ns-hero__actions {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+    animation: heroFadeIn 1.2s cubic-bezier(0.4, 0, 0.2, 1) 0.5s backwards;
+  }
+  
+  .ns-hero-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 32px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    border: none;
+  }
+  
+  .ns-hero-button--primary {
+    background-color: #D4AF37;
+    color: #0a0a0a;
+    box-shadow: 0 8px 24px rgba(212, 175, 55, 0.2);
+  }
+  
+  .ns-hero-button--primary:hover {
+    background-color: #E5C047;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 32px rgba(212, 175, 55, 0.3);
+  }
+  
+  .ns-hero-button--secondary {
+    background-color: transparent;
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+  
+  .ns-hero-button--secondary:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+    border-color: rgba(212, 175, 55, 0.4);
+    transform: translateY(-2px);
+  }
+  
+  .button-arrow {
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .ns-hero-button:hover .button-arrow {
+    transform: translateX(4px);
+  }
+  
+  /* Scroll Indicator */
+  .ns-hero__scroll {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: rgba(255, 255, 255, 0.3);
+    font-size: 13px;
+    animation: scrollBounce 2s ease-in-out infinite;
+  }
+  
+  @keyframes scrollBounce {
+    0%, 100% {
+      transform: translateX(-50%) translateY(0);
+    }
+    50% {
+      transform: translateX(-50%) translateY(8px);
+    }
+  }
+  
+  .scroll-arrow {
+    font-size: 20px;
+  }
+  
+  /* ============================================
+     FEATURED PREVIEW SECTION
+     ============================================ */
+  
+  .ns-featured {
+    position: relative;
+    padding: 80px 40px 120px;
+    background: linear-gradient(
+      180deg,
+      #0a0a0a 0%,
+      #121212 50%,
+      #0a0a0a 100%
+    );
+  }
+  
+  .ns-featured__header {
+    text-align: center;
+    margin-bottom: 64px;
+  }
+  
+  .ns-featured__label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #D4AF37;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 16px;
+  }
+  
+  .ns-featured__title {
+    font-size: clamp(32px, 5vw, 48px);
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+  
+  /* Featured Grid */
+  .ns-featured__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+  
+  /* Featured Card (Polaris Card variant) */
+  .ns-featured-card {
+    position: relative;
+    display: block;
+    background-color: #1a1a1a;
+    border-radius: 16px;
+    overflow: hidden;
+    text-decoration: none;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  
+  .ns-featured-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(212, 175, 55, 0.3);
+    border-color: rgba(212, 175, 55, 0.4);
+  }
+  
+  /* Card Image Container */
+  .ns-featured-card__image-container {
+    position: relative;
+    width: 100%;
+    padding-top: 66.67%; /* 3:2 aspect ratio */
+    overflow: hidden;
+    background-color: #242424;
+  }
+  
+  .ns-featured-card__image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .ns-featured-card:hover .ns-featured-card__image {
+    transform: scale(1.08);
+  }
+  
+  /* Card Overlay */
+  .ns-featured-card__overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(10, 10, 10, 0) 0%,
+      rgba(10, 10, 10, 0.4) 50%,
+      rgba(10, 10, 10, 0.95) 100%
+    );
+    pointer-events: none;
+    transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .ns-featured-card:hover .ns-featured-card__overlay {
+    opacity: 0.85;
+  }
+  
+  /* Card Content */
+  .ns-featured-card__content {
+    padding: 28px 24px;
+  }
+  
+  .ns-featured-card__title {
+    font-size: 22px;
+    font-weight: 600;
+    color: #ffffff;
+    line-height: 1.3;
+    margin-bottom: 12px;
+    letter-spacing: -0.01em;
+  }
+  
+  .ns-featured-card__description {
+    font-size: 15px;
+    color: #b0b0b0;
+    line-height: 1.6;
+    margin-bottom: 20px;
+  }
+  
+  .ns-featured-card__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #D4AF37;
+    transition: gap 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .ns-featured-card:hover .ns-featured-card__cta {
+    gap: 12px;
+  }
+  
+  .cta-arrow {
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .ns-featured-card:hover .cta-arrow {
+    transform: translateX(4px);
+  }
+  
+  /* ============================================
+     RESPONSIVE DESIGN
+     ============================================ */
+  
+  @media (max-width: 1200px) {
+    .ns-hero {
+      padding: 100px 32px 64px;
+    }
+    
+    .ns-featured {
+      padding: 64px 32px 100px;
+    }
+    
+    .ns-featured__grid {
+      gap: 24px;
+    }
+  }
+  
+  @media (max-width: 900px) {
+    .ns-featured__grid {
+      grid-template-columns: 1fr;
+      max-width: 600px;
+    }
+    
+    .ns-hero {
+      min-height: 90vh;
+    }
+  }
+  
+  @media (max-width: 600px) {
+    .ns-hero {
+      padding: 80px 20px 48px;
+      min-height: 85vh;
+    }
+    
+    .ns-hero__badge {
+      font-size: 12px;
+      padding: 6px 16px;
+    }
+    
+    .ns-hero__description {
+      font-size: 16px;
+    }
+    
+    .ns-hero__actions {
+      flex-direction: column;
+      width: 100%;
+    }
+    
+    .ns-hero-button {
+      width: 100%;
+      justify-content: center;
+    }
+    
+    .ns-featured {
+      padding: 48px 20px 80px;
+    }
+    
+    .ns-featured__header {
+      margin-bottom: 40px;
+    }
+    
+    .ns-featured__grid {
+      gap: 20px;
+    }
+    
+    .ns-featured-card__content {
+      padding: 24px 20px;
+    }
+    
+    .ns-hero__scroll {
+      display: none;
+    }
+    
+    .ns-insight {
+      padding: 48px 20px;
+    }
+    
+    .ns-insight__placeholder {
+      padding: 60px 24px;
+    }
+    
+    .ns-ai-preview {
+      padding: 48px 20px 64px;
+    }
+  }
+  
+  /* ============================================
+     LATEST INSIGHT SECTION
+     ============================================ */
+  
+  .ns-insight {
+    padding: 80px 40px;
+    background-color: #0a0a0a;
+  }
+  
+  .ns-insight__header {
+    text-align: center;
+    margin-bottom: 48px;
+  }
+  
+  .ns-insight__title {
+    font-size: clamp(32px, 5vw, 42px);
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+  
+  .ns-insight__placeholder {
+    max-width: 800px;
+    margin: 0 auto;
+    background-color: #1a1a1a;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 80px 40px;
+    text-align: center;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .ns-insight__placeholder:hover {
+    border-color: rgba(212, 175, 55, 0.2);
+    background-color: #1f1f1f;
+  }
+  
+  .ns-insight__placeholder-icon {
+    font-size: 48px;
+    margin-bottom: 24px;
+    opacity: 0.3;
+  }
+  
+  .ns-insight__placeholder-text {
+    font-size: 18px;
+    font-weight: 500;
+    color: #808080;
+    letter-spacing: 0.05em;
+  }
+  
+  /* ============================================
+     ASK THE INNOVATION LAB SECTION
+     ============================================ */
+  
+  .ns-ai-preview {
+    padding: 80px 40px 100px;
+    background: linear-gradient(
+      180deg,
+      #0a0a0a 0%,
+      #0f0f0f 50%,
+      #0a0a0a 100%
+    );
+  }
+  
+  .ns-ai-preview__content {
+    max-width: 700px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  
+  .ns-ai-preview__icon {
+    font-size: 56px;
+    margin-bottom: 24px;
+    opacity: 0.4;
+  }
+  
+  .ns-ai-preview__title {
+    font-size: clamp(28px, 4vw, 40px);
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    margin-bottom: 16px;
+  }
+  
+  .ns-ai-preview__subtitle {
+    font-size: 16px;
+    font-weight: 500;
+    color: #D4AF37;
+    letter-spacing: 0.05em;
+    margin-bottom: 24px;
+  }
+  
+  .ns-ai-preview__description {
+    font-size: 15px;
+    color: #808080;
+    line-height: 1.7;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+  
+  /* ============================================
+     REDUCED MOTION
+     ============================================ */
+  
+  @media (prefers-reduced-motion: reduce) {
+    .ns-hero__content,
+    .ns-hero__badge,
+    .ns-hero__title,
+    .ns-hero__tagline,
+    .ns-hero__description,
+    .ns-hero__actions {
+      animation: none;
+    }
+    
+    .ns-hero__scroll {
+      animation: none;
+    }
+    
+    .ns-hero-button,
+    .ns-featured-card,
+    .ns-featured-card__image,
+    .ns-featured-card__overlay,
+    .ns-featured-card__cta,
+    .button-arrow,
+    .cta-arrow {
+      transition: none;
+    }
+    
+    .ns-hero-button:hover,
+    .ns-featured-card:hover {
+      transform: none;
+    }
+    
+    .ns-featured-card:hover .ns-featured-card__image {
+      transform: none;
+    }
+  }
+</style>
+
+<div class="ns-landing">
+  
+  <!-- ============================================
+       HERO SECTION
+       ============================================ -->
+  
+  <section class="ns-hero">
+    <div class="ns-hero__background"></div>
+    
+    <div class="ns-hero__content">
+      <div class="ns-hero__badge">
+        <span class="badge-icon">★</span>
+        <span>Innovation Laboratory</span>
+      </div>
+      
+      <h1 class="ns-hero__title">
+        North Star Innovation Laboratory
+      </h1>
+      
+      <p class="ns-hero__tagline">
+        Ideas worth testing. Lessons worth sharing.
+      </p>
+      
+      <p class="ns-hero__description">
+        We explore emerging ideas, test practical applications, and share insights that help 
+        organizations, communities, and leaders navigate a rapidly changing world.
+      </p>
+      
+      <div class="ns-hero__actions">
+        <a href="/innovation-laboratory" class="ns-hero-button ns-hero-button--primary">
+          Enter the Innovation Lab
+          <span class="button-arrow">→</span>
+        </a>
+        <a href="/experiments" class="ns-hero-button ns-hero-button--secondary">
+          Latest Experiments
+        </a>
+      </div>
+    </div>
+    
+    <div class="ns-hero__scroll">
+      <span class="scroll-text">Explore</span>
+      <span class="scroll-arrow">↓</span>
+    </div>
+  </section>
+  
+  <!-- ============================================
+       FEATURED PREVIEW SECTION
+       ============================================ -->
+  
+  <section class="ns-featured" id="featured">
+    <div class="ns-featured__header">
+      <div class="ns-featured__label">Featured Explorations</div>
+      <h2 class="ns-featured__title">Current Explorations</h2>
+    </div>
+    
+    <div class="ns-featured__grid">
+      
+      <!-- Featured Card 1: Innovation Velocity -->
+      <a href="/innovation-velocity" class="ns-featured-card">
+        <div class="ns-featured-card__image-container">
+          <img class="ns-featured-card__image" 
+               src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800&h=600&fit=crop&q=80" 
+               alt="Innovation velocity visualization"
+               loading="lazy">
+          <div class="ns-featured-card__overlay"></div>
+        </div>
+        <div class="ns-featured-card__content">
+          <h3 class="ns-featured-card__title">Innovation Velocity</h3>
+          <p class="ns-featured-card__description">
+            Turning ideas into action by accelerating the journey from concept to measurable impact.
+          </p>
+          <span class="ns-featured-card__cta">
+            Explore
+            <span class="cta-arrow">→</span>
+          </span>
+        </div>
+      </a>
+      
+      <!-- Featured Card 2: Community Intelligence -->
+      <a href="/community-intelligence" class="ns-featured-card">
+        <div class="ns-featured-card__image-container">
+          <img class="ns-featured-card__image" 
+               src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&h=600&fit=crop&q=80" 
+               alt="Community intelligence and collaboration"
+               loading="lazy">
+          <div class="ns-featured-card__overlay"></div>
+        </div>
+        <div class="ns-featured-card__content">
+          <h3 class="ns-featured-card__title">Community Intelligence</h3>
+          <p class="ns-featured-card__description">
+            Connecting people, knowledge, and organizations to build stronger communities and better decisions.
+          </p>
+          <span class="ns-featured-card__cta">
+            Explore
+            <span class="cta-arrow">→</span>
+          </span>
+        </div>
+      </a>
+      
+      <!-- Featured Card 3: AI in Practice -->
+      <a href="/business-competitiveness-ai" class="ns-featured-card">
+        <div class="ns-featured-card__image-container">
+          <img class="ns-featured-card__image" 
+               src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&h=600&fit=crop&q=80" 
+               alt="Artificial intelligence in practical application"
+               loading="lazy">
+          <div class="ns-featured-card__overlay"></div>
+        </div>
+        <div class="ns-featured-card__content">
+          <h3 class="ns-featured-card__title">AI in Practice</h3>
+          <p class="ns-featured-card__description">
+            Exploring practical applications of AI that enhance leadership, productivity, and organizational performance.
+          </p>
+          <span class="ns-featured-card__cta">
+            Explore
+            <span class="cta-arrow">→</span>
+          </span>
+        </div>
+      </a>
+      
+    </div>
+  </section>
+  
+  <!-- ============================================
+       LATEST INSIGHT SECTION
+       ============================================ -->
+  
+  <section class="ns-insight">
+    <div class="ns-insight__header">
+      <h2 class="ns-insight__title">Latest Insight</h2>
+    </div>
+    
+    <div class="ns-insight__placeholder">
+      <div class="ns-insight__placeholder-icon">✦</div>
+      <div class="ns-insight__placeholder-text">Coming Soon</div>
+    </div>
+  </section>
+  
+  <!-- ============================================
+       ASK THE INNOVATION LAB SECTION
+       ============================================ -->
+  
+  <section class="ns-ai-preview">
+    <div class="ns-ai-preview__content">
+      <div class="ns-ai-preview__icon">★</div>
+      <h2 class="ns-ai-preview__title">Ask the Innovation Lab</h2>
+      <div class="ns-ai-preview__subtitle">Coming Soon</div>
+      <p class="ns-ai-preview__description">
+        An intelligent knowledge agent to help you explore our research, experiments, and insights.
+      </p>
+    </div>
+  </section>
+  
+</div>
+
+</body>
+</html>

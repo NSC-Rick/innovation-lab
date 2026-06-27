@@ -1,0 +1,1182 @@
+<!-- 
+  NORTH STAR INNOVATION LAB - ADOPTION ENGINEERING
+  Squarespace Code Block - Ready to Copy & Paste
+  
+  INSTRUCTIONS:
+  1. Copy this entire file
+  2. In Squarespace, add a Code Block
+  3. Paste this code
+  4. Save and publish
+  
+  Sprint 3.3 - Designing change that people actually embrace.
+-->
+
+<style>
+  /* Reset */
+  .ns-ae * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  /* Container */
+  .ns-ae {
+    width: 100%;
+    background-color: rgba(10, 10, 10, 0.15);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    overflow: hidden;
+  }
+  
+  /* Breadcrumb */
+  .ns-ae-breadcrumb {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 24px 40px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    color: #808080;
+  }
+  
+  .ns-ae-breadcrumb a {
+    color: #808080;
+    text-decoration: none;
+    transition: color 0.3s ease;
+  }
+  
+  .ns-ae-breadcrumb a:hover {
+    color: #D4AF37;
+  }
+  
+  .ns-ae-breadcrumb-separator {
+    color: #404040;
+  }
+  
+  .ns-ae-breadcrumb-current {
+    color: #D4AF37;
+  }
+  
+  /* Hero Section */
+  .ns-ae-hero {
+    position: relative;
+    width: 100%;
+    min-height: 70vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  
+  .ns-ae-hero__background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+  }
+  
+  .ns-ae-hero__background img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  
+  .ns-ae-hero__overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      180deg,
+      rgba(10, 10, 10, 0.7) 0%,
+      rgba(10, 10, 10, 0.85) 100%
+    );
+    z-index: 1;
+  }
+  
+  .ns-ae-hero__content {
+    position: relative;
+    z-index: 2;
+    max-width: 900px;
+    padding: 80px 40px;
+    text-align: center;
+  }
+  
+  .ns-ae-hero__title {
+    font-size: clamp(48px, 8vw, 80px);
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    margin-bottom: 24px;
+  }
+  
+  .ns-ae-hero__tagline {
+    font-size: clamp(20px, 3vw, 28px);
+    font-weight: 500;
+    color: #D4AF37;
+    line-height: 1.4;
+    margin-bottom: 32px;
+  }
+  
+  .ns-ae-hero__intro {
+    font-size: clamp(16px, 2vw, 20px);
+    color: #b0b0b0;
+    line-height: 1.7;
+    max-width: 700px;
+    margin: 0 auto 40px;
+  }
+  
+  .ns-ae-hero__ctas {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  
+  .ns-ae-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 32px;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+  
+  .ns-ae-btn--primary {
+    background: #D4AF37;
+    color: #0a0a0a;
+  }
+  
+  .ns-ae-btn--primary:hover {
+    background: #e5c158;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(212, 175, 55, 0.3);
+  }
+  
+  .ns-ae-btn--secondary {
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+  }
+  
+  .ns-ae-btn--secondary:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(212, 175, 55, 0.4);
+    transform: translateY(-2px);
+  }
+  
+  /* Section Base */
+  .ns-ae-section {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 100px 40px;
+  }
+  
+  .ns-ae-section--compact {
+    padding: 80px 40px;
+  }
+  
+  .ns-ae-section-header {
+    text-align: center;
+    margin-bottom: 64px;
+  }
+  
+  .ns-ae-section-title {
+    font-size: clamp(36px, 5vw, 48px);
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    margin-bottom: 16px;
+  }
+  
+  .ns-ae-section-subtitle {
+    font-size: clamp(16px, 2vw, 20px);
+    color: #a0a0a0;
+    line-height: 1.6;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+  
+  /* Journey Flow */
+  .ns-ae-journey {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  
+  .ns-ae-journey-step {
+    width: 100%;
+    background: rgba(26, 26, 26, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 24px 32px;
+    text-align: center;
+    transition: all 0.3s ease;
+  }
+  
+  .ns-ae-journey-step:hover {
+    border-color: rgba(212, 175, 55, 0.3);
+    transform: translateX(8px);
+  }
+  
+  .ns-ae-journey-label {
+    font-size: 20px;
+    font-weight: 600;
+    color: #D4AF37;
+    margin-bottom: 8px;
+  }
+  
+  .ns-ae-journey-description {
+    font-size: 16px;
+    color: #a0a0a0;
+    line-height: 1.6;
+  }
+  
+  .ns-ae-journey-arrow {
+    font-size: 32px;
+    color: #D4AF37;
+  }
+  
+  /* Insight Cards */
+  .ns-ae-insights {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  
+  .ns-ae-insight-card {
+    background: rgba(26, 26, 26, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 32px 28px;
+    transition: all 0.3s ease;
+  }
+  
+  .ns-ae-insight-card:hover {
+    border-color: rgba(212, 175, 55, 0.3);
+    transform: translateY(-2px);
+  }
+  
+  .ns-ae-insight-icon {
+    font-size: 32px;
+    margin-bottom: 16px;
+  }
+  
+  .ns-ae-insight-title {
+    font-size: 20px;
+    font-weight: 600;
+    color: #ffffff;
+    margin-bottom: 12px;
+  }
+  
+  .ns-ae-insight-description {
+    font-size: 15px;
+    color: #a0a0a0;
+    line-height: 1.6;
+  }
+  
+  /* Framework Visual */
+  .ns-ae-framework {
+    max-width: 800px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  
+  .ns-ae-framework-stage {
+    background: rgba(26, 26, 26, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-left: 4px solid #D4AF37;
+    border-radius: 12px;
+    padding: 28px 32px;
+    transition: all 0.3s ease;
+  }
+  
+  .ns-ae-framework-stage:hover {
+    border-left-color: #e5c158;
+    transform: translateX(8px);
+    background: rgba(26, 26, 26, 0.8);
+  }
+  
+  .ns-ae-framework-number {
+    font-size: 14px;
+    font-weight: 600;
+    color: #D4AF37;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 8px;
+  }
+  
+  .ns-ae-framework-title {
+    font-size: 24px;
+    font-weight: 600;
+    color: #ffffff;
+    margin-bottom: 12px;
+  }
+  
+  .ns-ae-framework-description {
+    font-size: 16px;
+    color: #a0a0a0;
+    line-height: 1.6;
+  }
+  
+  .ns-ae-framework-arrow {
+    text-align: center;
+    font-size: 24px;
+    color: #D4AF37;
+  }
+  
+  /* Question Cards */
+  .ns-ae-questions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 28px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  
+  .ns-ae-question-card {
+    background: rgba(26, 26, 26, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 32px 28px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+  
+  .ns-ae-question-card:hover {
+    border-color: rgba(212, 175, 55, 0.4);
+    background: rgba(26, 26, 26, 0.8);
+  }
+  
+  .ns-ae-question-icon {
+    font-size: 28px;
+    margin-bottom: 16px;
+  }
+  
+  .ns-ae-question-text {
+    font-size: 18px;
+    font-weight: 500;
+    color: #ffffff;
+    line-height: 1.5;
+  }
+  
+  /* Toolkit Cards */
+  .ns-ae-toolkit {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  
+  .ns-ae-toolkit-card {
+    background: rgba(26, 26, 26, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 32px 28px;
+    text-align: center;
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+  
+  .ns-ae-toolkit-card:hover {
+    border-color: rgba(212, 175, 55, 0.4);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  }
+  
+  .ns-ae-toolkit-icon {
+    font-size: 40px;
+    margin-bottom: 20px;
+  }
+  
+  .ns-ae-toolkit-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #ffffff;
+    margin-bottom: 12px;
+  }
+  
+  .ns-ae-toolkit-badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    color: #D4AF37;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 6px 12px;
+    background: rgba(212, 175, 55, 0.1);
+    border-radius: 4px;
+  }
+  
+  /* Signals Dashboard */
+  .ns-ae-signals {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  
+  .ns-ae-signal-tile {
+    background: rgba(26, 26, 26, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 32px 24px;
+    text-align: center;
+    transition: all 0.3s ease;
+  }
+  
+  .ns-ae-signal-tile:hover {
+    border-color: rgba(212, 175, 55, 0.3);
+    transform: translateY(-2px);
+  }
+  
+  .ns-ae-signal-icon {
+    font-size: 36px;
+    margin-bottom: 16px;
+  }
+  
+  .ns-ae-signal-label {
+    font-size: 18px;
+    font-weight: 600;
+    color: #ffffff;
+    margin-bottom: 12px;
+  }
+  
+  .ns-ae-signal-bar {
+    width: 100%;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 8px;
+  }
+  
+  .ns-ae-signal-progress {
+    height: 100%;
+    background: linear-gradient(90deg, #D4AF37 0%, #e5c158 100%);
+    border-radius: 4px;
+    transition: width 0.3s ease;
+  }
+  
+  .ns-ae-signal-status {
+    font-size: 13px;
+    color: #a0a0a0;
+  }
+  
+  /* Polaris Cards */
+  .ns-ae-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 32px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  
+  .ns-ae-polaris-card {
+    background: rgba(26, 26, 26, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    overflow: hidden;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    display: block;
+  }
+  
+  .ns-ae-polaris-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(212, 175, 55, 0.4);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+  }
+  
+  .ns-ae-polaris-card__image-container {
+    position: relative;
+    width: 100%;
+    height: 220px;
+    overflow: hidden;
+  }
+  
+  .ns-ae-polaris-card__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+  
+  .ns-ae-polaris-card:hover .ns-ae-polaris-card__image {
+    transform: scale(1.05);
+  }
+  
+  .ns-ae-polaris-card__overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      180deg,
+      rgba(10, 10, 10, 0) 0%,
+      rgba(10, 10, 10, 0.6) 100%
+    );
+  }
+  
+  .ns-ae-polaris-card__content {
+    padding: 28px 24px;
+  }
+  
+  .ns-ae-polaris-card__category {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: #D4AF37;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 12px;
+  }
+  
+  .ns-ae-polaris-card__title {
+    font-size: 22px;
+    font-weight: 600;
+    color: #ffffff;
+    line-height: 1.3;
+    margin-bottom: 12px;
+  }
+  
+  .ns-ae-polaris-card__description {
+    font-size: 15px;
+    color: #a0a0a0;
+    line-height: 1.6;
+    margin-bottom: 16px;
+  }
+  
+  .ns-ae-polaris-card__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #D4AF37;
+    transition: gap 0.3s ease;
+  }
+  
+  .ns-ae-polaris-card:hover .ns-ae-polaris-card__cta {
+    gap: 12px;
+  }
+  
+  /* AI Preview */
+  .ns-ae-preview {
+    max-width: 800px;
+    margin: 0 auto;
+    background: rgba(26, 26, 26, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    padding: 60px 48px;
+    text-align: center;
+  }
+  
+  .ns-ae-preview-icon {
+    font-size: 56px;
+    margin-bottom: 24px;
+  }
+  
+  .ns-ae-preview-title {
+    font-size: 32px;
+    font-weight: 600;
+    color: #ffffff;
+    margin-bottom: 16px;
+  }
+  
+  .ns-ae-preview-subtitle {
+    font-size: 16px;
+    font-weight: 600;
+    color: #D4AF37;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 20px;
+  }
+  
+  .ns-ae-preview-description {
+    font-size: 18px;
+    color: #a0a0a0;
+    line-height: 1.7;
+  }
+  
+  /* Responsive */
+  @media (max-width: 768px) {
+    .ns-ae-hero {
+      min-height: 60vh;
+    }
+    
+    .ns-ae-hero__content {
+      padding: 60px 24px;
+    }
+    
+    .ns-ae-section {
+      padding: 60px 24px;
+    }
+    
+    .ns-ae-section--compact {
+      padding: 48px 24px;
+    }
+    
+    .ns-ae-breadcrumb {
+      padding: 20px 24px;
+    }
+    
+    .ns-ae-hero__ctas {
+      flex-direction: column;
+      align-items: center;
+    }
+    
+    .ns-ae-btn {
+      width: 100%;
+      max-width: 300px;
+      justify-content: center;
+    }
+    
+    .ns-ae-insights,
+    .ns-ae-questions,
+    .ns-ae-toolkit,
+    .ns-ae-signals,
+    .ns-ae-cards-grid {
+      grid-template-columns: 1fr;
+    }
+    
+    .ns-ae-preview {
+      padding: 40px 28px;
+    }
+  }
+  
+  /* Reduced Motion */
+  @media (prefers-reduced-motion: reduce) {
+    .ns-ae-btn,
+    .ns-ae-journey-step,
+    .ns-ae-insight-card,
+    .ns-ae-framework-stage,
+    .ns-ae-question-card,
+    .ns-ae-toolkit-card,
+    .ns-ae-signal-tile,
+    .ns-ae-polaris-card,
+    .ns-ae-polaris-card__image,
+    .ns-ae-signal-progress {
+      transition: none;
+    }
+    
+    .ns-ae-btn:hover,
+    .ns-ae-journey-step:hover,
+    .ns-ae-framework-stage:hover,
+    .ns-ae-toolkit-card:hover,
+    .ns-ae-polaris-card:hover {
+      transform: none;
+    }
+    
+    .ns-ae-polaris-card:hover .ns-ae-polaris-card__image {
+      transform: none;
+    }
+  }
+</style>
+
+<div class="ns-ae">
+  
+  <!-- Breadcrumb -->
+  <nav class="ns-ae-breadcrumb">
+    <a href="/">Home</a>
+    <span class="ns-ae-breadcrumb-separator">›</span>
+    <a href="/innovation-laboratory">Innovation Laboratory</a>
+    <span class="ns-ae-breadcrumb-separator">›</span>
+    <a href="/areas-of-exploration">Areas of Exploration</a>
+    <span class="ns-ae-breadcrumb-separator">›</span>
+    <span class="ns-ae-breadcrumb-current">Adoption Engineering</span>
+  </nav>
+  
+  <!-- Hero Section -->
+  <section class="ns-ae-hero">
+    <div class="ns-ae-hero__background">
+      <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=1920&h=1080&fit=crop&q=80" 
+           alt="People moving toward a future state with technology supporting the journey">
+    </div>
+    <div class="ns-ae-hero__overlay"></div>
+    <div class="ns-ae-hero__content">
+      <h1 class="ns-ae-hero__title">Adoption Engineering</h1>
+      <p class="ns-ae-hero__tagline">Designing change that people actually embrace.</p>
+      <p class="ns-ae-hero__intro">
+        Adoption does not happen because a project goes live. It happens when people understand the change, trust the direction, feel supported, and can confidently use new ways of working. Adoption Engineering focuses on designing those conditions intentionally.
+      </p>
+      <div class="ns-ae-hero__ctas">
+        <a href="#framework" class="ns-ae-btn ns-ae-btn--primary">
+          Explore the Framework
+          <span>→</span>
+        </a>
+        <a href="#tools" class="ns-ae-btn ns-ae-btn--secondary">
+          Adoption Tools
+        </a>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Section 1: What is Adoption Engineering? -->
+  <section class="ns-ae-section">
+    <div class="ns-ae-section-header">
+      <h2 class="ns-ae-section-title">What is Adoption Engineering?</h2>
+      <p class="ns-ae-section-subtitle">
+        Adoption is not an afterthought or a communication plan. It is a design discipline that intentionally creates the conditions for people to embrace change.
+      </p>
+    </div>
+    
+    <div class="ns-ae-journey">
+      <div class="ns-ae-journey-step">
+        <div class="ns-ae-journey-label">Need</div>
+        <p class="ns-ae-journey-description">Identify the real problem and why change matters</p>
+      </div>
+      <div class="ns-ae-journey-arrow">↓</div>
+      <div class="ns-ae-journey-step">
+        <div class="ns-ae-journey-label">Understanding</div>
+        <p class="ns-ae-journey-description">Help people see the purpose and direction clearly</p>
+      </div>
+      <div class="ns-ae-journey-arrow">↓</div>
+      <div class="ns-ae-journey-step">
+        <div class="ns-ae-journey-label">Readiness</div>
+        <p class="ns-ae-journey-description">Prepare people emotionally and practically for the shift</p>
+      </div>
+      <div class="ns-ae-journey-arrow">↓</div>
+      <div class="ns-ae-journey-step">
+        <div class="ns-ae-journey-label">Enablement</div>
+        <p class="ns-ae-journey-description">Provide tools, training, and support at the right time</p>
+      </div>
+      <div class="ns-ae-journey-arrow">↓</div>
+      <div class="ns-ae-journey-step">
+        <div class="ns-ae-journey-label">Behavior</div>
+        <p class="ns-ae-journey-description">Make it easy for people to use new ways of working</p>
+      </div>
+      <div class="ns-ae-journey-arrow">↓</div>
+      <div class="ns-ae-journey-step">
+        <div class="ns-ae-journey-label">Reinforcement</div>
+        <p class="ns-ae-journey-description">Recognize progress and address obstacles quickly</p>
+      </div>
+      <div class="ns-ae-journey-arrow">↓</div>
+      <div class="ns-ae-journey-step">
+        <div class="ns-ae-journey-label">Sustained Value</div>
+        <p class="ns-ae-journey-description">Ensure the change becomes the new normal</p>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Section 2: Why Adoption Fails -->
+  <section class="ns-ae-section">
+    <div class="ns-ae-section-header">
+      <h2 class="ns-ae-section-title">Why Adoption Fails</h2>
+      <p class="ns-ae-section-subtitle">
+        Understanding common adoption barriers helps organizations design better change experiences.
+      </p>
+    </div>
+    
+    <div class="ns-ae-insights">
+      <div class="ns-ae-insight-card">
+        <div class="ns-ae-insight-icon">⏰</div>
+        <h3 class="ns-ae-insight-title">The change is announced too late</h3>
+        <p class="ns-ae-insight-description">
+          When people learn about change at the last moment, they feel surprised and unprepared. Early engagement builds readiness.
+        </p>
+      </div>
+      
+      <div class="ns-ae-insight-card">
+        <div class="ns-ae-insight-icon">❓</div>
+        <h3 class="ns-ae-insight-title">People do not understand the why</h3>
+        <p class="ns-ae-insight-description">
+          Without clear purpose, change feels arbitrary. People need to understand not just what is changing, but why it matters.
+        </p>
+      </div>
+      
+      <div class="ns-ae-insight-card">
+        <div class="ns-ae-insight-icon">🎓</div>
+        <h3 class="ns-ae-insight-title">Training focuses on features instead of work</h3>
+        <p class="ns-ae-insight-description">
+          Teaching software buttons does not prepare people for real work. Training should connect new tools to actual tasks.
+        </p>
+      </div>
+      
+      <div class="ns-ae-insight-card">
+        <div class="ns-ae-insight-icon">👔</div>
+        <h3 class="ns-ae-insight-title">Managers are not equipped to reinforce the change</h3>
+        <p class="ns-ae-insight-description">
+          Frontline managers are critical to adoption success, but they often receive the least support and guidance.
+        </p>
+      </div>
+      
+      <div class="ns-ae-insight-card">
+        <div class="ns-ae-insight-icon">🔇</div>
+        <h3 class="ns-ae-insight-title">Feedback loops are weak or missing</h3>
+        <p class="ns-ae-insight-description">
+          When people cannot share concerns or ask questions, resistance grows silently. Strong feedback channels build trust.
+        </p>
+      </div>
+      
+      <div class="ns-ae-insight-card">
+        <div class="ns-ae-insight-icon">📊</div>
+        <h3 class="ns-ae-insight-title">Success is measured only at go-live</h3>
+        <p class="ns-ae-insight-description">
+          Real adoption happens after launch. Measuring only deployment ignores whether people actually use and value the change.
+        </p>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Section 3: The North Star Adoption Engineering Framework -->
+  <section class="ns-ae-section" id="framework">
+    <div class="ns-ae-section-header">
+      <h2 class="ns-ae-section-title">The North Star Adoption Engineering Framework</h2>
+      <p class="ns-ae-section-subtitle">
+        A practical model for designing change that people understand, trust, and sustain.
+      </p>
+    </div>
+    
+    <div class="ns-ae-framework">
+      <div class="ns-ae-framework-stage">
+        <div class="ns-ae-framework-number">Stage 1</div>
+        <h3 class="ns-ae-framework-title">Discover</h3>
+        <p class="ns-ae-framework-description">
+          Understand who is affected, how work will change, and what barriers exist. Map stakeholders, workflows, and readiness.
+        </p>
+      </div>
+      <div class="ns-ae-framework-arrow">↓</div>
+      
+      <div class="ns-ae-framework-stage">
+        <div class="ns-ae-framework-number">Stage 2</div>
+        <h3 class="ns-ae-framework-title">Design</h3>
+        <p class="ns-ae-framework-description">
+          Create the adoption experience intentionally. Plan communication, training, support, and reinforcement strategies.
+        </p>
+      </div>
+      <div class="ns-ae-framework-arrow">↓</div>
+      
+      <div class="ns-ae-framework-stage">
+        <div class="ns-ae-framework-number">Stage 3</div>
+        <h3 class="ns-ae-framework-title">Prepare</h3>
+        <p class="ns-ae-framework-description">
+          Build readiness before launch. Engage stakeholders, train champions, and create support resources people will actually use.
+        </p>
+      </div>
+      <div class="ns-ae-framework-arrow">↓</div>
+      
+      <div class="ns-ae-framework-stage">
+        <div class="ns-ae-framework-number">Stage 4</div>
+        <h3 class="ns-ae-framework-title">Enable</h3>
+        <p class="ns-ae-framework-description">
+          Provide just-in-time support when people need it most. Make help accessible, relevant, and easy to find.
+        </p>
+      </div>
+      <div class="ns-ae-framework-arrow">↓</div>
+      
+      <div class="ns-ae-framework-stage">
+        <div class="ns-ae-framework-number">Stage 5</div>
+        <h3 class="ns-ae-framework-title">Reinforce</h3>
+        <p class="ns-ae-framework-description">
+          Celebrate progress, address obstacles, and keep momentum strong. Ensure managers actively support the change.
+        </p>
+      </div>
+      <div class="ns-ae-framework-arrow">↓</div>
+      
+      <div class="ns-ae-framework-stage">
+        <div class="ns-ae-framework-number">Stage 6</div>
+        <h3 class="ns-ae-framework-title">Measure</h3>
+        <p class="ns-ae-framework-description">
+          Track real adoption signals—not just deployment metrics. Monitor usage, proficiency, confidence, and sustained value.
+        </p>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Section 4: Adoption Design Questions -->
+  <section class="ns-ae-section--compact">
+    <div class="ns-ae-section-header">
+      <h2 class="ns-ae-section-title">Adoption Design Questions</h2>
+      <p class="ns-ae-section-subtitle">
+        Thoughtful questions to guide your adoption strategy.
+      </p>
+    </div>
+    
+    <div class="ns-ae-questions">
+      <div class="ns-ae-question-card">
+        <div class="ns-ae-question-icon">🎯</div>
+        <p class="ns-ae-question-text">
+          What behavior actually needs to change?
+        </p>
+      </div>
+      
+      <div class="ns-ae-question-card">
+        <div class="ns-ae-question-icon">⚡</div>
+        <p class="ns-ae-question-text">
+          Who experiences the greatest disruption?
+        </p>
+      </div>
+      
+      <div class="ns-ae-question-card">
+        <div class="ns-ae-question-icon">👔</div>
+        <p class="ns-ae-question-text">
+          What must managers reinforce?
+        </p>
+      </div>
+      
+      <div class="ns-ae-question-card">
+        <div class="ns-ae-question-icon">🆘</div>
+        <p class="ns-ae-question-text">
+          Where will users get help in the moment of need?
+        </p>
+      </div>
+      
+      <div class="ns-ae-question-card">
+        <div class="ns-ae-question-icon">📊</div>
+        <p class="ns-ae-question-text">
+          How will we know adoption is real?
+        </p>
+      </div>
+      
+      <div class="ns-ae-question-card">
+        <div class="ns-ae-question-icon">🔍</div>
+        <p class="ns-ae-question-text">
+          What signals will tell us the change is sticking?
+        </p>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Section 5: Practical Adoption Tools -->
+  <section class="ns-ae-section" id="tools">
+    <div class="ns-ae-section-header">
+      <h2 class="ns-ae-section-title">Practical Adoption Tools</h2>
+      <p class="ns-ae-section-subtitle">
+        Resources to help you design and measure adoption effectively.
+      </p>
+    </div>
+    
+    <div class="ns-ae-toolkit">
+      <div class="ns-ae-toolkit-card">
+        <div class="ns-ae-toolkit-icon">📋</div>
+        <h3 class="ns-ae-toolkit-title">Adoption Readiness Assessment</h3>
+        <div class="ns-ae-toolkit-badge">Coming Soon</div>
+      </div>
+      
+      <div class="ns-ae-toolkit-card">
+        <div class="ns-ae-toolkit-icon">🗺️</div>
+        <h3 class="ns-ae-toolkit-title">Stakeholder Impact Canvas</h3>
+        <div class="ns-ae-toolkit-badge">Coming Soon</div>
+      </div>
+      
+      <div class="ns-ae-toolkit-card">
+        <div class="ns-ae-toolkit-icon">💪</div>
+        <h3 class="ns-ae-toolkit-title">Manager Reinforcement Guide</h3>
+        <div class="ns-ae-toolkit-badge">Coming Soon</div>
+      </div>
+      
+      <div class="ns-ae-toolkit-card">
+        <div class="ns-ae-toolkit-icon">🏆</div>
+        <h3 class="ns-ae-toolkit-title">Change Champion Field Notes</h3>
+        <div class="ns-ae-toolkit-badge">Coming Soon</div>
+      </div>
+      
+      <div class="ns-ae-toolkit-card">
+        <div class="ns-ae-toolkit-icon">✅</div>
+        <h3 class="ns-ae-toolkit-title">Training-to-Work Alignment Checklist</h3>
+        <div class="ns-ae-toolkit-badge">Coming Soon</div>
+      </div>
+      
+      <div class="ns-ae-toolkit-card">
+        <div class="ns-ae-toolkit-icon">📊</div>
+        <h3 class="ns-ae-toolkit-title">Adoption Metrics Dashboard</h3>
+        <div class="ns-ae-toolkit-badge">Coming Soon</div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Section 6: Adoption Signals -->
+  <section class="ns-ae-section--compact">
+    <div class="ns-ae-section-header">
+      <h2 class="ns-ae-section-title">Adoption Signals</h2>
+      <p class="ns-ae-section-subtitle">
+        Key indicators that show whether change is truly taking hold.
+      </p>
+    </div>
+    
+    <div class="ns-ae-signals">
+      <div class="ns-ae-signal-tile">
+        <div class="ns-ae-signal-icon">👁️</div>
+        <div class="ns-ae-signal-label">Awareness</div>
+        <div class="ns-ae-signal-bar">
+          <div class="ns-ae-signal-progress" style="width: 85%;"></div>
+        </div>
+        <div class="ns-ae-signal-status">People know change is coming</div>
+      </div>
+      
+      <div class="ns-ae-signal-tile">
+        <div class="ns-ae-signal-icon">💡</div>
+        <div class="ns-ae-signal-label">Understanding</div>
+        <div class="ns-ae-signal-bar">
+          <div class="ns-ae-signal-progress" style="width: 72%;"></div>
+        </div>
+        <div class="ns-ae-signal-status">People understand the why</div>
+      </div>
+      
+      <div class="ns-ae-signal-tile">
+        <div class="ns-ae-signal-icon">✨</div>
+        <div class="ns-ae-signal-label">Confidence</div>
+        <div class="ns-ae-signal-bar">
+          <div class="ns-ae-signal-progress" style="width: 68%;"></div>
+        </div>
+        <div class="ns-ae-signal-status">People feel prepared</div>
+      </div>
+      
+      <div class="ns-ae-signal-tile">
+        <div class="ns-ae-signal-icon">🚀</div>
+        <div class="ns-ae-signal-label">Usage</div>
+        <div class="ns-ae-signal-bar">
+          <div class="ns-ae-signal-progress" style="width: 61%;"></div>
+        </div>
+        <div class="ns-ae-signal-status">People are using it</div>
+      </div>
+      
+      <div class="ns-ae-signal-tile">
+        <div class="ns-ae-signal-icon">⭐</div>
+        <div class="ns-ae-signal-label">Proficiency</div>
+        <div class="ns-ae-signal-bar">
+          <div class="ns-ae-signal-progress" style="width: 54%;"></div>
+        </div>
+        <div class="ns-ae-signal-status">People are getting better</div>
+      </div>
+      
+      <div class="ns-ae-signal-tile">
+        <div class="ns-ae-signal-icon">🌱</div>
+        <div class="ns-ae-signal-label">Sustainment</div>
+        <div class="ns-ae-signal-bar">
+          <div class="ns-ae-signal-progress" style="width: 48%;"></div>
+        </div>
+        <div class="ns-ae-signal-status">Change is becoming normal</div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Section 7: Related Explorations -->
+  <section class="ns-ae-section">
+    <div class="ns-ae-section-header">
+      <h2 class="ns-ae-section-title">Related Explorations</h2>
+      <p class="ns-ae-section-subtitle">
+        Continue your journey through the Innovation Laboratory.
+      </p>
+    </div>
+    
+    <div class="ns-ae-cards-grid">
+      <a href="/change-leadership" class="ns-ae-polaris-card">
+        <div class="ns-ae-polaris-card__image-container">
+          <img class="ns-ae-polaris-card__image" 
+               src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=800&h=600&fit=crop&q=80" 
+               alt="Change Leadership"
+               loading="lazy">
+          <div class="ns-ae-polaris-card__overlay"></div>
+        </div>
+        <div class="ns-ae-polaris-card__content">
+          <span class="ns-ae-polaris-card__category">LEADERSHIP</span>
+          <h3 class="ns-ae-polaris-card__title">Change Leadership</h3>
+          <p class="ns-ae-polaris-card__description">
+            Leading people confidently through transformation.
+          </p>
+          <span class="ns-ae-polaris-card__cta">
+            Explore
+            <span>→</span>
+          </span>
+        </div>
+      </a>
+      
+      <a href="/innovation-velocity" class="ns-ae-polaris-card">
+        <div class="ns-ae-polaris-card__image-container">
+          <img class="ns-ae-polaris-card__image" 
+               src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800&h=600&fit=crop&q=80" 
+               alt="Innovation Velocity"
+               loading="lazy">
+          <div class="ns-ae-polaris-card__overlay"></div>
+        </div>
+        <div class="ns-ae-polaris-card__content">
+          <span class="ns-ae-polaris-card__category">FRAMEWORK</span>
+          <h3 class="ns-ae-polaris-card__title">Innovation Velocity</h3>
+          <p class="ns-ae-polaris-card__description">
+            Accelerating the journey from ideas to measurable impact.
+          </p>
+          <span class="ns-ae-polaris-card__cta">
+            Explore
+            <span>→</span>
+          </span>
+        </div>
+      </a>
+      
+      <a href="/business-competitiveness-ai" class="ns-ae-polaris-card">
+        <div class="ns-ae-polaris-card__image-container">
+          <img class="ns-ae-polaris-card__image" 
+               src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&h=600&fit=crop&q=80" 
+               alt="Business Competitiveness with AI"
+               loading="lazy">
+          <div class="ns-ae-polaris-card__overlay"></div>
+        </div>
+        <div class="ns-ae-polaris-card__content">
+          <span class="ns-ae-polaris-card__category">AI</span>
+          <h3 class="ns-ae-polaris-card__title">Business Competitiveness with AI</h3>
+          <p class="ns-ae-polaris-card__description">
+            Using AI to strengthen organizations and competitive advantage.
+          </p>
+          <span class="ns-ae-polaris-card__cta">
+            Explore
+            <span>→</span>
+          </span>
+        </div>
+      </a>
+      
+      <a href="/community-intelligence" class="ns-ae-polaris-card">
+        <div class="ns-ae-polaris-card__image-container">
+          <img class="ns-ae-polaris-card__image" 
+               src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=800&h=600&fit=crop&q=80" 
+               alt="Community Intelligence"
+               loading="lazy">
+          <div class="ns-ae-polaris-card__overlay"></div>
+        </div>
+        <div class="ns-ae-polaris-card__content">
+          <span class="ns-ae-polaris-card__category">COMMUNITY</span>
+          <h3 class="ns-ae-polaris-card__title">Community Intelligence</h3>
+          <p class="ns-ae-polaris-card__description">
+            Connecting people, knowledge, and organizations.
+          </p>
+          <span class="ns-ae-polaris-card__cta">
+            Explore
+            <span>→</span>
+          </span>
+        </div>
+      </a>
+    </div>
+  </section>
+  
+  <!-- Ask the Innovation Laboratory -->
+  <section class="ns-ae-section--compact">
+    <div class="ns-ae-preview">
+      <div class="ns-ae-preview-icon">⭐</div>
+      <h2 class="ns-ae-preview-title">Ask the Innovation Laboratory</h2>
+      <p class="ns-ae-preview-subtitle">Coming Soon</p>
+      <p class="ns-ae-preview-description">
+        Soon you'll be able to explore adoption strategy, readiness, reinforcement, and change implementation with an AI companion trained on the North Star Innovation Laboratory knowledge base.
+      </p>
+    </div>
+  </section>
+  
+</div>

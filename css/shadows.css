@@ -1,0 +1,225 @@
+/**
+ * North Star Design System - Shadow System
+ * 
+ * WHY THIS EXISTS:
+ * Shadows create depth and hierarchy in a flat digital space. They signal interactivity,
+ * importance, and layering. Our shadow system is designed for dark backgrounds, using
+ * subtle, realistic shadows that enhance rather than overwhelm.
+ * 
+ * PHILOSOPHY:
+ * - Shadows should feel natural, like real-world lighting
+ * - On dark backgrounds, shadows are subtle but present
+ * - Elevation increases with importance and interactivity
+ * - Premium feel comes from soft, multi-layered shadows
+ * - Gold accents can be incorporated for brand consistency
+ * 
+ * USAGE:
+ * Apply shadows to cards, modals, dropdowns, and interactive elements.
+ * Higher elevations indicate greater importance or active states.
+ */
+
+:root {
+  
+  /* Shadow Color Tokens
+   * Shadows on dark backgrounds use black with varying opacity
+   */
+  --ns-shadow-color-base: rgba(0, 0, 0, 0.3);
+  --ns-shadow-color-medium: rgba(0, 0, 0, 0.4);
+  --ns-shadow-color-strong: rgba(0, 0, 0, 0.5);
+  --ns-shadow-color-gold: rgba(212, 175, 55, 0.2);
+  
+  /* Elevation Level 0: Flat
+   * No shadow - for elements flush with the background
+   */
+  --ns-shadow-none: none;
+  
+  /* Elevation Level 1: Raised
+   * Subtle lift - for cards at rest, subtle differentiation
+   * WHY: Creates gentle separation without being distracting
+   */
+  --ns-shadow-sm: 
+    0 1px 2px rgba(0, 0, 0, 0.2),
+    0 2px 4px rgba(0, 0, 0, 0.1);
+  
+  /* Elevation Level 2: Floating
+   * Moderate elevation - for cards, buttons, interactive elements
+   * WHY: Signals interactivity and importance
+   */
+  --ns-shadow-md: 
+    0 4px 6px rgba(0, 0, 0, 0.15),
+    0 8px 16px rgba(0, 0, 0, 0.1),
+    0 2px 4px rgba(0, 0, 0, 0.05);
+  
+  /* Elevation Level 3: Elevated
+   * Higher elevation - for hover states, featured cards
+   * WHY: Indicates active interaction or special importance
+   */
+  --ns-shadow-lg: 
+    0 8px 12px rgba(0, 0, 0, 0.15),
+    0 16px 32px rgba(0, 0, 0, 0.15),
+    0 4px 8px rgba(0, 0, 0, 0.1);
+  
+  /* Elevation Level 4: Prominent
+   * Significant elevation - for modals, popovers, dropdowns
+   * WHY: Clearly separates from page content, demands attention
+   */
+  --ns-shadow-xl: 
+    0 12px 24px rgba(0, 0, 0, 0.2),
+    0 24px 48px rgba(0, 0, 0, 0.15),
+    0 8px 16px rgba(0, 0, 0, 0.1);
+  
+  /* Elevation Level 5: Maximum
+   * Highest elevation - for critical modals, notifications
+   * WHY: Maximum separation and focus
+   */
+  --ns-shadow-2xl: 
+    0 20px 40px rgba(0, 0, 0, 0.25),
+    0 40px 80px rgba(0, 0, 0, 0.2),
+    0 12px 24px rgba(0, 0, 0, 0.15);
+  
+  /* Special Shadows */
+  
+  /* Gold Glow - for premium accents and hover states
+   * WHY: Reinforces brand identity and premium feel
+   */
+  --ns-shadow-gold: 
+    0 0 20px rgba(212, 175, 55, 0.15),
+    0 0 40px rgba(212, 175, 55, 0.1),
+    0 4px 8px rgba(0, 0, 0, 0.2);
+  
+  /* Gold Accent Border - subtle gold outline
+   * WHY: Elegant way to highlight without overwhelming
+   */
+  --ns-shadow-gold-border: 
+    0 0 0 1px rgba(212, 175, 55, 0.3),
+    0 4px 8px rgba(0, 0, 0, 0.15);
+  
+  /* Inner Shadow - for inset/pressed states
+   * WHY: Indicates pressed buttons or input fields
+   */
+  --ns-shadow-inner: 
+    inset 0 2px 4px rgba(0, 0, 0, 0.3),
+    inset 0 1px 2px rgba(0, 0, 0, 0.2);
+  
+  /* Soft Glow - for subtle emphasis
+   * WHY: Draws attention without harsh shadows
+   */
+  --ns-shadow-glow: 
+    0 0 16px rgba(255, 255, 255, 0.05),
+    0 4px 8px rgba(0, 0, 0, 0.15);
+  
+  /* Focus Ring - for accessibility
+   * WHY: Clear focus indication for keyboard navigation
+   */
+  --ns-shadow-focus: 
+    0 0 0 3px rgba(212, 175, 55, 0.5),
+    0 0 0 1px rgba(212, 175, 55, 0.8);
+  
+}
+
+/* Utility Classes for Shadows
+ * Apply these classes to add shadows without custom CSS
+ */
+
+.ns-shadow-none { box-shadow: var(--ns-shadow-none); }
+.ns-shadow-sm { box-shadow: var(--ns-shadow-sm); }
+.ns-shadow-md { box-shadow: var(--ns-shadow-md); }
+.ns-shadow-lg { box-shadow: var(--ns-shadow-lg); }
+.ns-shadow-xl { box-shadow: var(--ns-shadow-xl); }
+.ns-shadow-2xl { box-shadow: var(--ns-shadow-2xl); }
+.ns-shadow-gold { box-shadow: var(--ns-shadow-gold); }
+.ns-shadow-gold-border { box-shadow: var(--ns-shadow-gold-border); }
+.ns-shadow-inner { box-shadow: var(--ns-shadow-inner); }
+.ns-shadow-glow { box-shadow: var(--ns-shadow-glow); }
+
+/* Hover Shadow Transitions
+ * Smooth transitions between shadow states
+ */
+
+.ns-shadow-hover-lift {
+  box-shadow: var(--ns-shadow-md);
+  transition: box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.ns-shadow-hover-lift:hover {
+  box-shadow: var(--ns-shadow-lg);
+}
+
+.ns-shadow-hover-gold {
+  box-shadow: var(--ns-shadow-md);
+  transition: box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.ns-shadow-hover-gold:hover {
+  box-shadow: var(--ns-shadow-gold);
+}
+
+/* Focus States
+ * Accessible focus indicators
+ */
+
+.ns-focus-ring:focus-visible {
+  outline: none;
+  box-shadow: var(--ns-shadow-focus);
+}
+
+/* Component-Specific Shadow Recommendations */
+
+/* Cards: Use md at rest, lg on hover */
+.ns-card-shadow {
+  box-shadow: var(--ns-shadow-md);
+  transition: box-shadow 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.ns-card-shadow:hover {
+  box-shadow: var(--ns-shadow-lg);
+}
+
+/* Buttons: Use sm at rest, md on hover */
+.ns-button-shadow {
+  box-shadow: var(--ns-shadow-sm);
+  transition: box-shadow 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.ns-button-shadow:hover {
+  box-shadow: var(--ns-shadow-md);
+}
+
+.ns-button-shadow:active {
+  box-shadow: var(--ns-shadow-inner);
+}
+
+/* Modals: Use xl for clear separation */
+.ns-modal-shadow {
+  box-shadow: var(--ns-shadow-xl);
+}
+
+/* Dropdowns: Use lg for clear layering */
+.ns-dropdown-shadow {
+  box-shadow: var(--ns-shadow-lg);
+}
+
+/* Text Shadows (for readability on images) */
+
+:root {
+  /* Subtle text shadow for readability on images
+   * WHY: Ensures text remains readable over varied backgrounds
+   */
+  --ns-text-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5);
+  --ns-text-shadow-md: 0 2px 4px rgba(0, 0, 0, 0.6);
+  --ns-text-shadow-lg: 0 4px 8px rgba(0, 0, 0, 0.7);
+}
+
+.ns-text-shadow-sm { text-shadow: var(--ns-text-shadow-sm); }
+.ns-text-shadow-md { text-shadow: var(--ns-text-shadow-md); }
+.ns-text-shadow-lg { text-shadow: var(--ns-text-shadow-lg); }
+
+/* Accessibility: Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .ns-shadow-hover-lift,
+  .ns-shadow-hover-gold,
+  .ns-card-shadow,
+  .ns-button-shadow {
+    transition: none;
+  }
+}

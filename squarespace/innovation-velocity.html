@@ -1,0 +1,1364 @@
+<!-- 
+  NORTH STAR INNOVATION LAB - INNOVATION VELOCITY
+  Squarespace Code Block - Ready to Copy & Paste
+  
+  INSTRUCTIONS:
+  1. Copy this entire file
+  2. In Squarespace, add a Code Block
+  3. Paste this code
+  4. Save and publish
+  
+  Sprint 3.0 - Flagship destination page establishing the design pattern for all future topic pages.
+-->
+
+<style>
+  /* Reset */
+  .ns-iv * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  /* Container */
+  .ns-iv {
+    width: 100%;
+    background-color: rgba(10, 10, 10, 0.15);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    overflow: hidden;
+  }
+  
+  /* Breadcrumb */
+  .ns-iv-breadcrumb {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 24px 40px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    color: #808080;
+  }
+  
+  .ns-iv-breadcrumb a {
+    color: #808080;
+    text-decoration: none;
+    transition: color 0.3s ease;
+  }
+  
+  .ns-iv-breadcrumb a:hover {
+    color: #D4AF37;
+  }
+  
+  .ns-iv-breadcrumb-separator {
+    color: #404040;
+  }
+  
+  .ns-iv-breadcrumb-current {
+    color: #D4AF37;
+  }
+  
+  /* Hero Section */
+  .ns-iv-hero {
+    position: relative;
+    width: 100%;
+    min-height: 70vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  
+  .ns-iv-hero__background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+  }
+  
+  .ns-iv-hero__background img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  
+  .ns-iv-hero__overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      180deg,
+      rgba(10, 10, 10, 0.7) 0%,
+      rgba(10, 10, 10, 0.85) 100%
+    );
+    z-index: 1;
+  }
+  
+  .ns-iv-hero__content {
+    position: relative;
+    z-index: 2;
+    max-width: 900px;
+    padding: 80px 40px;
+    text-align: center;
+  }
+  
+  .ns-iv-hero__title {
+    font-size: clamp(48px, 8vw, 80px);
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    margin-bottom: 24px;
+  }
+  
+  .ns-iv-hero__tagline {
+    font-size: clamp(20px, 3vw, 28px);
+    font-weight: 500;
+    color: #D4AF37;
+    line-height: 1.4;
+    margin-bottom: 32px;
+  }
+  
+  .ns-iv-hero__intro {
+    font-size: clamp(16px, 2vw, 20px);
+    color: #b0b0b0;
+    line-height: 1.7;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+  
+  /* Section Base */
+  .ns-iv-section {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 100px 40px;
+  }
+  
+  .ns-iv-section-header {
+    text-align: center;
+    margin-bottom: 64px;
+  }
+  
+  .ns-iv-section-title {
+    font-size: clamp(36px, 5vw, 48px);
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    margin-bottom: 16px;
+  }
+  
+  .ns-iv-section-subtitle {
+    font-size: clamp(16px, 2vw, 20px);
+    color: #a0a0a0;
+    line-height: 1.6;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+  
+  /* Process Flow */
+  .ns-iv-process {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    flex-wrap: wrap;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+  
+  .ns-iv-process-step {
+    flex: 1;
+    min-width: 140px;
+    text-align: center;
+  }
+  
+  .ns-iv-process-circle {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 16px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgba(212, 175, 55, 0.2) 0%, rgba(212, 175, 55, 0.05) 100%);
+    border: 2px solid rgba(212, 175, 55, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    color: #D4AF37;
+    transition: all 0.4s ease;
+  }
+  
+  .ns-iv-process-step:hover .ns-iv-process-circle {
+    transform: scale(1.1);
+    border-color: rgba(212, 175, 55, 0.6);
+    box-shadow: 0 0 24px rgba(212, 175, 55, 0.3);
+  }
+  
+  .ns-iv-process-label {
+    font-size: 16px;
+    font-weight: 600;
+    color: #ffffff;
+    margin-bottom: 8px;
+  }
+  
+  .ns-iv-process-arrow {
+    font-size: 24px;
+    color: rgba(212, 175, 55, 0.4);
+    flex: 0;
+  }
+  
+  /* Struggle Cards Grid */
+  .ns-iv-struggle-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  
+  .ns-iv-struggle-card {
+    background: rgba(26, 26, 26, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 32px 24px;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .ns-iv-struggle-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(212, 175, 55, 0.3);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+  }
+  
+  .ns-iv-struggle-icon {
+    font-size: 32px;
+    margin-bottom: 16px;
+  }
+  
+  .ns-iv-struggle-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #ffffff;
+    margin-bottom: 12px;
+  }
+  
+  .ns-iv-struggle-description {
+    font-size: 14px;
+    color: #a0a0a0;
+    line-height: 1.6;
+  }
+  
+  /* Framework Pillars */
+  .ns-iv-framework {
+    display: flex;
+    align-items: stretch;
+    justify-content: center;
+    gap: 16px;
+    max-width: 1200px;
+    margin: 0 auto;
+    flex-wrap: wrap;
+  }
+  
+  .ns-iv-pillar {
+    flex: 1;
+    min-width: 180px;
+    background: rgba(26, 26, 26, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 32px 20px;
+    text-align: center;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+  }
+  
+  .ns-iv-pillar::after {
+    content: '→';
+    position: absolute;
+    right: -24px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 20px;
+    color: rgba(212, 175, 55, 0.3);
+  }
+  
+  .ns-iv-pillar:last-child::after {
+    content: '';
+  }
+  
+  .ns-iv-pillar:hover {
+    transform: translateY(-4px);
+    border-color: rgba(212, 175, 55, 0.4);
+    background: rgba(212, 175, 55, 0.05);
+  }
+  
+  .ns-iv-pillar-icon {
+    font-size: 40px;
+    margin-bottom: 16px;
+  }
+  
+  .ns-iv-pillar-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #ffffff;
+    line-height: 1.3;
+  }
+  
+  /* Metrics Dashboard */
+  .ns-iv-metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  
+  .ns-iv-metric-card {
+    background: rgba(26, 26, 26, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 32px 24px;
+    transition: all 0.4s ease;
+  }
+  
+  .ns-iv-metric-card:hover {
+    border-color: rgba(212, 175, 55, 0.3);
+    transform: translateY(-2px);
+  }
+  
+  .ns-iv-metric-label {
+    font-size: 14px;
+    color: #808080;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 12px;
+  }
+  
+  .ns-iv-metric-value {
+    font-size: 36px;
+    font-weight: 700;
+    color: #D4AF37;
+    margin-bottom: 8px;
+  }
+  
+  .ns-iv-metric-description {
+    font-size: 13px;
+    color: #a0a0a0;
+    line-height: 1.5;
+  }
+  
+  /* Polaris Cards Grid */
+  .ns-iv-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  
+  .ns-iv-polaris-card {
+    position: relative;
+    display: block;
+    background-color: #1a1a1a;
+    border-radius: 16px;
+    overflow: hidden;
+    text-decoration: none;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  
+  .ns-iv-polaris-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(212, 175, 55, 0.3);
+    border-color: rgba(212, 175, 55, 0.4);
+  }
+  
+  .ns-iv-polaris-card__image-container {
+    position: relative;
+    width: 100%;
+    padding-top: 66.67%;
+    overflow: hidden;
+    background-color: #242424;
+  }
+  
+  .ns-iv-polaris-card__image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .ns-iv-polaris-card:hover .ns-iv-polaris-card__image {
+    transform: scale(1.08);
+  }
+  
+  .ns-iv-polaris-card__overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.8) 100%);
+  }
+  
+  .ns-iv-polaris-card__content {
+    padding: 28px 24px;
+  }
+  
+  .ns-iv-polaris-card__category {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    color: #D4AF37;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 12px;
+  }
+  
+  .ns-iv-polaris-card__title {
+    font-size: 20px;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.3;
+    margin-bottom: 12px;
+  }
+  
+  .ns-iv-polaris-card__description {
+    font-size: 14px;
+    color: #b0b0b0;
+    line-height: 1.6;
+    margin-bottom: 16px;
+  }
+  
+  .ns-iv-polaris-card__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #D4AF37;
+    transition: gap 0.3s ease;
+  }
+  
+  .ns-iv-polaris-card:hover .ns-iv-polaris-card__cta {
+    gap: 12px;
+  }
+  
+  /* Tool Cards */
+  .ns-iv-tools-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+  
+  .ns-iv-tool-card {
+    background: rgba(26, 26, 26, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 32px 28px;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+  }
+  
+  .ns-iv-tool-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(212, 175, 55, 0.4);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+  }
+  
+  .ns-iv-tool-icon {
+    font-size: 32px;
+    margin-bottom: 16px;
+  }
+  
+  .ns-iv-tool-title {
+    font-size: 20px;
+    font-weight: 600;
+    color: #ffffff;
+    margin-bottom: 8px;
+  }
+  
+  .ns-iv-tool-description {
+    font-size: 14px;
+    color: #a0a0a0;
+    line-height: 1.6;
+    margin-bottom: 16px;
+  }
+  
+  .ns-iv-tool-download {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #D4AF37;
+    transition: gap 0.3s ease;
+  }
+  
+  .ns-iv-tool-card:hover .ns-iv-tool-download {
+    gap: 12px;
+  }
+  
+  /* AI Preview */
+  .ns-iv-ai-preview {
+    padding: 80px 40px;
+    background: linear-gradient(180deg, rgba(10, 10, 10, 0.15) 0%, rgba(15, 15, 15, 0.15) 100%);
+  }
+  
+  .ns-iv-ai-content {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  
+  .ns-iv-ai-icon {
+    font-size: 48px;
+    margin-bottom: 24px;
+  }
+  
+  .ns-iv-ai-title {
+    font-size: clamp(32px, 5vw, 42px);
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 16px;
+  }
+  
+  .ns-iv-ai-subtitle {
+    font-size: 20px;
+    color: #D4AF37;
+    margin-bottom: 16px;
+  }
+  
+  .ns-iv-ai-description {
+    font-size: 16px;
+    color: #a0a0a0;
+    line-height: 1.7;
+  }
+  
+  /* Responsive */
+  @media (max-width: 1200px) {
+    .ns-iv-section {
+      padding: 80px 32px;
+    }
+    
+    .ns-iv-struggle-grid,
+    .ns-iv-cards-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  
+  @media (max-width: 900px) {
+    .ns-iv-breadcrumb {
+      padding: 20px 24px;
+    }
+    
+    .ns-iv-hero__content {
+      padding: 60px 24px;
+    }
+    
+    .ns-iv-section {
+      padding: 64px 24px;
+    }
+    
+    .ns-iv-struggle-grid,
+    .ns-iv-tools-grid,
+    .ns-iv-cards-grid {
+      grid-template-columns: 1fr;
+    }
+    
+    .ns-iv-framework {
+      flex-direction: column;
+    }
+    
+    .ns-iv-pillar::after {
+      content: '↓';
+      right: 50%;
+      top: auto;
+      bottom: -20px;
+      transform: translateX(50%);
+    }
+    
+    .ns-iv-pillar:last-child::after {
+      content: '';
+    }
+  }
+  
+  @media (max-width: 600px) {
+    .ns-iv-process {
+      flex-direction: column;
+    }
+    
+    .ns-iv-process-arrow {
+      transform: rotate(90deg);
+    }
+    
+    .ns-iv-ai-preview {
+      padding: 60px 20px;
+    }
+  }
+  
+  /* Reduced Motion */
+  @media (prefers-reduced-motion: reduce) {
+    .ns-iv-polaris-card,
+    .ns-iv-polaris-card__image,
+    .ns-iv-struggle-card,
+    .ns-iv-pillar,
+    .ns-iv-tool-card,
+    .ns-iv-metric-card,
+    .ns-iv-process-circle {
+      transition: none;
+    }
+    
+    .ns-iv-polaris-card:hover,
+    .ns-iv-struggle-card:hover,
+    .ns-iv-pillar:hover,
+    .ns-iv-tool-card:hover {
+      transform: none;
+    }
+  }
+</style>
+
+<div class="ns-iv">
+  
+  <!-- Breadcrumb -->
+  <nav class="ns-iv-breadcrumb">
+    <a href="/">Home</a>
+    <span class="ns-iv-breadcrumb-separator">›</span>
+    <a href="/innovation-laboratory">Innovation Laboratory</a>
+    <span class="ns-iv-breadcrumb-separator">›</span>
+    <a href="/areas-of-exploration">Areas of Exploration</a>
+    <span class="ns-iv-breadcrumb-separator">›</span>
+    <span class="ns-iv-breadcrumb-current">Innovation Velocity</span>
+  </nav>
+  
+  <!-- Hero Section -->
+  <section class="ns-iv-hero">
+    <div class="ns-iv-hero__background">
+      <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1920&h=1080&fit=crop&q=80" 
+           alt="Innovation velocity - movement and momentum">
+    </div>
+    <div class="ns-iv-hero__overlay"></div>
+    <div class="ns-iv-hero__content">
+      <h1 class="ns-iv-hero__title">Innovation Velocity</h1>
+      <p class="ns-iv-hero__tagline">Accelerating the journey from ideas to measurable impact.</p>
+      <p class="ns-iv-hero__intro">
+        Innovation Velocity is the capability to consistently transform ideas into real-world outcomes faster, smarter, and with greater confidence.
+      </p>
+    </div>
+  </section>
+  
+  <!-- Section 1: What is Innovation Velocity? -->
+  <section class="ns-iv-section">
+    <div class="ns-iv-section-header">
+      <h2 class="ns-iv-section-title">What is Innovation Velocity?</h2>
+      <p class="ns-iv-section-subtitle">
+        Innovation is not simply about generating ideas. It's about reducing the time between concept and value.
+      </p>
+    </div>
+    
+    <div class="ns-iv-process">
+      <div class="ns-iv-process-step">
+        <div class="ns-iv-process-circle">💡</div>
+        <div class="ns-iv-process-label">Idea</div>
+      </div>
+      <div class="ns-iv-process-arrow">→</div>
+      <div class="ns-iv-process-step">
+        <div class="ns-iv-process-circle">✓</div>
+        <div class="ns-iv-process-label">Decision</div>
+      </div>
+      <div class="ns-iv-process-arrow">→</div>
+      <div class="ns-iv-process-step">
+        <div class="ns-iv-process-circle">🔬</div>
+        <div class="ns-iv-process-label">Experiment</div>
+      </div>
+      <div class="ns-iv-process-arrow">→</div>
+      <div class="ns-iv-process-step">
+        <div class="ns-iv-process-circle">📊</div>
+        <div class="ns-iv-process-label">Learning</div>
+      </div>
+      <div class="ns-iv-process-arrow">→</div>
+      <div class="ns-iv-process-step">
+        <div class="ns-iv-process-circle">⭐</div>
+        <div class="ns-iv-process-label">Value</div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Section 2: Why Organizations Struggle -->
+  <section class="ns-iv-section">
+    <div class="ns-iv-section-header">
+      <h2 class="ns-iv-section-title">Why Organizations Struggle</h2>
+      <p class="ns-iv-section-subtitle">
+        Most organizations face predictable barriers that slow innovation to a crawl.
+      </p>
+    </div>
+    
+    <div class="ns-iv-struggle-grid">
+      <div class="ns-iv-struggle-card">
+        <div class="ns-iv-struggle-icon">🚧</div>
+        <h3 class="ns-iv-struggle-title">Decision Bottlenecks</h3>
+        <p class="ns-iv-struggle-description">
+          Ideas stall in endless approval cycles, waiting for permission that never comes.
+        </p>
+      </div>
+      
+      <div class="ns-iv-struggle-card">
+        <div class="ns-iv-struggle-icon">😰</div>
+        <h3 class="ns-iv-struggle-title">Fear of Failure</h3>
+        <p class="ns-iv-struggle-description">
+          Organizations punish mistakes instead of treating them as learning opportunities.
+        </p>
+      </div>
+      
+      <div class="ns-iv-struggle-card">
+        <div class="ns-iv-struggle-icon">📋</div>
+        <h3 class="ns-iv-struggle-title">Too Many Approvals</h3>
+        <p class="ns-iv-struggle-description">
+          Every idea requires sign-off from people who don't understand the problem.
+        </p>
+      </div>
+      
+      <div class="ns-iv-struggle-card">
+        <div class="ns-iv-struggle-icon">💬</div>
+        <h3 class="ns-iv-struggle-title">Poor Communication</h3>
+        <p class="ns-iv-struggle-description">
+          Teams work in silos, duplicating effort and missing critical insights.
+        </p>
+      </div>
+      
+      <div class="ns-iv-struggle-card">
+        <div class="ns-iv-struggle-icon">🧪</div>
+        <h3 class="ns-iv-struggle-title">Lack of Experimentation</h3>
+        <p class="ns-iv-struggle-description">
+          Organizations demand perfect plans instead of rapid, low-cost tests.
+        </p>
+      </div>
+      
+      <div class="ns-iv-struggle-card">
+        <div class="ns-iv-struggle-icon">⚙️</div>
+        <h3 class="ns-iv-struggle-title">Technology Adoption Gaps</h3>
+        <p class="ns-iv-struggle-description">
+          Legacy systems and outdated processes create friction at every step.
+        </p>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Section 3: The Innovation Velocity Framework -->
+  <section class="ns-iv-section">
+    <div class="ns-iv-section-header">
+      <h2 class="ns-iv-section-title">The Innovation Velocity Framework</h2>
+      <p class="ns-iv-section-subtitle">
+        Five connected pillars that accelerate the journey from ideas to impact.
+      </p>
+    </div>
+    
+    <div class="ns-iv-framework">
+      <div class="ns-iv-pillar">
+        <div class="ns-iv-pillar-icon">💡</div>
+        <h3 class="ns-iv-pillar-title">Idea Generation</h3>
+      </div>
+      
+      <div class="ns-iv-pillar">
+        <div class="ns-iv-pillar-icon">🎯</div>
+        <h3 class="ns-iv-pillar-title">Focus & Prioritization</h3>
+      </div>
+      
+      <div class="ns-iv-pillar">
+        <div class="ns-iv-pillar-icon">⚡</div>
+        <h3 class="ns-iv-pillar-title">Rapid Experimentation</h3>
+      </div>
+      
+      <div class="ns-iv-pillar">
+        <div class="ns-iv-pillar-icon">🚀</div>
+        <h3 class="ns-iv-pillar-title">Execution</h3>
+      </div>
+      
+      <div class="ns-iv-pillar">
+        <div class="ns-iv-pillar-icon">📈</div>
+        <h3 class="ns-iv-pillar-title">Learning & Adaptation</h3>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Featured Insight Section -->
+  <style>
+  /* Featured Insight Component */
+  .ns-featured-insight {
+    max-width: 1200px;
+    margin: 80px auto;
+    padding: 0 40px;
+  }
+  
+  .ns-featured-insight__container {
+    display: grid;
+    grid-template-columns: 40% 60%;
+    gap: 0;
+    background: rgba(26, 26, 26, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: all 0.4s ease;
+  }
+  
+  .ns-featured-insight__container:hover {
+    transform: translateY(-4px);
+    border-color: rgba(212, 175, 55, 0.4);
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.4);
+  }
+  
+  /* Image Section */
+  .ns-featured-insight__image-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: 400px;
+    overflow: hidden;
+  }
+  
+  .ns-featured-insight__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+  
+  .ns-featured-insight__container:hover .ns-featured-insight__image {
+    transform: scale(1.05);
+  }
+  
+  .ns-featured-insight__image-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      135deg,
+      rgba(10, 10, 10, 0.3) 0%,
+      rgba(10, 10, 10, 0.6) 100%
+    );
+  }
+  
+  /* Content Section */
+  .ns-featured-insight__content {
+    padding: 48px 56px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  
+  /* Header */
+  .ns-featured-insight__header {
+    margin-bottom: 24px;
+  }
+  
+  .ns-featured-insight__label {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    color: #D4AF37;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    margin-bottom: 12px;
+  }
+  
+  .ns-featured-insight__meta {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+  
+  .ns-featured-insight__category {
+    font-size: 13px;
+    font-weight: 600;
+    color: #a0a0a0;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  
+  .ns-featured-insight__meta-separator {
+    width: 4px;
+    height: 4px;
+    background: #404040;
+    border-radius: 50%;
+  }
+  
+  .ns-featured-insight__reading-time {
+    font-size: 13px;
+    color: #808080;
+  }
+  
+  /* Title Section */
+  .ns-featured-insight__title {
+    font-size: clamp(28px, 4vw, 36px);
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    margin-bottom: 12px;
+  }
+  
+  .ns-featured-insight__subtitle {
+    font-size: clamp(16px, 2vw, 18px);
+    font-weight: 500;
+    color: #D4AF37;
+    line-height: 1.4;
+    margin-bottom: 20px;
+  }
+  
+  .ns-featured-insight__teaser {
+    font-size: 16px;
+    color: #b0b0b0;
+    line-height: 1.7;
+    margin-bottom: 32px;
+  }
+  
+  /* CTAs */
+  .ns-featured-insight__actions {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  
+  .ns-featured-insight__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 28px;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+  }
+  
+  .ns-featured-insight__cta--primary {
+    background: #D4AF37;
+    color: #0a0a0a;
+  }
+  
+  .ns-featured-insight__cta--primary:hover {
+    background: #e5c158;
+    transform: translateX(4px);
+  }
+  
+  .ns-featured-insight__cta--primary:hover .ns-featured-insight__cta-arrow {
+    transform: translateX(4px);
+  }
+  
+  .ns-featured-insight__cta--secondary {
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+  }
+  
+  .ns-featured-insight__cta--secondary:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(212, 175, 55, 0.4);
+  }
+  
+  .ns-featured-insight__cta-arrow {
+    transition: transform 0.3s ease;
+  }
+  
+  /* Responsive */
+  @media (max-width: 968px) {
+    .ns-featured-insight__container {
+      grid-template-columns: 1fr;
+    }
+    
+    .ns-featured-insight__image-container {
+      min-height: 300px;
+    }
+    
+    .ns-featured-insight__content {
+      padding: 40px 32px;
+    }
+  }
+  
+  @media (max-width: 768px) {
+    .ns-featured-insight {
+      margin: 60px auto;
+      padding: 0 24px;
+    }
+    
+    .ns-featured-insight__content {
+      padding: 32px 24px;
+    }
+    
+    .ns-featured-insight__actions {
+      flex-direction: column;
+    }
+    
+    .ns-featured-insight__cta {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+  
+  /* Reduced Motion */
+  @media (prefers-reduced-motion: reduce) {
+    .ns-featured-insight__container,
+    .ns-featured-insight__image,
+    .ns-featured-insight__cta,
+    .ns-featured-insight__cta-arrow {
+      transition: none;
+    }
+    
+    .ns-featured-insight__container:hover {
+      transform: none;
+    }
+    
+    .ns-featured-insight__container:hover .ns-featured-insight__image {
+      transform: none;
+    }
+    
+    .ns-featured-insight__cta--primary:hover {
+      transform: none;
+    }
+    
+    .ns-featured-insight__cta--primary:hover .ns-featured-insight__cta-arrow {
+      transform: none;
+    }
+  }
+  </style>
+  
+  <div class="ns-featured-insight">
+    <div class="ns-featured-insight__container">
+      
+      <!-- Image Section -->
+      <div class="ns-featured-insight__image-container">
+        <img class="ns-featured-insight__image" 
+             src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1200&h=800&fit=crop&q=80" 
+             alt="Speed to Value - Innovation Velocity"
+             loading="lazy">
+        <div class="ns-featured-insight__image-overlay"></div>
+      </div>
+      
+      <!-- Content Section -->
+      <div class="ns-featured-insight__content">
+        
+        <!-- Header -->
+        <div class="ns-featured-insight__header">
+          <span class="ns-featured-insight__label">Featured Insight</span>
+          
+          <div class="ns-featured-insight__meta">
+            <span class="ns-featured-insight__category">Innovation Velocity</span>
+            <span class="ns-featured-insight__meta-separator"></span>
+            <span class="ns-featured-insight__reading-time">10 minute read</span>
+          </div>
+        </div>
+        
+        <!-- Title Section -->
+        <h3 class="ns-featured-insight__title">Speed to Value</h3>
+        <p class="ns-featured-insight__subtitle">Why Innovation Velocity Matters More Than Ever</p>
+        
+        <p class="ns-featured-insight__teaser">
+          Organizations rarely struggle because they lack ideas. They struggle because value arrives too slowly. Innovation Velocity measures the distance between an idea and measurable impact.
+        </p>
+        
+        <!-- CTAs -->
+        <div class="ns-featured-insight__actions">
+          <a href="/insights/speed-to-value" class="ns-featured-insight__cta ns-featured-insight__cta--primary">
+            Read the Insight
+            <span class="ns-featured-insight__cta-arrow">→</span>
+          </a>
+          <a href="#downloads" class="ns-featured-insight__cta ns-featured-insight__cta--secondary">
+            Download White Paper
+          </a>
+        </div>
+        
+      </div>
+      
+    </div>
+  </div>
+  
+  <!-- Section 4: Measuring Innovation Velocity -->
+  <section class="ns-iv-section">
+    <div class="ns-iv-section-header">
+      <h2 class="ns-iv-section-title">Measuring Innovation Velocity</h2>
+      <p class="ns-iv-section-subtitle">
+        Track the metrics that matter to understand and improve your innovation capability.
+      </p>
+    </div>
+    
+    <div class="ns-iv-metrics">
+      <div class="ns-iv-metric-card">
+        <div class="ns-iv-metric-label">Time to First Experiment</div>
+        <div class="ns-iv-metric-value">14 days</div>
+        <p class="ns-iv-metric-description">Average time from idea approval to first test</p>
+      </div>
+      
+      <div class="ns-iv-metric-card">
+        <div class="ns-iv-metric-label">Decision Cycle Time</div>
+        <div class="ns-iv-metric-value">7 days</div>
+        <p class="ns-iv-metric-description">Average time to approve or reject an idea</p>
+      </div>
+      
+      <div class="ns-iv-metric-card">
+        <div class="ns-iv-metric-label">Pilot Success Rate</div>
+        <div class="ns-iv-metric-value">42%</div>
+        <p class="ns-iv-metric-description">Percentage of experiments that generate value</p>
+      </div>
+      
+      <div class="ns-iv-metric-card">
+        <div class="ns-iv-metric-label">Learning Cycles</div>
+        <div class="ns-iv-metric-value">8/mo</div>
+        <p class="ns-iv-metric-description">Number of test-learn-adapt cycles completed</p>
+      </div>
+      
+      <div class="ns-iv-metric-card">
+        <div class="ns-iv-metric-label">Ideas Implemented</div>
+        <div class="ns-iv-metric-value">24</div>
+        <p class="ns-iv-metric-description">Number of ideas deployed to production</p>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Section 5: Case Studies -->
+  <section class="ns-iv-section">
+    <div class="ns-iv-section-header">
+      <h2 class="ns-iv-section-title">Case Studies</h2>
+      <p class="ns-iv-section-subtitle">
+        Real-world examples of organizations accelerating innovation velocity.
+      </p>
+    </div>
+    
+    <div class="ns-iv-cards-grid">
+      <a href="/case-study-small-business" class="ns-iv-polaris-card">
+        <div class="ns-iv-polaris-card__image-container">
+          <img class="ns-iv-polaris-card__image" 
+               src="https://images.unsplash.com/photo-1556761175-b413da4baf72?w=800&h=600&fit=crop&q=80" 
+               alt="Small business transformation">
+          <div class="ns-iv-polaris-card__overlay"></div>
+        </div>
+        <div class="ns-iv-polaris-card__content">
+          <span class="ns-iv-polaris-card__category">SMALL BUSINESS</span>
+          <h3 class="ns-iv-polaris-card__title">Regional Retailer Transformation</h3>
+          <p class="ns-iv-polaris-card__description">
+            How a 50-person retail company reduced idea-to-pilot time from 6 months to 3 weeks.
+          </p>
+          <span class="ns-iv-polaris-card__cta">
+            Read Case Study
+            <span>→</span>
+          </span>
+        </div>
+      </a>
+      
+      <a href="/case-study-community" class="ns-iv-polaris-card">
+        <div class="ns-iv-polaris-card__image-container">
+          <img class="ns-iv-polaris-card__image" 
+               src="https://images.unsplash.com/photo-1573164713714-d95e436ab8d6?w=800&h=600&fit=crop&q=80" 
+               alt="Community initiative">
+          <div class="ns-iv-polaris-card__overlay"></div>
+        </div>
+        <div class="ns-iv-polaris-card__content">
+          <span class="ns-iv-polaris-card__category">COMMUNITY</span>
+          <h3 class="ns-iv-polaris-card__title">Community Innovation Initiative</h3>
+          <p class="ns-iv-polaris-card__description">
+            A regional partnership that launched 12 community pilots in 90 days.
+          </p>
+          <span class="ns-iv-polaris-card__cta">
+            Read Case Study
+            <span>→</span>
+          </span>
+        </div>
+      </a>
+      
+      <a href="/case-study-enterprise" class="ns-iv-polaris-card">
+        <div class="ns-iv-polaris-card__image-container">
+          <img class="ns-iv-polaris-card__image" 
+               src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800&h=600&fit=crop&q=80" 
+               alt="Enterprise transformation">
+          <div class="ns-iv-polaris-card__overlay"></div>
+        </div>
+        <div class="ns-iv-polaris-card__content">
+          <span class="ns-iv-polaris-card__category">ENTERPRISE</span>
+          <h3 class="ns-iv-polaris-card__title">Enterprise Digital Transformation</h3>
+          <p class="ns-iv-polaris-card__description">
+            A Fortune 500 company that tripled innovation velocity in 18 months.
+          </p>
+          <span class="ns-iv-polaris-card__cta">
+            Read Case Study
+            <span>→</span>
+          </span>
+        </div>
+      </a>
+    </div>
+  </section>
+  
+  <!-- Section 6: Practical Tools -->
+  <section class="ns-iv-section">
+    <div class="ns-iv-section-header">
+      <h2 class="ns-iv-section-title">Practical Tools</h2>
+      <p class="ns-iv-section-subtitle">
+        Frameworks and resources to accelerate innovation in your organization.
+      </p>
+    </div>
+    
+    <div class="ns-iv-tools-grid">
+      <div class="ns-iv-tool-card">
+        <div class="ns-iv-tool-icon">📋</div>
+        <h3 class="ns-iv-tool-title">Innovation Velocity Assessment</h3>
+        <p class="ns-iv-tool-description">
+          Evaluate your organization's current innovation capability across five dimensions.
+        </p>
+        <span class="ns-iv-tool-download">
+          Download PDF
+          <span>↓</span>
+        </span>
+      </div>
+      
+      <div class="ns-iv-tool-card">
+        <div class="ns-iv-tool-icon">✅</div>
+        <h3 class="ns-iv-tool-title">Innovation Checklist</h3>
+        <p class="ns-iv-tool-description">
+          A practical guide to launching your first rapid experiment in 30 days.
+        </p>
+        <span class="ns-iv-tool-download">
+          Download PDF
+          <span>↓</span>
+        </span>
+      </div>
+      
+      <div class="ns-iv-tool-card">
+        <div class="ns-iv-tool-icon">🎨</div>
+        <h3 class="ns-iv-tool-title">Experiment Canvas</h3>
+        <p class="ns-iv-tool-description">
+          Design and document experiments using this one-page planning framework.
+        </p>
+        <span class="ns-iv-tool-download">
+          Download PDF
+          <span>↓</span>
+        </span>
+      </div>
+      
+      <div class="ns-iv-tool-card">
+        <div class="ns-iv-tool-icon">💬</div>
+        <h3 class="ns-iv-tool-title">Leadership Discussion Guide</h3>
+        <p class="ns-iv-tool-description">
+          Facilitate strategic conversations about innovation velocity with your leadership team.
+        </p>
+        <span class="ns-iv-tool-download">
+          Download PDF
+          <span>↓</span>
+        </span>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Section 7: Related Explorations -->
+  <section class="ns-iv-section">
+    <div class="ns-iv-section-header">
+      <h2 class="ns-iv-section-title">Related Explorations</h2>
+      <p class="ns-iv-section-subtitle">
+        Continue your journey through the North Star Innovation Laboratory.
+      </p>
+    </div>
+    
+    <div class="ns-iv-cards-grid">
+      <a href="/adoption-engineering" class="ns-iv-polaris-card">
+        <div class="ns-iv-polaris-card__image-container">
+          <img class="ns-iv-polaris-card__image" 
+               src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&h=600&fit=crop&q=80" 
+               alt="Adoption engineering">
+          <div class="ns-iv-polaris-card__overlay"></div>
+        </div>
+        <div class="ns-iv-polaris-card__content">
+          <span class="ns-iv-polaris-card__category">CHANGE</span>
+          <h3 class="ns-iv-polaris-card__title">Adoption Engineering</h3>
+          <p class="ns-iv-polaris-card__description">
+            Designing change that people actually embrace.
+          </p>
+          <span class="ns-iv-polaris-card__cta">
+            Explore
+            <span>→</span>
+          </span>
+        </div>
+      </a>
+      
+      <a href="/business-competitiveness-ai" class="ns-iv-polaris-card">
+        <div class="ns-iv-polaris-card__image-container">
+          <img class="ns-iv-polaris-card__image" 
+               src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&h=600&fit=crop&q=80" 
+               alt="Business competitiveness with AI">
+          <div class="ns-iv-polaris-card__overlay"></div>
+        </div>
+        <div class="ns-iv-polaris-card__content">
+          <span class="ns-iv-polaris-card__category">AI</span>
+          <h3 class="ns-iv-polaris-card__title">Business Competitiveness with AI</h3>
+          <p class="ns-iv-polaris-card__description">
+            Using artificial intelligence to strengthen organizations and competitive advantage.
+          </p>
+          <span class="ns-iv-polaris-card__cta">
+            Explore
+            <span>→</span>
+          </span>
+        </div>
+      </a>
+      
+      <a href="/change-leadership" class="ns-iv-polaris-card">
+        <div class="ns-iv-polaris-card__image-container">
+          <img class="ns-iv-polaris-card__image" 
+               src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=800&h=600&fit=crop&q=80" 
+               alt="Change leadership">
+          <div class="ns-iv-polaris-card__overlay"></div>
+        </div>
+        <div class="ns-iv-polaris-card__content">
+          <span class="ns-iv-polaris-card__category">LEADERSHIP</span>
+          <h3 class="ns-iv-polaris-card__title">Change Leadership</h3>
+          <p class="ns-iv-polaris-card__description">
+            Leading people confidently through transformation.
+          </p>
+          <span class="ns-iv-polaris-card__cta">
+            Explore
+            <span>→</span>
+          </span>
+        </div>
+      </a>
+      
+      <a href="/experiments" class="ns-iv-polaris-card">
+        <div class="ns-iv-polaris-card__image-container">
+          <img class="ns-iv-polaris-card__image" 
+               src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=800&h=600&fit=crop&q=80" 
+               alt="Experiments">
+          <div class="ns-iv-polaris-card__overlay"></div>
+        </div>
+        <div class="ns-iv-polaris-card__content">
+          <span class="ns-iv-polaris-card__category">LAB</span>
+          <h3 class="ns-iv-polaris-card__title">Experiments</h3>
+          <p class="ns-iv-polaris-card__description">
+            Testing ideas through rapid prototyping and practical exploration.
+          </p>
+          <span class="ns-iv-polaris-card__cta">
+            Explore
+            <span>→</span>
+          </span>
+        </div>
+      </a>
+    </div>
+  </section>
+  
+  <!-- Ask the Innovation Lab Preview -->
+  <section class="ns-iv-ai-preview">
+    <div class="ns-iv-ai-content">
+      <div class="ns-iv-ai-icon">★</div>
+      <h2 class="ns-iv-ai-title">Ask the Innovation Lab</h2>
+      <div class="ns-iv-ai-subtitle">Coming Soon</div>
+      <p class="ns-iv-ai-description">
+        An intelligent knowledge agent to help you explore our research, experiments, and insights about Innovation Velocity and beyond.
+      </p>
+    </div>
+  </section>
+  
+</div>

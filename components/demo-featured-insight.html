@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Featured Insight Component - North Star Design System</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #0a0a0a;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      color: #ffffff;
+    }
+    
+    .demo-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 80px 40px;
+    }
+    
+    .demo-header {
+      text-align: center;
+      margin-bottom: 80px;
+    }
+    
+    .demo-title {
+      font-size: 48px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 16px;
+    }
+    
+    .demo-subtitle {
+      font-size: 20px;
+      color: #a0a0a0;
+      margin-bottom: 32px;
+    }
+    
+    .demo-badge {
+      display: inline-block;
+      padding: 8px 16px;
+      background: rgba(212, 175, 55, 0.1);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #D4AF37;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+    
+    .demo-section {
+      background: rgba(26, 26, 26, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 60px 40px;
+      margin-bottom: 40px;
+    }
+    
+    .demo-section-title {
+      font-size: 24px;
+      font-weight: 600;
+      color: #D4AF37;
+      margin-bottom: 32px;
+      text-align: center;
+    }
+    
+    @media (max-width: 768px) {
+      .demo-container {
+        padding: 40px 24px;
+      }
+      
+      .demo-section {
+        padding: 40px 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="demo-container">
+  
+  <!-- Demo Header -->
+  <div class="demo-header">
+    <h1 class="demo-title">Featured Insight Component</h1>
+    <p class="demo-subtitle">North Star Design System v1.0</p>
+    <span class="demo-badge">Premium Editorial Component</span>
+  </div>
+  
+  <!-- Example 1: Default Configuration -->
+  <div class="demo-section">
+    <h2 class="demo-section-title">Example 1: Innovation Velocity Insight</h2>
+    
+    <!-- START: Featured Insight Component -->
+    <style>
+      /* Featured Insight Component */
+      .ns-featured-insight {
+        max-width: 1200px;
+        margin: 80px auto;
+        padding: 0 40px;
+      }
+      
+      .ns-featured-insight__container {
+        display: grid;
+        grid-template-columns: 40% 60%;
+        gap: 0;
+        background: rgba(26, 26, 26, 0.6);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 20px;
+        overflow: hidden;
+        transition: all 0.4s ease;
+      }
+      
+      .ns-featured-insight__container:hover {
+        transform: translateY(-4px);
+        border-color: rgba(212, 175, 55, 0.4);
+        box-shadow: 0 16px 48px rgba(0, 0, 0, 0.4);
+      }
+      
+      /* Image Section */
+      .ns-featured-insight__image-container {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        min-height: 400px;
+        overflow: hidden;
+      }
+      
+      .ns-featured-insight__image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.4s ease;
+      }
+      
+      .ns-featured-insight__container:hover .ns-featured-insight__image {
+        transform: scale(1.05);
+      }
+      
+      .ns-featured-insight__image-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          135deg,
+          rgba(10, 10, 10, 0.3) 0%,
+          rgba(10, 10, 10, 0.6) 100%
+        );
+      }
+      
+      /* Content Section */
+      .ns-featured-insight__content {
+        padding: 48px 56px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      
+      /* Header */
+      .ns-featured-insight__header {
+        margin-bottom: 24px;
+      }
+      
+      .ns-featured-insight__label {
+        display: inline-block;
+        font-size: 11px;
+        font-weight: 700;
+        color: #D4AF37;
+        text-transform: uppercase;
+        letter-spacing: 0.15em;
+        margin-bottom: 12px;
+      }
+      
+      .ns-featured-insight__meta {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        flex-wrap: wrap;
+        margin-bottom: 20px;
+      }
+      
+      .ns-featured-insight__category {
+        font-size: 13px;
+        font-weight: 600;
+        color: #a0a0a0;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+      
+      .ns-featured-insight__meta-separator {
+        width: 4px;
+        height: 4px;
+        background: #404040;
+        border-radius: 50%;
+      }
+      
+      .ns-featured-insight__reading-time {
+        font-size: 13px;
+        color: #808080;
+      }
+      
+      /* Title Section */
+      .ns-featured-insight__title {
+        font-size: clamp(28px, 4vw, 36px);
+        font-weight: 700;
+        color: #ffffff;
+        line-height: 1.2;
+        letter-spacing: -0.02em;
+        margin-bottom: 12px;
+      }
+      
+      .ns-featured-insight__subtitle {
+        font-size: clamp(16px, 2vw, 18px);
+        font-weight: 500;
+        color: #D4AF37;
+        line-height: 1.4;
+        margin-bottom: 20px;
+      }
+      
+      .ns-featured-insight__teaser {
+        font-size: 16px;
+        color: #b0b0b0;
+        line-height: 1.7;
+        margin-bottom: 32px;
+      }
+      
+      /* CTAs */
+      .ns-featured-insight__actions {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+      
+      .ns-featured-insight__cta {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 14px 28px;
+        font-size: 15px;
+        font-weight: 600;
+        text-decoration: none;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+      }
+      
+      .ns-featured-insight__cta--primary {
+        background: #D4AF37;
+        color: #0a0a0a;
+      }
+      
+      .ns-featured-insight__cta--primary:hover {
+        background: #e5c158;
+        transform: translateX(4px);
+      }
+      
+      .ns-featured-insight__cta--primary:hover .ns-featured-insight__cta-arrow {
+        transform: translateX(4px);
+      }
+      
+      .ns-featured-insight__cta--secondary {
+        background: rgba(255, 255, 255, 0.08);
+        color: #ffffff;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+      }
+      
+      .ns-featured-insight__cta--secondary:hover {
+        background: rgba(255, 255, 255, 0.12);
+        border-color: rgba(212, 175, 55, 0.4);
+      }
+      
+      .ns-featured-insight__cta-arrow {
+        transition: transform 0.3s ease;
+      }
+      
+      /* Optional Extended Metadata */
+      .ns-featured-insight__extended-meta {
+        margin-top: 24px;
+        padding-top: 24px;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        display: flex;
+        gap: 24px;
+        flex-wrap: wrap;
+      }
+      
+      .ns-featured-insight__meta-item {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      
+      .ns-featured-insight__meta-label {
+        font-size: 11px;
+        font-weight: 600;
+        color: #606060;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+      }
+      
+      .ns-featured-insight__meta-value {
+        font-size: 14px;
+        font-weight: 500;
+        color: #a0a0a0;
+      }
+      
+      /* Responsive */
+      @media (max-width: 968px) {
+        .ns-featured-insight__container {
+          grid-template-columns: 1fr;
+        }
+        
+        .ns-featured-insight__image-container {
+          min-height: 300px;
+        }
+        
+        .ns-featured-insight__content {
+          padding: 40px 32px;
+        }
+      }
+      
+      @media (max-width: 768px) {
+        .ns-featured-insight {
+          margin: 60px auto;
+          padding: 0 24px;
+        }
+        
+        .ns-featured-insight__content {
+          padding: 32px 24px;
+        }
+        
+        .ns-featured-insight__actions {
+          flex-direction: column;
+        }
+        
+        .ns-featured-insight__cta {
+          width: 100%;
+          justify-content: center;
+        }
+      }
+      
+      /* Reduced Motion */
+      @media (prefers-reduced-motion: reduce) {
+        .ns-featured-insight__container,
+        .ns-featured-insight__image,
+        .ns-featured-insight__cta,
+        .ns-featured-insight__cta-arrow {
+          transition: none;
+        }
+        
+        .ns-featured-insight__container:hover {
+          transform: none;
+        }
+        
+        .ns-featured-insight__container:hover .ns-featured-insight__image {
+          transform: none;
+        }
+        
+        .ns-featured-insight__cta--primary:hover {
+          transform: none;
+        }
+        
+        .ns-featured-insight__cta--primary:hover .ns-featured-insight__cta-arrow {
+          transform: none;
+        }
+      }
+    </style>
+
+    <div class="ns-featured-insight">
+      <div class="ns-featured-insight__container">
+        
+        <div class="ns-featured-insight__image-container">
+          <img class="ns-featured-insight__image" 
+               src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1200&h=800&fit=crop&q=80" 
+               alt="Speed to Value - Innovation Velocity"
+               loading="lazy">
+          <div class="ns-featured-insight__image-overlay"></div>
+        </div>
+        
+        <div class="ns-featured-insight__content">
+          <div class="ns-featured-insight__header">
+            <span class="ns-featured-insight__label">Featured Insight</span>
+            <div class="ns-featured-insight__meta">
+              <span class="ns-featured-insight__category">Innovation Velocity</span>
+              <span class="ns-featured-insight__meta-separator"></span>
+              <span class="ns-featured-insight__reading-time">8 minute read</span>
+            </div>
+          </div>
+          
+          <h3 class="ns-featured-insight__title">Speed to Value</h3>
+          <p class="ns-featured-insight__subtitle">Why Innovation Velocity Matters More Than Ever</p>
+          
+          <p class="ns-featured-insight__teaser">
+            Organizations rarely struggle because they lack ideas. They struggle because value arrives too slowly. Innovation Velocity measures the distance between an idea and measurable impact.
+          </p>
+          
+          <div class="ns-featured-insight__actions">
+            <a href="#" class="ns-featured-insight__cta ns-featured-insight__cta--primary">
+              Read the Insight
+              <span class="ns-featured-insight__cta-arrow">→</span>
+            </a>
+            <a href="#" class="ns-featured-insight__cta ns-featured-insight__cta--secondary">
+              Download White Paper
+            </a>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+    <!-- END: Featured Insight Component -->
+    
+  </div>
+  
+  <!-- Example 2: With Extended Metadata -->
+  <div class="demo-section">
+    <h2 class="demo-section-title">Example 2: Change Leadership with Extended Metadata</h2>
+    
+    <div class="ns-featured-insight">
+      <div class="ns-featured-insight__container">
+        
+        <div class="ns-featured-insight__image-container">
+          <img class="ns-featured-insight__image" 
+               src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=1200&h=800&fit=crop&q=80" 
+               alt="The Human Side of Transformation"
+               loading="lazy">
+          <div class="ns-featured-insight__image-overlay"></div>
+        </div>
+        
+        <div class="ns-featured-insight__content">
+          <div class="ns-featured-insight__header">
+            <span class="ns-featured-insight__label">Featured Insight</span>
+            <div class="ns-featured-insight__meta">
+              <span class="ns-featured-insight__category">Change Leadership</span>
+              <span class="ns-featured-insight__meta-separator"></span>
+              <span class="ns-featured-insight__reading-time">12 minute read</span>
+            </div>
+          </div>
+          
+          <h3 class="ns-featured-insight__title">The Human Side of Transformation</h3>
+          <p class="ns-featured-insight__subtitle">Leading Through Uncertainty with Confidence</p>
+          
+          <p class="ns-featured-insight__teaser">
+            Change fails when leaders focus only on process and forget about people. This framework helps leaders navigate transformation by understanding the emotional journey, building trust, and creating conditions where people can thrive through change.
+          </p>
+          
+          <div class="ns-featured-insight__actions">
+            <a href="#" class="ns-featured-insight__cta ns-featured-insight__cta--primary">
+              Read the Insight
+              <span class="ns-featured-insight__cta-arrow">→</span>
+            </a>
+            <a href="#" class="ns-featured-insight__cta ns-featured-insight__cta--secondary">
+              Download Framework
+            </a>
+          </div>
+          
+          <div class="ns-featured-insight__extended-meta">
+            <div class="ns-featured-insight__meta-item">
+              <span class="ns-featured-insight__meta-label">Author</span>
+              <span class="ns-featured-insight__meta-value">North Star Team</span>
+            </div>
+            <div class="ns-featured-insight__meta-item">
+              <span class="ns-featured-insight__meta-label">Published</span>
+              <span class="ns-featured-insight__meta-value">June 2026</span>
+            </div>
+            <div class="ns-featured-insight__meta-item">
+              <span class="ns-featured-insight__meta-label">Difficulty</span>
+              <span class="ns-featured-insight__meta-value">Intermediate</span>
+            </div>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+    
+  </div>
+  
+  <!-- Example 3: AI Competitiveness -->
+  <div class="demo-section">
+    <h2 class="demo-section-title">Example 3: Business Competitiveness with AI</h2>
+    
+    <div class="ns-featured-insight">
+      <div class="ns-featured-insight__container">
+        
+        <div class="ns-featured-insight__image-container">
+          <img class="ns-featured-insight__image" 
+               src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1200&h=800&fit=crop&q=80" 
+               alt="AI as Strategic Advantage"
+               loading="lazy">
+          <div class="ns-featured-insight__image-overlay"></div>
+        </div>
+        
+        <div class="ns-featured-insight__content">
+          <div class="ns-featured-insight__header">
+            <span class="ns-featured-insight__label">Featured Insight</span>
+            <div class="ns-featured-insight__meta">
+              <span class="ns-featured-insight__category">Business Competitiveness</span>
+              <span class="ns-featured-insight__meta-separator"></span>
+              <span class="ns-featured-insight__reading-time">10 minute read</span>
+            </div>
+          </div>
+          
+          <h3 class="ns-featured-insight__title">AI as Strategic Advantage</h3>
+          <p class="ns-featured-insight__subtitle">How Organizations Win with Intelligent Technology</p>
+          
+          <p class="ns-featured-insight__teaser">
+            AI is not about replacing people—it's about amplifying them. Organizations that combine human judgment with intelligent technology create sustainable competitive advantages. Learn how to build AI capability strategically.
+          </p>
+          
+          <div class="ns-featured-insight__actions">
+            <a href="#" class="ns-featured-insight__cta ns-featured-insight__cta--primary">
+              Read the Insight
+              <span class="ns-featured-insight__cta-arrow">→</span>
+            </a>
+            <a href="#" class="ns-featured-insight__cta ns-featured-insight__cta--secondary">
+              AI Readiness Guide
+            </a>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+    
+  </div>
+  
+</div>
+
+</body>
+</html>
